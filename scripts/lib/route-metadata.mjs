@@ -47,9 +47,9 @@ export const BASE_URL = 'https://thegridnexus.com';
 /** Hub links reused by many routes so internal linking is never route-local. */
 const CORE_HUBS = [
   { href: '/gaming', label: 'Gaming Security' },
-  { href: '/games', label: 'Security Grades' },
-  { href: '/threats', label: 'Gamer Threat Report' },
-  { href: '/recover', label: 'Recovery' },
+  { href: '/security-grades', label: 'Security Grades' },
+  { href: '/gamer-threat-report', label: 'Gamer Threat Report' },
+  { href: '/recovery', label: 'Recovery' },
   { href: '/platforms', label: 'Platform Security' },
   { href: '/tools/gaming-security-checkup', label: 'Security Checkup' },
 ];
@@ -64,14 +64,7 @@ export const ROUTE_METADATA = [
       'Per-game security grades, a weekly gamer threat report, account-recovery guides and free tools to protect Steam, console and mobile accounts.',
     h1: 'Gaming security for players — protect your accounts, games and devices',
     intro:
-      'The Grid Nexus is the plain-language place where players check “is this safe, and what do I do right now?” — per-game security grades, a weekly gamer threat report, account-recovery guides and free tools. Start with the security checkup or browse the grades.',
-    links: [
-      { href: '/games', label: 'Security grades' },
-      { href: '/threats', label: 'Gamer threat report' },
-      { href: '/tools/gaming-security-checkup', label: 'Security checkup' },
-      { href: '/gaming/security-guides', label: 'Gaming security guides' },
-      { href: '/research/state-of-gaming-security-2026', label: 'State of Gaming Security 2026' },
-    ],
+      'The Grid Nexus is the plain-language place where players check "is this safe, and what do I do right now?" — per-game security grades, a weekly gamer threat report, account-recovery guides and free tools. Start with the security checkup or browse the grades.',
     links: CORE_HUBS,
     changefreq: 'daily',
     priority: 1.0,
@@ -126,6 +119,59 @@ export const ROUTE_METADATA = [
       { href: '/reviews', label: 'Game and hardware reviews' },
       { href: '/tools/gaming-security-checkup', label: 'Gaming security checkup' },
       { href: '/research/state-of-gaming-security-2026', label: 'State of Gaming Security 2026' },
+    ],
+    changefreq: 'daily',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery',
+    title: 'Hacked Account Recovery | Steam, Discord, Xbox, PlayStation | The Grid Nexus',
+    description:
+      'Step-by-step recovery guides for hacked Steam, Discord, Xbox, PlayStation, Epic, EA and Riot accounts. Official links only — we never ask for your password.',
+    h1: 'Account recovery — take back your hacked account',
+    intro:
+      'If your gaming account has been stolen, hacked or compromised, follow our verified step-by-step recovery guides. We route you to each platform\'s official free recovery process — Steam, Discord, Xbox, PlayStation, Epic Games, EA, Riot Games and more. Never pay a third party to recover your account.',
+    links: [
+      { href: '/recovery/steam', label: 'Steam recovery' },
+      { href: '/recovery/discord', label: 'Discord recovery' },
+      { href: '/recovery/xbox', label: 'Xbox recovery' },
+      { href: '/recovery/playstation', label: 'PlayStation recovery' },
+      { href: '/recovery/epic-games', label: 'Epic Games recovery' },
+      { href: '/recovery/ea', label: 'EA recovery' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.95,
+  },
+  {
+    path: '/security-grades',
+    title: 'Game Security Grades | Steam, Discord, Fortnite & More | The Grid Nexus',
+    description:
+      'Per-game security grades for Steam, Discord, Fortnite, Minecraft, Roblox and Valorant. Documented controls and breach history — not a safety certification.',
+    h1: 'Game security grades — is your game safe?',
+    intro:
+      'Check the security grade of any major game or platform. Our document-based grades assess two-factor authentication support, breach history and documented protections for Steam, Discord, Fortnite, Minecraft, Roblox, Valorant and 8 more games.',
+    links: [
+      { href: '/security-grades/steam', label: 'Steam security grade' },
+      { href: '/security-grades/discord', label: 'Discord security grade' },
+      { href: '/security-grades/fortnite', label: 'Fortnite security grade' },
+      { href: '/security-grades/valorant', label: 'Valorant security grade' },
+      { href: '/methodology', label: 'Grading methodology' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/gamer-threat-report',
+    title: 'Gamer Threat Report | Weekly Gaming Security Threats | The Grid Nexus',
+    description:
+      'Weekly gamer threat report — actively exploited vulnerabilities affecting Windows, Chrome, GPU drivers and game platforms, ranked by gamer impact with CVE IDs and fixes.',
+    h1: 'Gamer threat report — threats that affect players',
+    intro:
+      'Actively-exploited vulnerabilities that affect gamers, triaged by gamer impact instead of raw CVSS score. Weekly updates with CVE IDs, platform tags, dates and plain-language fixes. Sourced from CISA KEV.',
+    links: [
+      { href: '/tools/threat-scanner', label: 'Threat scanner' },
+      { href: '/live-threat-dashboard', label: 'Live threat dashboard' },
+      { href: '/tools/exploit-risk-meter', label: 'Exploit risk meter' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -381,7 +427,7 @@ export const ROUTE_METADATA = [
       'Gaming security essentials: protect accounts, hardware and identity from phishing, cheat malware and SIM swapping with our checklists and free tools.',
     h1: 'Gaming security essentials',
     intro:
-      'The short version: four changes that stop the majority of account thefts, plus the warning signs that your account is already in someone else’s sights.',
+      'The short version: four changes that stop the majority of account thefts, plus the warning signs that your account is already in someone else\'s sights.',
     links: [
       { href: '/pillar/gaming-security', label: 'Gaming security hub' },
       { href: '/gaming/security-guides', label: 'Gaming security guides' },
@@ -408,17 +454,284 @@ export const ROUTE_METADATA = [
     changefreq: 'daily',
     priority: 0.9,
   },
+
+  // ── Recovery platform hubs (canonical /recovery/[platform]) ──
+  {
+    path: '/recovery/steam',
+    title: 'Steam Account Recovery | Hacked Steam Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked Steam account with official Steam Guard and Steam Support links. Step-by-step guide for stolen, locked or compromised Steam accounts.',
+    h1: 'Steam account recovery',
+    intro:
+      'If your Steam account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Steam Support and Steam Guard pages only — recovery is always free through Valve.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/steam/security', label: 'Steam security hub' },
+      { href: '/security-grades/steam', label: 'Steam security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/discord',
+    title: 'Discord Account Recovery | Hacked Discord Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked Discord account with official Discord support links. Step-by-step guide for stolen, locked or compromised Discord accounts.',
+    h1: 'Discord account recovery',
+    intro:
+      'If your Discord account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Discord support pages only — recovery is always free.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/discord/security', label: 'Discord security hub' },
+      { href: '/security-grades/discord', label: 'Discord security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/xbox',
+    title: 'Xbox Account Recovery | Hacked Xbox Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked Xbox/Microsoft account with official account recovery links. Step-by-step guide for stolen, locked or compromised Xbox accounts.',
+    h1: 'Xbox account recovery',
+    intro:
+      'If your Xbox or Microsoft account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Microsoft account recovery pages only.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/xbox/security', label: 'Xbox security hub' },
+      { href: '/security-grades/playstation-network', label: 'PlayStation security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/playstation',
+    title: 'PlayStation Account Recovery | Hacked PSN Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked PlayStation Network account with official PlayStation support links. Step-by-step guide for stolen, locked or compromised PSN accounts.',
+    h1: 'PlayStation account recovery',
+    intro:
+      'If your PlayStation Network account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official PlayStation support pages only.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/playstation/security', label: 'PlayStation security hub' },
+      { href: '/security-grades/playstation-network', label: 'PlayStation security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/epic-games',
+    title: 'Epic Games Account Recovery | Hacked Epic Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked Epic Games account with official Epic support links. Step-by-step guide for stolen, locked or compromised Epic accounts.',
+    h1: 'Epic Games account recovery',
+    intro:
+      'If your Epic Games account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Epic Games support pages only.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/epic-games/security', label: 'Epic Games security hub' },
+      { href: '/security-grades/fortnite', label: 'Fortnite security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/ea',
+    title: 'EA Account Recovery | Hacked EA Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked EA account with official EA Help links. Step-by-step guide for stolen, locked or compromised EA accounts.',
+    h1: 'EA account recovery',
+    intro:
+      'If your EA account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official EA Help pages only.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/ea/security', label: 'EA security hub' },
+      { href: '/security-grades/apex-legends', label: 'Apex Legends security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/riot-games',
+    title: 'Riot Games Account Recovery | Hacked Riot Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked Riot Games account with official Riot support links. Step-by-step guide for stolen, locked or compromised Riot accounts.',
+    h1: 'Riot Games account recovery',
+    intro:
+      'If your Riot Games account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Riot Games support pages only.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/platforms/riot-games/security', label: 'Riot Games security hub' },
+      { href: '/security-grades/valorant', label: 'Valorant security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/recovery/nintendo',
+    title: 'Nintendo Account Recovery | Hacked Nintendo Account Help | The Grid Nexus',
+    description:
+      'Recover a hacked Nintendo Account with official Nintendo support links. Step-by-step guide for stolen, locked or compromised Nintendo accounts.',
+    h1: 'Nintendo account recovery',
+    intro:
+      'If your Nintendo Account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Nintendo support pages only.',
+    links: [
+      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/security-grades/nintendo-switch-online', label: 'Nintendo security grade' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+
+  // ── Individual threat pages ──
+  {
+    path: '/threat/template',
+    title: 'Gaming Threat Alert | The Grid Nexus',
+    description:
+      'Gaming security threat alert — CVE details, affected platforms, and plain-language protection steps for players.',
+    h1: 'Threat alert',
+    intro:
+      'Detailed analysis of a specific gaming security threat, including CVE identifiers, affected platforms, and actionable protection guidance.',
+    links: [
+      { href: '/gamer-threat-report', label: 'Gamer threat report' },
+      { href: '/security', label: 'Cybersecurity desk' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+    indexable: false,
+  },
+
+  // ── Best-of category comparison pages ──
+  {
+    path: '/best/password-managers',
+    title: 'Best Password Manager for Gamers 2026 | The Grid Nexus',
+    description:
+      'Compare the best password managers for gamers — 2FA support, autofill on gaming sites, and cross-platform sync. Tested methodology with pros, cons and pricing.',
+    h1: 'Best password manager for gamers',
+    intro:
+      'We tested password managers for gaming use cases: autofill on Steam, Epic, and other launchers, 2FA code storage, cross-platform sync, and price. See which password manager wins for PC, console and mobile gamers.',
+    links: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/tools/gaming-security-checkup', label: 'Security checkup' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/best/vpn-gaming',
+    title: 'Best VPN for Gaming 2026 | Low Latency & DDoS Protection | The Grid Nexus',
+    description:
+      'Best VPN for gaming: low latency, DDoS protection, and server locations near gaming servers. Tested for FPS impact and ping times.',
+    h1: 'Best VPN for gaming',
+    intro:
+      'Gaming VPNs tested for latency, DDoS protection, server locations near gaming servers, and FPS impact. See which VPN protects your connection without ruining your ping.',
+    links: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/best/password-managers', label: 'Password managers' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/best/authenticator-apps',
+    title: 'Best Authenticator App for Gaming 2026 | The Grid Nexus',
+    description:
+      'Best authenticator apps for gaming 2FA — Steam Guard, Discord, Epic, and more. Compare features, backup options, and ease of use.',
+    h1: 'Best authenticator app for gaming',
+    intro:
+      'Authenticator apps compared for gaming 2FA: backup and restore, multi-device sync, Steam Guard support, and ease of use. Protect your gaming accounts with the right authenticator.',
+    links: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/best/password-managers', label: 'Password managers' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/best/hardware-keys',
+    title: 'Best Hardware Security Key for Gaming 2026 | The Grid Nexus',
+    description:
+      'Best hardware security keys (FIDO2/WebAuthn) for gaming — YubiKey, Titan, and more. Compare compatibility with Steam, Discord, Epic and other platforms.',
+    h1: 'Best hardware security key for gaming',
+    intro:
+      'Hardware security keys compared for gaming: FIDO2/WebAuthn compatibility with Steam, Discord, Epic, and other platforms. Physical 2FA that stops phishing and account takeover.',
+    links: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/best/authenticator-apps', label: 'Authenticator apps' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+
+  // ── Head-to-head comparison pages ──
+  {
+    path: '/compare/nordvpn-vs-expressvpn',
+    title: 'NordVPN vs ExpressVPN for Gaming 2026 | The Grid Nexus',
+    description:
+      'NordVPN vs ExpressVPN for gaming — latency, DDoS protection, server locations, and pricing compared. Which VPN wins for gamers?',
+    h1: 'NordVPN vs ExpressVPN for gaming',
+    intro:
+      'NordVPN vs ExpressVPN compared head-to-head for gaming use: latency impact, DDoS protection, server locations near gaming servers, and pricing. See which VPN delivers better gaming performance.',
+    links: [
+      { href: '/best/vpn-gaming', label: 'Best VPN for gaming' },
+      { href: '/comparisons', label: 'All comparisons' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/compare/bitdefender-vs-norton',
+    title: 'Bitdefender vs Norton 360 for Gaming 2026 | The Grid Nexus',
+    description:
+      'Bitdefender vs Norton 360 for gaming — FPS impact, gaming mode, malware protection, and pricing compared. Which antivirus wins for gamers?',
+    h1: 'Bitdefender vs Norton for gaming',
+    intro:
+      'Bitdefender vs Norton 360 compared head-to-head for gaming: FPS impact, gaming mode effectiveness, malware detection, and system resource usage. See which antivirus is lighter on your PC.',
+    links: [
+      { href: '/best/password-managers', label: 'Password managers' },
+      { href: '/comparisons', label: 'All comparisons' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/compare/steam-guard-vs-authenticator',
+    title: 'Steam Guard vs Authenticator App 2026 | The Grid Nexus',
+    description:
+      'Steam Guard vs authenticator app for Steam 2FA — mobile authenticator, TOTP apps, and hardware keys compared. Which protects your Steam account best?',
+    h1: 'Steam Guard vs authenticator app',
+    intro:
+      'Steam Guard vs authenticator app compared for Steam account security: mobile authenticator vs TOTP apps vs hardware keys. See which 2FA method offers the best protection against account theft.',
+    links: [
+      { href: '/best/authenticator-apps', label: 'Authenticator apps' },
+      { href: '/recovery/steam', label: 'Steam recovery' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+
+  {
+    path: '/newsletter',
+    title: 'Newsletter: Daily Intelligence Briefing | The Grid Nexus',
+    description:
+      'A short daily briefing on security, AI and gaming developments that matter, plus a weekly deep dive. Free, with one-click unsubscribe and no data resale.',
+    h1: 'Newsletter',
+    intro:
+      'What changed, why it matters and what to do about it — in a brief you can read in three minutes. We link to sources and never sell your address.',
+    links: [
+      { href: '/news', label: 'Breaking news' },
+      { href: '/pulse/nexus-pulse', label: 'Nexus Pulse brief' },
+      { href: '/privacy', label: 'Privacy policy' },
+    ],
+    changefreq: 'daily',
+    priority: 0.7,
+  },
 ];
 
-/** Shared link target for the tool registry below. */
+// ── Tool-page registry ──
 const TOOL_HUB = { href: '/tools', label: 'All free tools' };
 
-/**
- * Tool-page registry: [path, name, h1, benefit, changefreq, priority].
- * `benefit` is a short (~30-45 char) verb phrase, unique per tool, so the
- * derived <title>/<description>/intro stay unique without 20 near-duplicate
- * hand-written strings drifting apart over time.
- */
 const TOOL_ROUTES = [
   ['/tools/security-scanner', 'Security Scanner', 'Security scanner', 'find exposed services and weak headers', 'weekly', 0.9],
   ['/tools/nexusguard', 'NexusGuard Review', 'NexusGuard protection review', 'check device hardening and passkey coverage', 'weekly', 0.8],
@@ -427,9 +740,6 @@ const TOOL_ROUTES = [
   ['/tools/steam-scanner', 'Steam Security Scanner', 'Steam security scanner', 'audit a Steam profile for hijack risk', 'weekly', 0.8],
   ['/tools/ioc-lookup', 'IOC Threat-Hunting Lookup', 'IOC threat-hunting lookup', 'enrich a hash, domain or IP indicator', 'daily', 0.8],
   ['/tools/gaming-security-checkup', 'Gaming Security Checkup', 'Gaming security checkup', 'score gaming accounts against known attacks', 'weekly', 0.8],
-  // Interactive React tool — still needs a unique static shell so crawlers do
-  // not receive the homepage HTML (soft-404). Confirmed 9 Nov 2026 Screaming
-  // Frog crawl: /tools/scam-check was an exact duplicate of /.
   ['/tools/scam-check', 'Scam Checker', 'Scam checker', 'triage a game link, Discord invite or message', 'daily', 0.9],
   ['/tools/breach-explainer', 'Breach Explainer', 'Breach explainer', 'see what a data breach actually exposes', 'weekly', 0.8],
   ['/tools/ai-tool-finder', 'AI Security Tool Finder', 'AI security tool finder', 'match a security problem to the right AI tool', 'weekly', 0.7],
@@ -446,14 +756,6 @@ const TOOL_ROUTES = [
   ['/tools/release-predictor', 'Release Predictor', 'Release predictor', 'forecast launch dates from historical patterns', 'daily', 0.8],
 ];
 
-/**
- * Off-niche / low-demand tools demoted out of the index (growth-audit
- * "noindex_or_move_to_labs"). These stay functional (the app still renders
- * them, and they're emitted with `noindex, follow` + dropped from every
- * sitemap), but they no longer dilute crawl budget or topical authority while
- * the core gaming-security pages win. Reversible: remove a path here to
- * re-index it.
- */
 const NOINDEX_TOOLS = new Set([
   '/tools/sentiment-analyzer',
   '/tools/news-personalizer',
@@ -463,8 +765,6 @@ const NOINDEX_TOOLS = new Set([
   '/tools/ai-tool-finder',
   '/tools/vr-cyber-training',
   '/tools/zero-trust-quiz',
-  // /tools/patch-risk-tracker reinstated for indexing (GSC coverage 2026-11-26)
-  // legacy general-tech tools (pivot: gaming security only)
   '/tools/security-scanner',
   '/tools/nexusguard',
   '/tools/security-briefing',
@@ -474,14 +774,9 @@ const NOINDEX_TOOLS = new Set([
   '/tools/threat-scanner',
 ]);
 
-/** Framing shared by every derived tool description (length-checked by tests). */
 const TOOL_DESC_PREFIX = (name) => `Free ${name} from The Grid Nexus. `;
 const TOOL_DESC_TAIL = 'No account required and nothing you enter is stored.';
 
-/**
- * Padding clauses appended only when a description would otherwise be too short
- * to fill the SERP snippet. Kept short and additive so ordering is stable.
- */
 const DESCRIPTION_PADS = [
   ' Runs in your browser.',
   ' Free to use.',
@@ -489,13 +784,6 @@ const DESCRIPTION_PADS = [
   ' Nothing you enter is stored.',
 ];
 
-/**
- * Clamp a meta description into the 140-158 character window.
- *
- * Google rewrites snippets that are too long (losing the benefit copy) and
- * under-filled snippets waste the highest-CTR real estate on the page, so the
- * window is enforced deterministically rather than left to editorial discipline.
- */
 export function fitDescription(text) {
   let out = String(text ?? '').replace(/\s+/g, ' ').trim();
   for (const pad of DESCRIPTION_PADS) {
@@ -523,7 +811,6 @@ for (const [path, name, h1, benefit, changefreq, priority] of TOOL_ROUTES) {
   });
 }
 
-/** Interactive destinations, product routes and trust pages. */
 ROUTE_METADATA.push(
   {
     path: '/security-score',
@@ -544,7 +831,7 @@ ROUTE_METADATA.push(
       'Run a breach simulation to see how an attacker chains phishing, credential reuse and privilege escalation — and where your defences would have stopped them.',
     h1: 'Breach simulator',
     intro:
-      'A guided, non-destructive scenario for security training and tabletop exercises. Each step explains the attacker’s options and the control that would have broken the chain.',
+      'A guided, non-destructive scenario for security training and tabletop exercises. Each step explains the attacker\'s options and the control that would have broken the chain.',
     links: [TOOL_HUB, { href: '/pillar/zero-trust-architecture', label: 'Zero trust guide' }],
     changefreq: 'monthly',
     priority: 0.8,
@@ -735,7 +1022,6 @@ ROUTE_METADATA.push(
   },
 );
 
-/** Trust, policy and legal pages — thin but required for E-E-A-T signals. */
 ROUTE_METADATA.push(
   {
     path: '/about',
@@ -918,15 +1204,6 @@ ROUTE_METADATA.push(
   },
 );
 
-/**
- * Routes that must exist for the app but must never be indexed.
- *
- * They are still generated as real HTML files so they can never inherit the
- * homepage canonical (the bug that de-indexed the site), but they ship
- * `noindex, follow` and are excluded from every sitemap. Several are also
- * blocked in robots.txt — having them in a sitemap would otherwise produce
- * "Submitted URL blocked by robots.txt" errors in Search Console.
- */
 export const NON_INDEXABLE_ROUTES = [
   '/signin',
   '/signup',
@@ -947,32 +1224,19 @@ export const NON_INDEXABLE_ROUTES = [
   '/seo-checklist',
   '/keyword-gap-analysis',
   '/sitemap',
-  // robots.txt blocks /api/*; listing /api in a sitemap would produce
-  // "Submitted URL blocked by robots.txt" and it has no search demand.
   '/api',
 ];
 
-// Final pass: normalise every description into the 140-158 SERP window. Titles
-// are hand-written for CTR and are enforced by scripts/route-shells.test.mjs.
 for (const route of ROUTE_METADATA) {
   route.description = fitDescription(route.description);
 }
 
-/**
- * Off-niche / low-value routes demoted out of the index under the
- * "gaming security for players" positioning (growth-audit stop_doing list):
- * generic startup funding, AI news, cross-desk and listing pages dilute
- * topical authority and compete on unwinnable head terms. Still rendered,
- * just emitted `noindex, follow` and excluded from every sitemap.
- */
 const DEMOTE_PATHS = new Set([
-  // legacy general-tech / cross-desk sections
   '/startups',
   '/ai-pulse',
   '/nexus-intersection',
   '/comparisons',
   '/topics',
-  // /explore reinstated for indexing (GSC coverage 2026-11-26)
   '/news',
   '/live-updates',
   '/tech',
@@ -990,33 +1254,34 @@ const DEMOTE_PATHS = new Set([
   '/learn/nexus-path',
   '/pulse/nexus-pulse',
   '/nexus-studio',
-  // off-niche pillars (gaming-security pillar is redundant with /gaming)
   '/pillar/ai-threat-intelligence',
   '/pillar/zero-trust-architecture',
   '/pillar/gaming-security',
-  // legacy tool destinations (redundant with /threats, /games, checkup)
   '/security-score',
   '/breach-sim',
   '/live-threat-dashboard',
 ]);
+
 for (const route of ROUTE_METADATA) {
   if (DEMOTE_PATHS.has(route.path)) route.indexable = false;
 }
 
-/** Every route that must be emitted with `index, follow`. */
 export const INDEXABLE_ROUTES = ROUTE_METADATA.filter((route) => route.indexable !== false);
 
-/** Look up metadata by path (tolerates a trailing slash). */
 export function getRouteMetadata(pathname) {
   const normalised = String(pathname ?? '').split('?')[0].split('#')[0];
   const base = normalised.length > 1 ? normalised.replace(/\/+$/, '') : '/';
   return ROUTE_METADATA.find((route) => route.path === base) ?? null;
 }
 
-/** True when the route must be excluded from sitemaps and carry noindex. */
+export function isRecoverScenarioPath(pathname) {
+  const base = String(pathname ?? '').replace(/\/+$/, '') || '/';
+  return /^\/recover\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(base);
+}
+
 export function isNonIndexable(pathname) {
   const base = String(pathname ?? '').replace(/\/+$/, '') || '/';
-  return NON_INDEXABLE_ROUTES.includes(base);
+  return NON_INDEXABLE_ROUTES.includes(base) || isRecoverScenarioPath(base);
 }
 
 export default ROUTE_METADATA;

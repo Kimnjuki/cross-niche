@@ -146,6 +146,22 @@ const NexusStudio = lazy(() => import("./pages/NexusStudio"));
 const GamingSecurityGuides = lazy(() => import("./pages/GamingSecurityGuides"));
 const GamingSecurityHub = lazy(() => import("./pages/GamingSecurityHub"));
 
+// Recovery hub routes
+const RecoveryHub = lazy(() => import("./pages/RecoveryHub"));
+const RecoveryPlatform = lazy(() => import("./pages/RecoveryPlatform"));
+
+// Security grade routes
+const SecurityGradesHub = lazy(() => import("./pages/SecurityGradesHub"));
+const SecurityGradeGame = lazy(() => import("./pages/SecurityGradeGame"));
+
+// Threat report routes
+const GamerThreatReport = lazy(() => import("./pages/GamerThreatReport"));
+const ThreatDetail = lazy(() => import("./pages/ThreatDetail"));
+
+// Comparison routes
+const BestCategory = lazy(() => import("./pages/BestCategory"));
+const CompareHeadToHead = lazy(() => import("./pages/CompareHeadToHead"));
+
 // Pillar Pages
 const ZeroTrustArchitecture = lazy(() => import("./pages/PillarPages/ZeroTrustArchitecture"));
 const GamingSecurityPillar = lazy(() => import("./pages/PillarPages/GamingSecurity"));
@@ -287,6 +303,23 @@ const App = () => (
                     <Route path="/security-profile" element={<NexusSecurityProfilePage />} />
                     <Route path="/community-threats" element={<CommunityThreats />} />
                     <Route path="/nexus-studio" element={<NexusStudio />} />
+
+                    {/* Recovery Hub Routes */}
+                    <Route path="/recovery" element={<RecoveryHub />} />
+                    <Route path="/recovery/:platform" element={<RecoveryPlatform />} />
+
+                    {/* Security Grades Routes */}
+                    <Route path="/security-grades" element={<SecurityGradesHub />} />
+                    <Route path="/security-grades/:game" element={<SecurityGradeGame />} />
+
+                    {/* Threat Report Routes */}
+                    <Route path="/gamer-threat-report" element={<GamerThreatReport />} />
+                    <Route path="/threat/:slug" element={<ThreatDetail />} />
+
+                    {/* Comparison Routes */}
+                    <Route path="/best/:category" element={<BestCategory />} />
+                    <Route path="/compare/:itemA-vs-:itemB" element={<CompareHeadToHead />} />
+
                     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                     <Route path="*" element={<NotFound />} />
                   </Routes>

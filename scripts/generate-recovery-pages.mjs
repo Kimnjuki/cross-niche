@@ -129,8 +129,8 @@ const SEARCH_JS = `
 })();
 `;
 
-function pageShell(title, description, canonical, body, jsonLd) {
-  return staticShell(title, description, canonical, body, jsonLd);
+function pageShell(title, description, canonical, body, jsonLd, options = {}) {
+  return staticShell(title, description, canonical, body, jsonLd, undefined, options);
 }
 
 // Keyword-targeted substantive content added to every guide to lift thin pages
@@ -212,7 +212,9 @@ function generatePage(page) {
     },
   ];
 
-  return pageShell(title, description, url, body, jsonLd);
+  // Scenario guides stay live for UX / internal links, but are noindex so the
+  // 56 near-duplicate templates do not dilute crawl budget (hubs stay indexed).
+  return pageShell(title, description, url, body, jsonLd, { noindex: true });
 }
 
 function generatePlatformHub(platform, platformPages) {
@@ -382,19 +384,26 @@ function generateIndex(pages) {
 </article>
 <script>${SEARCH_JS}</script>`;
 
+  // Structured data lists platform hubs only (indexable). Scenario guides are
+  // noindex and must not be advertised as the primary ItemList destinations.
+  const hubList = Object.keys(byPlatform).map((slug, i) => {
+    const pl = byPlatform[slug][0].platform;
+    return {
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${pl.name} account recovery`,
+      url: `${BASE_URL}/recover/${slug}`,
+    };
+  });
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Account Recovery Navigator',
       description,
-      numberOfItems: pages.length,
-      itemListElement: pages.map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: `${p.platform.name} — ${SCENARIO_META[p.playbook.scenario]?.label ?? titleCase(p.playbook.scenario)}`,
-        url: `${BASE_URL}/recover/${p.platform.slug}/${p.playbook.scenario}`,
-      })),
+      numberOfItems: hubList.length,
+      itemListElement: hubList,
     },
     {
       '@context': 'https://schema.org',

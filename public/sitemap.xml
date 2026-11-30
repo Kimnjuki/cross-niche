@@ -9,6 +9,9 @@
     <loc>https://thegridnexus.com/gaming</loc>
   </url>
   <url>
+    <loc>https://thegridnexus.com/explore</loc>
+  </url>
+  <url>
     <loc>https://thegridnexus.com/research/state-of-gaming-security-2026</loc>
   </url>
   <url>
@@ -31,6 +34,9 @@
   </url>
   <url>
     <loc>https://thegridnexus.com/tools/scam-check</loc>
+  </url>
+  <url>
+    <loc>https://thegridnexus.com/tools/patch-risk-tracker</loc>
   </url>
   <url>
     <loc>https://thegridnexus.com/tools/gaming-copilot</loc>
@@ -140,246 +146,22 @@
     <loc>https://thegridnexus.com/recover/discord</loc>
   </url>
   <url>
-    <loc>https://thegridnexus.com/recover/discord/account-stolen</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/discord/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
     <loc>https://thegridnexus.com/recover/ea</loc>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/account-stolen</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/ea/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
   </url>
   <url>
     <loc>https://thegridnexus.com/recover/epic-games</loc>
   </url>
   <url>
-    <loc>https://thegridnexus.com/recover/epic-games/account-stolen</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/epic-games/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
     <loc>https://thegridnexus.com/recover/playstation</loc>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/account-stolen</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/playstation/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
   </url>
   <url>
     <loc>https://thegridnexus.com/recover/riot-games</loc>
   </url>
   <url>
-    <loc>https://thegridnexus.com/recover/riot-games/account-stolen</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/riot-games/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
     <loc>https://thegridnexus.com/recover/steam</loc>
   </url>
   <url>
-    <loc>https://thegridnexus.com/recover/steam/account-stolen</loc>
-    <lastmod>2026-10-14</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/steam/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
     <loc>https://thegridnexus.com/recover/xbox</loc>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/account-stolen</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/email-changed</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/lost-authenticator</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/lost-linked-email</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/scam-recovery-contact</loc>
-    <lastmod>2026-10-17</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/suspected-malware</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/suspicious-session</loc>
-    <lastmod>2026-10-16</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/recover/xbox/unauthorized-purchase</loc>
-    <lastmod>2026-10-16</lastmod>
   </url>
   <url>
     <loc>https://thegridnexus.com/platforms</loc>
@@ -409,77 +191,7 @@
     <loc>https://thegridnexus.com/safety</loc>
   </url>
   <url>
-    <loc>https://thegridnexus.com/safety/nexus-mods</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/curseforge</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/g2a-key-resellers</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/skin-trading-sites</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/gaming-vpns</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/game-boosting-services</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/free-game-cheats-aimbot</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/free-skin-generators</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/account-sellers</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/free-gift-card-sites</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/discord-verify-qr-scams</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/fake-support-recovery</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/cracked-game-downloads</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/mod-apk-sites</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/minecraft-private-servers</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/safety/steam-account-phishing</loc>
-    <lastmod>2026-10-20</lastmod>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/privacy/tools</loc>
-  </url>
-  <url>
     <loc>https://thegridnexus.com/editorial-standards</loc>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/corrections</loc>
   </url>
   <url>
     <loc>https://thegridnexus.com/security-disclosure</loc>
@@ -489,12 +201,6 @@
   </url>
   <url>
     <loc>https://thegridnexus.com/tools/download-check</loc>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/report</loc>
-  </url>
-  <url>
-    <loc>https://thegridnexus.com/parents</loc>
   </url>
   <url>
     <loc>https://thegridnexus.com/data</loc>
