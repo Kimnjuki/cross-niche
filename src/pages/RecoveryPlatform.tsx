@@ -52,10 +52,11 @@ export default function RecoveryPlatform() {
   if (!info) {
     return (
       <Layout>
-        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/recovery" type="website" />
+        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/recover" type="website" />
         <div className="container mx-auto px-4 py-12 max-w-3xl">
           <h1 className="font-display font-bold text-4xl mb-4">Platform not found</h1>
-          <p className="text-muted-foreground">The recovery platform you requested is not available.</p>
+          <p className="text-muted-foreground mb-4">The recovery platform you requested is not available.</p>
+          <Link to="/recover" className="text-tech hover:underline">Browse all recovery guides →</Link>
         </div>
       </Layout>
     );
@@ -66,14 +67,14 @@ export default function RecoveryPlatform() {
       <SEOHead
         title={`${info.name} Account Recovery | Hacked ${info.name} Account Help | The Grid Nexus`}
         description={info.description}
-        url={`https://thegridnexus.com/recovery/${platform}`}
+        url={`https://thegridnexus.com/recover/${platform}`}
         type="website"
         section="recovery"
       />
 
       <div className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="flex items-center gap-2 mb-6">
-          <Link to="/recovery" className="text-sm text-muted-foreground hover:text-tech transition-colors">
+          <Link to="/recover" className="text-sm text-muted-foreground hover:text-tech transition-colors">
             Recovery
           </Link>
           <span className="text-sm text-muted-foreground">/</span>

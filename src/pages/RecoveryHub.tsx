@@ -19,14 +19,14 @@ export default function RecoveryHub() {
       <SEOHead
         title="Hacked Account Recovery | Steam, Discord, Xbox, PlayStation | The Grid Nexus"
         description="Step-by-step recovery guides for hacked Steam, Discord, Xbox, PlayStation, Epic, EA and Riot accounts. Official links only — we never ask for your password."
-        url="https://thegridnexus.com/recovery"
+        url="https://thegridnexus.com/recover"
         type="website"
         section="recovery"
       />
 
       <div className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="text-center mb-12">
-          <h1 className="font-display font-bold text-4xl md:text-5xl mb-4 text-slate-900">
+          <h1 className="font-display font-bold text-4xl md:text-5xl mb-4 text-slate-900 dark:text-white">
             Account recovery — take back your hacked account
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -40,7 +40,7 @@ export default function RecoveryHub() {
               <h3 className="font-bold text-lg mb-2">{p.name} account recovery</h3>
               <p className="text-muted-foreground text-sm mb-4">{p.description}</p>
               <Link
-                to={`/recovery/${p.slug}`}
+                to={`/recover/${p.slug}`}
                 className="flex items-center gap-1 text-tech font-medium hover:text-tech/90 transition-colors"
               >
                 View guide <span className="text-sm">→</span>

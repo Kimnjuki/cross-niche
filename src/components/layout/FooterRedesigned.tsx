@@ -6,15 +6,14 @@ import { Input } from '@/components/ui/input';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { cn } from '@/lib/utils';
 
-// Static-shell routes (served by nginx, no SPA route) must use a full-page
-// <a href>, not a client-side <Link>, or they 404 on the * catch-all.
+// Hub routes are wired in the SPA; use Link so in-app navigation stays soft.
 const coverageLinks = [
   { label: 'Gaming Security', href: '/gaming', external: false },
-  { label: 'Security Grades', href: '/games', external: true },
-  { label: 'Is it safe?', href: '/safety', external: true },
-  { label: 'Gamer Threat Report', href: '/threats', external: true },
-  { label: 'Account Recovery', href: '/recover', external: true },
-  { label: 'Platform Security', href: '/platforms', external: true },
+  { label: 'Security Grades', href: '/games', external: false },
+  { label: 'Is it safe?', href: '/safety', external: false },
+  { label: 'Gamer Threat Report', href: '/threats', external: false },
+  { label: 'Account Recovery', href: '/recover', external: false },
+  { label: 'Platform Security', href: '/platforms', external: false },
 ];
 
 const toolsLinks = [

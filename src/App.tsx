@@ -153,9 +153,15 @@ const GamingSecurityHub = lazy(() => import("./pages/GamingSecurityHub"));
 const RecoveryHub = lazy(() => import("./pages/RecoveryHub"));
 const RecoveryPlatform = lazy(() => import("./pages/RecoveryPlatform"));
 
-// Security grade routes
+// Security grade routes (canonical /games; legacy /security-grades redirects)
+const GamesHub = lazy(() => import("./pages/GamesHub"));
+const GameGradeDetail = lazy(() => import("./pages/GameGradeDetail"));
 const SecurityGradesHub = lazy(() => import("./pages/SecurityGradesHub"));
 const SecurityGradeGame = lazy(() => import("./pages/SecurityGradeGame"));
+
+// Static hub SPAs (navbar Links hit these; nginx still serves crawlable shells on full load)
+const PlatformsHub = lazy(() => import("./pages/PlatformsHub"));
+const SafetyHub = lazy(() => import("./pages/SafetyHub"));
 
 // Threat report routes
 const GamerThreatReport = lazy(() => import("./pages/GamerThreatReport"));
@@ -310,15 +316,24 @@ const App = () => (
                     <Route path="/community-threats" element={<CommunityThreats />} />
                     <Route path="/nexus-studio" element={<NexusStudio />} />
 
-                    {/* Recovery Hub Routes */}
+                    {/* Recovery Hub Routes (canonical /recover; /recovery kept as alias) */}
+                    <Route path="/recover" element={<RecoveryHub />} />
+                    <Route path="/recover/:platform" element={<RecoveryPlatform />} />
                     <Route path="/recovery" element={<RecoveryHub />} />
                     <Route path="/recovery/:platform" element={<RecoveryPlatform />} />
 
-                    {/* Security Grades Routes */}
+                    {/* Games / security grades */}
+                    <Route path="/games" element={<GamesHub />} />
+                    <Route path="/games/:game" element={<GameGradeDetail />} />
                     <Route path="/security-grades" element={<SecurityGradesHub />} />
                     <Route path="/security-grades/:game" element={<SecurityGradeGame />} />
 
+                    {/* Platform + safety hubs (fixes GA4 SPA 404s from navbar Links) */}
+                    <Route path="/platforms" element={<PlatformsHub />} />
+                    <Route path="/safety" element={<SafetyHub />} />
+
                     {/* Threat Report Routes */}
+                    <Route path="/threats" element={<GamerThreatReport />} />
                     <Route path="/gamer-threat-report" element={<GamerThreatReport />} />
                     <Route path="/threat/:slug" element={<ThreatDetail />} />
 

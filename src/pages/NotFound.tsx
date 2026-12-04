@@ -107,10 +107,36 @@ const NotFound = () => {
           )}
 
           <div className="mt-8 pt-8 border-t border-border">
-            <h2 className="text-xl font-semibold mb-4">Explore Our Content</h2>
+            <h2 className="text-xl font-semibold mb-4">Player security hubs</h2>
             <p className="text-muted-foreground mb-6 text-sm">
-              Discover the latest in technology, cybersecurity, and gaming:
+              Most visitors land here looking for one of these tools:
             </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+              <Link to="/tools/scam-check" className="p-4 rounded-lg border border-border hover:border-primary transition-colors text-left">
+                <h3 className="font-semibold mb-1">Scam Checker</h3>
+                <p className="text-sm text-muted-foreground">Paste a suspicious link or message</p>
+              </Link>
+              <Link to="/tools/gaming-security-checkup" className="p-4 rounded-lg border border-border hover:border-primary transition-colors text-left">
+                <h3 className="font-semibold mb-1">Security Checkup</h3>
+                <p className="text-sm text-muted-foreground">3-minute protection checklist</p>
+              </Link>
+              <Link to="/recover" className="p-4 rounded-lg border border-border hover:border-primary transition-colors text-left">
+                <h3 className="font-semibold mb-1">Account Recovery</h3>
+                <p className="text-sm text-muted-foreground">Steam, Discord, Xbox, PlayStation…</p>
+              </Link>
+              <Link to="/threats" className="p-4 rounded-lg border border-border hover:border-primary transition-colors text-left">
+                <h3 className="font-semibold mb-1">Gamer Threat Report</h3>
+                <p className="text-sm text-muted-foreground">Exploits that affect players</p>
+              </Link>
+              <Link to="/games" className="p-4 rounded-lg border border-border hover:border-primary transition-colors text-left">
+                <h3 className="font-semibold mb-1">Security Grades</h3>
+                <p className="text-sm text-muted-foreground">Per-game account protection grades</p>
+              </Link>
+              <Link to="/safety" className="p-4 rounded-lg border border-border hover:border-primary transition-colors text-left">
+                <h3 className="font-semibold mb-1">Is it safe?</h3>
+                <p className="text-sm text-muted-foreground">Mods, trades, cheats, and scam categories</p>
+              </Link>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Link 
                 to="/tech" 
@@ -138,15 +164,13 @@ const NotFound = () => {
               </Link>
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm">
-              <Link to="/blog" className="text-primary hover:underline">All Articles</Link>
+              <Link to="/platforms" className="text-primary hover:underline">Platforms</Link>
               <span className="text-muted-foreground">•</span>
               <Link to="/guides" className="text-primary hover:underline">Security Guides</Link>
               <span className="text-muted-foreground">•</span>
-              <Link to="/topics" className="text-primary hover:underline">Browse Topics</Link>
+              <Link to="/tools/anti-cheat-matrix" className="text-primary hover:underline">Anti-Cheat Matrix</Link>
               <span className="text-muted-foreground">•</span>
-              <Link to="/about" className="text-primary hover:underline">About Us</Link>
-              <span className="text-muted-foreground">•</span>
-              <Link to="/contact" className="text-primary hover:underline">Contact Us</Link>
+              <Link to="/contact" className="text-primary hover:underline">Contact</Link>
             </div>
           </div>
         </div>

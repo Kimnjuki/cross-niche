@@ -8,7 +8,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from 'convex/react';
 import { api } from '../../convex/_generated/api';
-import { ChevronRight, Search, TrendingUp, Shield, Users, Gamepad2, Cpu, BookOpen, Activity, Radio, Swords, Target, Zap } from 'lucide-react';
+import { ChevronRight, Search, TrendingUp, Shield, Users, Gamepad2, Cpu, BookOpen, Activity, Swords, Target, Zap } from 'lucide-react';
 
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
@@ -373,25 +373,25 @@ export default function Index() {
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Link to="/security-score" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#00F0FF]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
-              <Target className="w-6 h-6 text-[#00F0FF] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Security Score</span>
-              <span className="text-xs text-zinc-500">Check your gaming security posture</span>
+            <Link to="/tools/scam-check" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#00F0FF]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+              <Shield className="w-6 h-6 text-[#00F0FF] mb-2" />
+              <span className="text-sm font-medium text-white mb-1">Scam Checker</span>
+              <span className="text-xs text-zinc-500">Paste a link or DM before you click</span>
             </Link>
-            <Link to="/breach-sim" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#FF007A]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+            <Link to="/tools/gaming-security-checkup" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#39FF14]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+              <Target className="w-6 h-6 text-[#39FF14] mb-2" />
+              <span className="text-sm font-medium text-white mb-1">Security Checkup</span>
+              <span className="text-xs text-zinc-500">3-minute protection checklist</span>
+            </Link>
+            <Link to="/tools/anti-cheat-matrix" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#FF007A]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
               <Activity className="w-6 h-6 text-[#FF007A] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Breach Simulation</span>
-              <span className="text-xs text-zinc-500">Simulate real-world attack scenarios</span>
+              <span className="text-sm font-medium text-white mb-1">Anti-Cheat Matrix</span>
+              <span className="text-xs text-zinc-500">Secure Boot, TPM, Linux gates</span>
             </Link>
-            <Link to="/ai-pulse" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#39FF14]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
-              <Radio className="w-6 h-6 text-[#39FF14] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">AI Pulse</span>
-              <span className="text-xs text-zinc-500">Track today's AI security threats</span>
-            </Link>
-            <Link to="/live-threat-dashboard" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#A855F7]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+            <Link to="/threats" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#A855F7]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
               <Zap className="w-6 h-6 text-[#A855F7] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Threat Dashboard</span>
-              <span className="text-xs text-zinc-500">Real-time threat intelligence feed</span>
+              <span className="text-sm font-medium text-white mb-1">Threat Report</span>
+              <span className="text-xs text-zinc-500">Exploits that actually hit players</span>
             </Link>
           </div>
         </div>
@@ -416,14 +416,14 @@ export default function Index() {
                 <span className="text-[10px] px-2 py-1 rounded-full bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/20">Breach Sim</span>
               </div>
             </Link>
-            <Link to="/gaming" className="group p-5 rounded-xl border border-[#FF007A]/20 bg-gradient-to-br from-[#FF007A]/[0.03] to-black hover:from-[#FF007A]/[0.08] hover:border-[#FF007A]/40 transition-all">
+            <Link to="/tools/gaming-security-checkup" className="group p-5 rounded-xl border border-[#FF007A]/20 bg-gradient-to-br from-[#FF007A]/[0.03] to-black hover:from-[#FF007A]/[0.08] hover:border-[#FF007A]/40 transition-all">
               <Gamepad2 className="w-6 h-6 text-[#FF007A] mb-3" />
               <h3 className="font-bold text-white mb-1 group-hover:text-[#FF007A] transition-colors text-sm">I'm a Gamer</h3>
-              <p className="text-xs text-zinc-500 mb-3">Account security, anti-cheat guides, and game reviews</p>
+              <p className="text-xs text-zinc-500 mb-3">Account security, scam checks, recovery, and anti-cheat gates</p>
               <div className="flex flex-wrap gap-2">
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Account Security</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Game Reviews</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Anti-Cheat</span>
+                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Checkup</span>
+                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Scam Checker</span>
+                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Recovery</span>
               </div>
             </Link>
             <Link to="/tech" className="group p-5 rounded-xl border border-[#39FF14]/20 bg-gradient-to-br from-[#39FF14]/[0.03] to-black hover:from-[#39FF14]/[0.08] hover:border-[#39FF14]/40 transition-all">

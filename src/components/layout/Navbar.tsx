@@ -66,26 +66,27 @@ function NotificationsDropdown() {
 }
 
 /** Primary navigation — reconciles live IA with spec's pillar model. */
-const navLinks = [
+const navLinks: { href: string; label: string; color: string; external?: boolean }[] = [
   { href: '/safety', label: 'Is it safe?', color: 'text-emerald' },
   { href: '/tools/scam-check', label: 'Scam Checker', color: 'text-primary' },
   { href: '/recover', label: 'Recovery', color: 'text-primary' },
-  { href: '/games', label: 'Security Grades', color: 'text-cyan', external: true },
+  { href: '/games', label: 'Security Grades', color: 'text-cyan' },
   { href: '/threats', label: 'Threat Report', color: 'text-violet' },
   { href: '/platforms', label: 'Platforms', color: 'text-primary' },
-  { href: '/tools', label: 'Checkup', color: 'text-primary' },
+  { href: '/tools/gaming-security-checkup', label: 'Checkup', color: 'text-primary' },
   { href: '/guides', label: 'Guides', color: 'text-primary' },
 ];
 
 /** Primary CTAs for mobile: gaming-security-first. */
-const mobilePrimaryLinks = [
+const mobilePrimaryLinks: { href: string; label: string; color: string; external?: boolean }[] = [
   { href: '/gaming', label: 'Gaming Security', color: 'text-amber' },
-  { href: '/games', label: 'Grades', color: 'text-cyan', external: true },
-  { href: '/safety', label: 'Is it safe?', color: 'text-emerald', external: true },
-  { href: '/threats', label: 'Threat Report', color: 'text-violet', external: true },
-  { href: '/recover', label: 'Recovery', color: 'text-primary', external: true },
+  { href: '/games', label: 'Grades', color: 'text-cyan' },
+  { href: '/safety', label: 'Is it safe?', color: 'text-emerald' },
+  { href: '/threats', label: 'Threat Report', color: 'text-violet' },
+  { href: '/recover', label: 'Recovery', color: 'text-primary' },
   { href: '/tools/anti-cheat-matrix', label: 'Anti-Cheat', color: 'text-primary' },
   { href: '/tools/gaming-security-checkup', label: 'Checkup', color: 'text-primary' },
+  { href: '/tools/scam-check', label: 'Scam Checker', color: 'text-primary' },
   { href: '/guides', label: 'Guides', color: 'text-primary' },
 ];
 

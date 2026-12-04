@@ -33,21 +33,21 @@ export function Footer() {
               <Link to="/gaming" className="text-muted-foreground hover:text-gaming transition-colors">
                 Gaming Security Hub
               </Link>
-              <a href="/games" className="text-muted-foreground hover:text-foreground transition-colors">
+              <Link to="/games" className="text-muted-foreground hover:text-foreground transition-colors">
                 Security Grades
-              </a>
-              <a href="/safety" className="text-muted-foreground hover:text-foreground transition-colors">
+              </Link>
+              <Link to="/safety" className="text-muted-foreground hover:text-foreground transition-colors">
                 Is it safe?
-              </a>
-              <a href="/threats" className="text-muted-foreground hover:text-foreground transition-colors">
+              </Link>
+              <Link to="/threats" className="text-muted-foreground hover:text-foreground transition-colors">
                 Gamer Threat Report
-              </a>
-              <a href="/recover" className="text-muted-foreground hover:text-foreground transition-colors">
+              </Link>
+              <Link to="/recover" className="text-muted-foreground hover:text-foreground transition-colors">
                 Account Recovery
-              </a>
-              <a href="/platforms" className="text-muted-foreground hover:text-foreground transition-colors">
+              </Link>
+              <Link to="/platforms" className="text-muted-foreground hover:text-foreground transition-colors">
                 Platform Security
-              </a>
+              </Link>
               <Link to="/gaming/security-guides" className="text-muted-foreground hover:text-foreground transition-colors">
                 Security Guides
               </Link>
@@ -63,18 +63,9 @@ export function Footer() {
               Tools & Resources
             </h4>
             <div className="flex flex-col gap-2 text-sm">
-              <a href="/games" className="text-muted-foreground hover:text-foreground transition-colors">
-                Security Grades
-              </a>
-              <a href="/threats" className="text-muted-foreground hover:text-foreground transition-colors">
-                Gamer Threat Report
-              </a>
-              <a href="/recover" className="text-muted-foreground hover:text-foreground transition-colors">
-                Account Recovery
-              </a>
-              <a href="/platforms" className="text-muted-foreground hover:text-foreground transition-colors">
-                Platform Security
-              </a>
+              <Link to="/tools/scam-check" className="text-muted-foreground hover:text-foreground transition-colors">
+                Scam Checker
+              </Link>
               <Link to="/tools/gaming-security-checkup" className="text-muted-foreground hover:text-foreground transition-colors">
                 Security Checkup
               </Link>
