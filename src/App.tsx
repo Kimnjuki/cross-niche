@@ -5,7 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { SafeConvexProvider } from "@/components/SafeConvexProvider";
 import { EnhancedErrorBoundary } from "@/components/error/EnhancedErrorBoundary";
 import { GA4PageTracker } from "./components/analytics/GA4PageTracker";
 import { ThemeProvider } from "./components/theme/ThemeProvider";
@@ -186,17 +185,16 @@ const queryClient = new QueryClient();
 const App = () => (
   <EnhancedErrorBoundary>
     <BrowserRouter>
-      <SafeConvexProvider>
-        <QueryClientProvider client={queryClient}>
-          <ThemeProvider>
-            <AuthProvider>
-              <TooltipProvider>
-                <Toaster />
-                <Sonner />
-                <GA4PageTracker />
-                <ChunkErrorBoundary>
-                <Suspense fallback={<LoadingState />}>
-                  <Routes>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <AuthProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Sonner />
+              <GA4PageTracker />
+              <ChunkErrorBoundary>
+              <Suspense fallback={<LoadingState />}>
+                <Routes>
                     <Route path="/" element={<Index />} />
                     <Route path="/original-index" element={<HomepageCommandCenter />} />
                     <Route path="/simple" element={<IndexSimple />} />
@@ -328,16 +326,15 @@ const App = () => (
                     <Route path="/best/:category" element={<BestCategory />} />
                     <Route path="/compare/:itemA-vs-:itemB" element={<CompareHeadToHead />} />
 
-                    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </Suspense>
-                </ChunkErrorBoundary>
-              </TooltipProvider>
-            </AuthProvider>
-          </ThemeProvider>
-        </QueryClientProvider>
-      </SafeConvexProvider>
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+              </ChunkErrorBoundary>
+            </TooltipProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </QueryClientProvider>
     </BrowserRouter>
   </EnhancedErrorBoundary>
 );

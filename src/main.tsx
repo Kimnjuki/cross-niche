@@ -22,7 +22,6 @@ if (import.meta.env.DEV) {
   validateConvexSetup();
 }
 
-// Declare global variable for app loaded state
 declare global {
   interface Window {
     __VITE_APP_LOADED__?: boolean;
@@ -30,7 +29,6 @@ declare global {
   }
 }
 
-// Never let init scripts block or break the app (critical for Coolify/deployment)
 try {
   initExternalScriptErrorHandling();
 } catch {
@@ -58,20 +56,29 @@ if (!rootEl) {
   throw new Error("Root element #root not found");
 }
 
+const convexTree = (
+  <SafeConvexProvider>
+    <App />
+  </SafeConvexProvider>
+);
+
 const app = (
   <ErrorBoundary>
     <ConvexErrorBoundary>
       <HelmetProvider>
         {isClerkEnabled && clerkPublishableKey ? (
-          <ClerkProvider publishableKey={clerkPublishableKey}>
-            <SafeConvexProvider>
-              <App />
-            </SafeConvexProvider>
+          <ClerkProvider
+            publishableKey={clerkPublishableKey}
+            signInUrl="/signin"
+            signUpUrl="/signup"
+            signInFallbackRedirectUrl="/"
+            signUpFallbackRedirectUrl="/"
+            afterSignOutUrl="/"
+          >
+            {convexTree}
           </ClerkProvider>
         ) : (
-          <SafeConvexProvider>
-            <App />
-          </SafeConvexProvider>
+          convexTree
         )}
       </HelmetProvider>
     </ConvexErrorBoundary>

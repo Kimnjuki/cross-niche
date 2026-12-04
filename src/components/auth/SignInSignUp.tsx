@@ -1,57 +1,45 @@
 import React from 'react';
-import { useUser, useAuth, SignIn, SignUp } from '@clerk/clerk-react';
+import { useUser, SignIn, SignUp } from '@clerk/clerk-react';
 import { Shield, Mail, User } from 'lucide-react';
 import { GlassCard } from '@/components/design-system/GlassCard';
 import { cn } from '@/lib/utils';
 import { Link, useLocation, Navigate } from 'react-router-dom';
 import { isClerkEnabled } from '@/lib/clerkConfig';
 
-export const SignInSignUp: React.FC = () => {
-  // All hooks must run unconditionally (before any early returns) — react-hooks/rules-of-hooks
-  const { isSignedIn, isLoaded } = useUser();
-  const { signOut } = useAuth();
-  const location = useLocation();
-  
-  const mode: 'signin' | 'signup' = React.useMemo(() => {
-    const p = location.pathname.toLowerCase();
-    return p.startsWith('/signup') ? 'signup' : 'signin';
-  }, [location.pathname]);
+const clerkAppearance = {
+  elements: {
+    rootBox: 'w-full',
+    card: '!shadow-none !bg-transparent !p-0',
+    headerTitle: '!hidden',
+    headerSubtitle: '!hidden',
+    socialButtonsBlockButton:
+      '!bg-white/10 !text-white !border !border-white/20 hover:!bg-white/20 !rounded-lg !font-semibold !transition-all',
+    formButtonPrimary:
+      '!bg-gradient-to-r !from-nexus-cyan !to-blue-500 !text-white !rounded-lg !font-semibold hover:!shadow-lg hover:!shadow-nexus-cyan/25 !transition-all',
+    formFieldInput:
+      '!bg-white/5 !border !border-white/20 !text-white !rounded-lg focus:!border-nexus-cyan !transition-all',
+    formFieldLabel: '!text-gray-300 !text-sm !mb-1',
+    footerActionLink: '!text-nexus-cyan hover:!text-blue-400',
+    dividerLine: '!bg-white/20',
+    dividerText: '!text-gray-400',
+    identityPreviewText: '!text-white',
+    identityPreviewEditButton: '!text-nexus-cyan',
+    formFieldAction: '!text-nexus-cyan',
+    formResendCodeLink: '!text-nexus-cyan',
+    formHeaderTitle: '!text-white !font-bold',
+    formHeaderSubtitle: '!text-gray-400',
+    socialButtonsIconButton:
+      '!bg-white/10 !text-white !border !border-white/20 hover:!bg-white/20 !rounded-lg',
+  },
+} as const;
 
-  if (!isClerkEnabled) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 px-6">
-        <GlassCard className="p-8 max-w-md w-full text-center">
-          <Shield className="w-10 h-10 text-nexus-cyan mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-white mb-2">Sign-in temporarily unavailable</h1>
-          <p className="text-gray-400 mb-4">
-            Authentication is currently disabled on this environment. You can still browse all public
-            articles and tools.
-          </p>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-nexus-cyan to-blue-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-nexus-cyan/25 transition-all"
-          >
-            Back to homepage
-          </a>
-        </GlassCard>
-      </div>
-    );
-  }
-
-  // Show sign-in page while Clerk loads
-  if (!isLoaded) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 flex items-center justify-center">
-        <div className="text-white text-lg">Loading...</div>
-      </div>
-    );
-  }
-
-  // Already signed in — redirect to home
-  if (isSignedIn) {
-    return <Navigate to="/" replace />;
-  }
-
+function AuthShell({
+  mode,
+  children,
+}: {
+  mode: 'signin' | 'signup';
+  children: React.ReactNode;
+}) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
       <div className="min-h-screen flex">
@@ -61,7 +49,7 @@ export const SignInSignUp: React.FC = () => {
               <div className="flex items-center gap-3 mb-6">
                 <Shield className="w-10 h-10 text-nexus-cyan" />
                 <div className="text-white">
-                  <div className="text-2xl font-bold">GridNexus</div>
+                  <div className="text-2xl font-bold">The Grid Nexus</div>
                   <div className="text-sm text-gray-400">Tech • Security • Gaming intelligence</div>
                 </div>
               </div>
@@ -114,7 +102,7 @@ export const SignInSignUp: React.FC = () => {
             <div className="text-center mb-6 lg:hidden">
               <div className="flex items-center justify-center gap-3 mb-2">
                 <Shield className="w-9 h-9 text-nexus-cyan" />
-                <h1 className="text-2xl font-bold text-white">GridNexus</h1>
+                <h1 className="text-2xl font-bold text-white">The Grid Nexus</h1>
               </div>
               <p className="text-gray-400">
                 {mode === 'signin' ? 'Sign in to your account' : 'Create your account'}
@@ -129,7 +117,7 @@ export const SignInSignUp: React.FC = () => {
                     'flex-1 py-2 rounded-md text-sm font-medium transition-all text-center',
                     mode === 'signin'
                       ? 'bg-nexus-cyan text-white'
-                      : 'text-gray-400 hover:text-white'
+                      : 'text-gray-400 hover:text-white',
                   )}
                 >
                   Sign In
@@ -140,100 +128,95 @@ export const SignInSignUp: React.FC = () => {
                     'flex-1 py-2 rounded-md text-sm font-medium transition-all text-center',
                     mode === 'signup'
                       ? 'bg-nexus-cyan text-white'
-                      : 'text-gray-400 hover:text-white'
+                      : 'text-gray-400 hover:text-white',
                   )}
                 >
                   Sign Up
                 </Link>
               </div>
 
-              {mode === 'signin' ? (
-                <SignIn
-                  routing="path"
-                  path="/signin"
-                  signUpUrl="/signup"
-                  appearance={{
-                    elements: {
-                      rootBox: "w-full",
-                      card: "!shadow-none !bg-transparent !p-0",
-                      headerTitle: "!hidden",
-                      headerSubtitle: "!hidden",
-                      socialButtonsBlockButton:
-                        "!bg-white/10 !text-white !border !border-white/20 hover:!bg-white/20 !rounded-lg !font-semibold !transition-all",
-                      formButtonPrimary:
-                        "!bg-gradient-to-r !from-nexus-cyan !to-blue-500 !text-white !rounded-lg !font-semibold hover:!shadow-lg hover:!shadow-nexus-cyan/25 !transition-all",
-                      formFieldInput:
-                        "!bg-white/5 !border !border-white/20 !text-white !rounded-lg focus:!border-nexus-cyan !transition-all",
-                      formFieldLabel: "!text-gray-300 !text-sm !mb-1",
-                      footerActionLink: "!text-nexus-cyan hover:!text-blue-400",
-                      dividerLine: "!bg-white/20",
-                      dividerText: "!text-gray-400",
-                      identityPreviewText: "!text-white",
-                      identityPreviewEditButton: "!text-nexus-cyan",
-                      formFieldAction: "!text-nexus-cyan",
-                      formResendCodeLink: "!text-nexus-cyan",
-                      formHeaderTitle: "!text-white !font-bold",
-                      formHeaderSubtitle: "!text-gray-400",
-                      socialButtonsIconButton:
-                        "!bg-white/10 !text-white !border !border-white/20 hover:!bg-white/20 !rounded-lg",
-                    },
-                  }}
-                />
-              ) : (
-                <SignUp
-                  routing="path"
-                  path="/signup"
-                  signInUrl="/signin"
-                  appearance={{
-                    elements: {
-                      rootBox: "w-full",
-                      card: "!shadow-none !bg-transparent !p-0",
-                      headerTitle: "!hidden",
-                      headerSubtitle: "!hidden",
-                      socialButtonsBlockButton:
-                        "!bg-white/10 !text-white !border !border-white/20 hover:!bg-white/20 !rounded-lg !font-semibold !transition-all",
-                      formButtonPrimary:
-                        "!bg-gradient-to-r !from-nexus-cyan !to-blue-500 !text-white !rounded-lg !font-semibold hover:!shadow-lg hover:!shadow-nexus-cyan/25 !transition-all",
-                      formFieldInput:
-                        "!bg-white/5 !border !border-white/20 !text-white !rounded-lg focus:!border-nexus-cyan !transition-all",
-                      formFieldLabel: "!text-gray-300 !text-sm !mb-1",
-                      footerActionLink: "!text-nexus-cyan hover:!text-blue-400",
-                      dividerLine: "!bg-white/20",
-                      dividerText: "!text-gray-400",
-                      identityPreviewText: "!text-white",
-                      identityPreviewEditButton: "!text-nexus-cyan",
-                      formFieldAction: "!text-nexus-cyan",
-                      formResendCodeLink: "!text-nexus-cyan",
-                      formHeaderTitle: "!text-white !font-bold",
-                      formHeaderSubtitle: "!text-gray-400",
-                      socialButtonsIconButton:
-                        "!bg-white/10 !text-white !border !border-white/20 hover:!bg-white/20 !rounded-lg",
-                    },
-                  }}
-                />
-              )}
+              {children}
 
               <p className="text-gray-400 text-sm text-center mt-6">
                 Secure authentication powered by Clerk.
               </p>
             </GlassCard>
-
-            <div className="mt-4 text-center text-sm text-gray-400 lg:hidden">
-              By continuing, you agree to our{' '}
-              <a href="/terms" className="text-nexus-cyan hover:text-blue-400">
-                Terms of Service
-              </a>{' '}
-              and{' '}
-              <a href="/privacy" className="text-nexus-cyan hover:text-blue-400">
-                Privacy Policy
-              </a>
-              .
-            </div>
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+function ClerkSignInSignUp() {
+  const { isSignedIn, isLoaded } = useUser();
+  const location = useLocation();
+
+  const mode: 'signin' | 'signup' = React.useMemo(() => {
+    const p = location.pathname.toLowerCase();
+    return p.startsWith('/signup') ? 'signup' : 'signin';
+  }, [location.pathname]);
+
+  if (!isLoaded) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 flex items-center justify-center">
+        <div className="text-white text-lg">Loading…</div>
+      </div>
+    );
+  }
+
+  if (isSignedIn) {
+    return <Navigate to="/" replace />;
+  }
+
+  return (
+    <AuthShell mode={mode}>
+      {mode === 'signin' ? (
+        <SignIn
+          routing="path"
+          path="/signin"
+          signUpUrl="/signup"
+          fallbackRedirectUrl="/"
+          forceRedirectUrl="/"
+          appearance={clerkAppearance}
+        />
+      ) : (
+        <SignUp
+          routing="path"
+          path="/signup"
+          signInUrl="/signin"
+          fallbackRedirectUrl="/"
+          forceRedirectUrl="/"
+          appearance={clerkAppearance}
+        />
+      )}
+    </AuthShell>
+  );
+}
+
+export const SignInSignUp: React.FC = () => {
+  if (!isClerkEnabled) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 px-6">
+        <GlassCard className="p-8 max-w-md w-full text-center">
+          <Shield className="w-10 h-10 text-nexus-cyan mx-auto mb-4" />
+          <h1 className="text-2xl font-bold text-white mb-2">Sign-in temporarily unavailable</h1>
+          <p className="text-gray-400 mb-4">
+            Authentication is currently disabled on this environment. You can still browse all public
+            articles and tools.
+          </p>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-nexus-cyan to-blue-500 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-nexus-cyan/25 transition-all"
+          >
+            Back to homepage
+          </a>
+        </GlassCard>
+      </div>
+    );
+  }
+
+  return <ClerkSignInSignUp />;
 };
 
 export default SignInSignUp;
