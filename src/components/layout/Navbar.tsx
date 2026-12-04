@@ -84,6 +84,7 @@ const mobilePrimaryLinks = [
   { href: '/safety', label: 'Is it safe?', color: 'text-emerald', external: true },
   { href: '/threats', label: 'Threat Report', color: 'text-violet', external: true },
   { href: '/recover', label: 'Recovery', color: 'text-primary', external: true },
+  { href: '/tools/anti-cheat-matrix', label: 'Anti-Cheat', color: 'text-primary' },
   { href: '/tools/gaming-security-checkup', label: 'Checkup', color: 'text-primary' },
   { href: '/guides', label: 'Guides', color: 'text-primary' },
 ];

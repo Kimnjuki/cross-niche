@@ -28,6 +28,16 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'fps',
     launchers: ['Steam', 'Battle.net', 'Xbox app'],
     antiCheat: ['ricochet'],
+    enforcementScope: 'all_online',
+    enforcementNotes:
+      'TPM 2.0 and Secure Boot required for any online mode. Players who fail attestation cannot play online.',
+    errorCodes: [
+      {
+        code: 'Failed Attestation Status',
+        meaning: 'Could not confirm TPM 2.0 / Secure Boot via attestation',
+        relatedTo: 'attestation',
+      },
+    ],
     platformRequirements: {
       windows: {
         minimumOs: {
@@ -90,14 +100,33 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'fps',
     launchers: ['Riot Client'],
     antiCheat: ['vanguard'],
+    enforcementScope: 'launch',
+    enforcementNotes:
+      'On Windows 11, Riot requires TPM 2.0 and UEFI Secure Boot to launch. Windows 10 is not normally gated the same way, but VAN:RESTRICTION can still demand security stack updates.',
+    errorCodes: [
+      { code: 'VAN 9001', meaning: 'TPM 2.0 not detected / not enabled', relatedTo: 'tpm' },
+      { code: 'VAN 9003', meaning: 'Secure Boot not enabled', relatedTo: 'secure_boot' },
+      { code: 'VAN 9005', meaning: 'UEFI / TPM / VBS security requirements not met', relatedTo: 'boot_stack' },
+    ],
     platformRequirements: {
       windows: {
-        minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified', source: riotVanguardSource },
-        secureBoot: { value: 'required', status: 'verified', source: riotVanguardSource },
+        minimumOs: {
+          value: 'Windows 10 (19041+) or Windows 11',
+          status: 'verified',
+          source: riotVanguardSource,
+          notes: 'Win11 additionally requires TPM 2.0 + UEFI Secure Boot per official specs.',
+        },
+        secureBoot: {
+          value: 'required',
+          status: 'verified',
+          source: riotVanguardSource,
+          notes: 'Required on Windows 11 to launch. Confirm with playvalorant.com/specs.',
+        },
         tpm: { version: '2.0', status: 'required', source: riotVanguardSource },
         bootMode: { value: 'UEFI', status: 'verified' },
         virtualization: { value: 'conditional', notes: 'VMs are generally unsupported for competitive play.' },
         hvciMemoryIntegrity: { value: 'conditional' },
+        iommu: { value: 'conditional', notes: 'Required for some accounts / Vanguard Pre-Check paths.' },
       },
       linux: {
         support: { value: 'not_supported', status: 'verified' },
@@ -113,13 +142,13 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     },
     antiCheatProfiles: [VENDOR_BASELINES.vanguard],
     riskSignals: [
-      'Secure Boot disabled',
+      'Secure Boot disabled (especially on Windows 11)',
       'TPM 2.0 missing or disabled',
       'Hypervisor / VM environments',
       'Conflicting kernel drivers and overlays',
     ],
     recommendedActions: [
-      'Enable Secure Boot and TPM 2.0 in UEFI',
+      'On Windows 11: enable Secure Boot and TPM 2.0 in UEFI',
       'Boot Windows in UEFI mode on a GPT disk',
       'Close conflicting overlays before launch',
       'Keep Riot Client and Vanguard updated',
@@ -135,21 +164,39 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'moba',
     launchers: ['Riot Client'],
     antiCheat: ['vanguard'],
+    enforcementScope: 'title_dependent',
+    enforcementNotes:
+      'LoL runs Vanguard but does not inherit Valorant’s universal Windows 11 Secure Boot / TPM launch gate. Do not treat Valorant requirements as LoL requirements.',
     platformRequirements: {
       windows: {
         minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
-        secureBoot: { value: 'required', status: 'verified', source: riotVanguardSource },
-        tpm: { version: '2.0', status: 'required', source: riotVanguardSource },
-        bootMode: { value: 'UEFI', status: 'verified' },
+        secureBoot: {
+          value: 'not_required',
+          status: 'community-reported',
+          notes: 'Unlike Valorant, LoL is not documented as requiring Secure Boot for Windows 11 launch.',
+        },
+        tpm: {
+          status: 'not_required',
+          notes: 'Do not block LoL players solely because Valorant requires TPM 2.0.',
+        },
       },
       linux: {
         support: { value: 'not_supported', status: 'verified' },
       },
     },
-    antiCheatProfiles: [VENDOR_BASELINES.vanguard],
-    riskSignals: ['Secure Boot/TPM gaps', 'Kernel driver conflicts', 'Unauthorized third-party tools'],
+    antiCheatProfiles: [
+      {
+        ...VENDOR_BASELINES.vanguard,
+        secureBoot: 'not_required',
+        tpm20: 'not_required',
+        notes:
+          'Same Vanguard family as Valorant, different title enforcement. Never merge LoL and Valorant Secure Boot/TPM gates.',
+      },
+    ],
+    riskSignals: ['Assuming Valorant hardware gates apply to LoL', 'Kernel driver conflicts', 'Account credential reuse'],
     recommendedActions: [
-      'Meet Vanguard Secure Boot and TPM requirements',
+      'Do not enable Secure Boot solely because Valorant requires it — verify LoL’s current Riot guidance',
+      'Enable Riot 2FA and unique credentials',
       'Remove unsigned overlays that conflict with Vanguard',
     ],
     lastUpdated: '2026-12-04',
@@ -162,18 +209,30 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'battle-royale',
     launchers: ['Epic', 'Xbox app'],
     antiCheat: ['eac', 'eac_linux_v2'],
+    enforcementScope: 'tournaments_only',
+    enforcementNotes:
+      'On Windows, Secure Boot + TPM 2.0 + IOMMU are required for Fortnite tournaments — not documented as a universal casual-match gate. Linux uses EAC v2 integrity model. Steam Deck / Steam Machine are unsupported.',
     platformRequirements: {
       windows: {
         minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
-        secureBoot: { value: 'title_dependent', status: 'unverified' },
-        tpm: { version: '2.0', status: 'title_dependent' },
+        secureBoot: {
+          value: 'required',
+          status: 'verified',
+          notes: 'Required for all Fortnite tournaments on PC. Casual matchmaking is not the same gate.',
+        },
+        tpm: {
+          version: '2.0',
+          status: 'required',
+          notes: 'Tournament enforcement with Secure Boot and IOMMU.',
+        },
+        iommu: { value: 'required', notes: 'Tournament requirement on PC.' },
         virtualization: { value: 'conditional' },
-        notes: 'Windows EAC policy is title-dependent; do not assume Linux v2 rules apply on Windows.',
+        notes: 'Separate casual vs tournament posture. Do not merge with EAC Linux v2.',
       },
       linux: {
-        support: { value: 'conditional', status: 'community-reported' },
-        proton: { value: 'supported_in_beta', status: 'community-reported' },
-        secureBoot: { value: 'required', status: 'community-reported' },
+        support: { value: 'conditional', status: 'verified' },
+        proton: { value: 'supported_in_beta', status: 'verified' },
+        secureBoot: { value: 'required', status: 'verified' },
         tpm: { version: '2.0', status: 'required' },
         measuredBoot: { value: 'required' },
         iommu: { value: 'required' },
@@ -182,12 +241,12 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
         bpfLsm: { value: 'required' },
         signedKernel: { value: 'required' },
         notes:
-          'EAC Linux v2 beta path is materially stricter than a generic “Linux support” label. Graphical success ≠ anti-cheat success.',
+          'EAC Linux v2 beta (Epic, Dec 2026). Tested distros include Bazzite, CachyOS, Fedora, Omarchy, Ubuntu. Tournaments not yet supported on Linux.',
       },
       steamDeck: {
-        support: { value: 'conditional', status: 'community-reported' },
+        support: { value: 'not_supported', status: 'verified' },
         notes:
-          'Assess SteamOS version, Secure Boot / key enrollment, TPM, IOMMU, Proton version, and unsigned-module risk separately.',
+          'Epic: Steam Deck and Steam Machine lack Secure Boot features EAC Linux v2 requires. Do not mark compatible.',
       },
       console: {
         support: { value: true, status: 'verified' },
@@ -195,15 +254,15 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     },
     antiCheatProfiles: [VENDOR_BASELINES.eac, VENDOR_BASELINES.eac_linux_v2],
     riskSignals: [
+      'Expecting Steam Deck Fortnite via Linux beta',
+      'Tournament hardware gate surprises on Windows',
       'Unsigned Linux kernel or modules',
-      'Secure Boot / TPM gaps on Linux path',
-      'kexec enabled',
-      'Unofficial APK / sideload clients on mobile-adjacent setups',
+      'Unofficial APK / sideload clients',
     ],
     recommendedActions: [
-      'On Windows: keep Epic Games Launcher and EAC updated',
-      'On Linux: verify signed kernel, Secure Boot, TPM 2.0, IOMMU, lockdown, BPF LSM, and disabled kexec before purchase',
-      'Do not label Steam Deck compatible based on desktop Linux graphics alone',
+      'For tournaments on Windows: enable Secure Boot, TPM 2.0, and IOMMU before queueing',
+      'On Linux desktop: use a distro path Epic lists (e.g. Ubuntu/Fedora/Bazzite/CachyOS) with full EAC v2 integrity stack',
+      'Do not buy expecting Steam Deck support until Valve/Epic change Secure Boot posture',
     ],
     accountAdvice: ['Enable Epic 2FA', 'Avoid unofficial clients and APK mirrors'],
     lastUpdated: '2026-12-04',
@@ -215,21 +274,24 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     releaseStatus: 'released',
     genre: 'battle-royale',
     launchers: ['Steam', 'EA App', 'Xbox app'],
-    antiCheat: ['eac'],
+    antiCheat: ['javelin'],
+    enforcementScope: 'not_enforced',
+    enforcementNotes:
+      'Uses EA Javelin like Battlefield, but does not require Secure Boot. Do not copy Battlefield 6 gates onto Apex.',
     platformRequirements: {
       windows: {
         minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
-        secureBoot: { value: 'title_dependent', status: 'unverified' },
-        tpm: { status: 'title_dependent' },
+        secureBoot: { value: 'not_required', status: 'community-reported' },
+        tpm: { status: 'not_required' },
       },
       linux: {
         support: { value: 'unverified', status: 'unverified' },
         proton: { value: 'unverified' },
-        notes: 'Do not merge Windows EAC assumptions with EAC Linux v2.',
+        notes: 'Do not merge Windows Javelin/EAC assumptions with EAC Linux v2.',
       },
       console: { support: { value: true, status: 'verified' } },
     },
-    antiCheatProfiles: [VENDOR_BASELINES.eac],
+    antiCheatProfiles: [VENDOR_BASELINES.javelin],
     riskSignals: ['Overlay conflicts', 'Trainer / private-server adjacent software', 'Weak EA account 2FA'],
     recommendedActions: ['Enable EA account 2FA', 'Validate overlays before competitive sessions'],
     lastUpdated: '2026-12-04',
@@ -292,18 +354,30 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'fps',
     launchers: ['Ubisoft Connect', 'Steam', 'Xbox app'],
     antiCheat: ['battleye'],
+    enforcementScope: 'ranked_only',
+    enforcementNotes:
+      'Rainbow Six Siege X: Secure Boot, TPM 2.0, and memory integrity (HVCI) apply to Ranked Legend Division on PC — not a blanket launch ban for all modes.',
     platformRequirements: {
       windows: {
         minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
-        secureBoot: { value: 'title_dependent', status: 'unverified' },
-        tpm: { status: 'title_dependent' },
+        secureBoot: {
+          value: 'required',
+          status: 'community-reported',
+          notes: 'Required for Ranked Legend Division on PC (Siege X), not all playlists.',
+        },
+        tpm: { version: '2.0', status: 'required', notes: 'Legend Division gate.' },
+        hvciMemoryIntegrity: { value: 'required', notes: 'Legend Division requires Memory Integrity / HVCI.' },
       },
       linux: { support: { value: 'unverified', status: 'unverified' } },
       console: { support: { value: true, status: 'verified' } },
     },
     antiCheatProfiles: [VENDOR_BASELINES.battleye],
-    riskSignals: ['Overlay conflicts', 'Account takeover via Ubisoft credential reuse'],
-    recommendedActions: ['Enable Ubisoft 2FA', 'Review connected Steam / Xbox links'],
+    riskSignals: ['Legend Division hardware gate surprise', 'Overlay conflicts', 'Ubisoft credential reuse'],
+    recommendedActions: [
+      'If chasing Legend ranked: enable Secure Boot, TPM 2.0, and Memory Integrity',
+      'Enable Ubisoft 2FA',
+      'Review connected Steam / Xbox links',
+    ],
     lastUpdated: '2026-12-04',
   },
   {
@@ -403,22 +477,32 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     releaseStatus: 'released',
     genre: 'fps',
     launchers: ['Steam', 'EA App', 'Xbox app'],
-    antiCheat: ['eac', 'publisher_native'],
+    antiCheat: ['javelin'],
+    enforcementScope: 'all_online',
+    enforcementNotes:
+      'EA requires Secure Boot and TPM 2.0 to play on PC, plus a PC capable of HVCI/VBS (capability — not always that HVCI must stay on).',
     platformRequirements: {
       windows: {
-        minimumOs: { value: 'Windows 10 / Windows 11', status: 'community-reported' },
-        secureBoot: { value: 'required', status: 'community-reported' },
+        minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
+        secureBoot: { value: 'required', status: 'verified' },
         tpm: { version: '2.0', status: 'required' },
-        notes: 'Treat Secure Boot/TPM claims as title-verified only when EA publishes matching support docs.',
+        bootMode: { value: 'UEFI', status: 'verified' },
+        diskPartition: { value: 'GPT', status: 'verified' },
+        hvciMemoryIntegrity: {
+          value: 'conditional',
+          notes: 'EA asks for HVCI/VBS-capable hardware; that is not identical to “HVCI must be enabled”.',
+        },
+        notes: 'Follow EA Secure Boot and TPM guides before purchase.',
       },
       linux: { support: { value: 'unverified', status: 'unverified' } },
       console: { support: { value: true, status: 'verified' } },
     },
-    antiCheatProfiles: [VENDOR_BASELINES.eac],
-    riskSignals: ['Secure Boot/TPM gaps', 'DMA-style cheat hardware', 'EA account takeover'],
+    antiCheatProfiles: [VENDOR_BASELINES.javelin],
+    riskSignals: ['Secure Boot/TPM gaps', 'Legacy BIOS / MBR', 'EA account takeover'],
     recommendedActions: [
-      'Confirm Secure Boot and TPM 2.0 against EA’s current support article before purchase',
-      'Enable EA 2FA',
+      'Enable TPM 2.0 and Secure Boot (UEFI + GPT) per EA guides',
+      'Confirm motherboard supports HVCI/VBS capability',
+      'Enable EA 2FA before spending',
     ],
     lastUpdated: '2026-12-04',
   },
@@ -645,17 +729,28 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'fps',
     launchers: ['Steam', 'Epic', 'Xbox app'],
     antiCheat: ['eac'],
+    enforcementScope: 'wave_rollout',
+    enforcementNotes:
+      'Secure Boot required for some players since Update 2.6.0 (May 2024). Treat as a possible gate, not universal undocumented noise.',
     platformRequirements: {
       windows: {
         minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
-        secureBoot: { value: 'title_dependent', status: 'unverified' },
+        secureBoot: {
+          value: 'conditional',
+          status: 'community-reported',
+          notes: 'Enforced for some players after Update 2.6.0.',
+        },
       },
       linux: { support: { value: 'unverified', status: 'unverified' } },
       console: { support: { value: true, status: 'verified' } },
     },
     antiCheatProfiles: [VENDOR_BASELINES.eac],
-    riskSignals: ['Overlay conflicts', 'Account credential reuse'],
-    recommendedActions: ['Enable platform 2FA', 'Keep EAC updated via launcher'],
+    riskSignals: ['Partial Secure Boot rollout confusion', 'Overlay conflicts', 'Account credential reuse'],
+    recommendedActions: [
+      'Enable Secure Boot if the client prompts',
+      'Enable platform 2FA',
+      'Keep EAC updated via launcher',
+    ],
     lastUpdated: '2026-12-04',
   },
   {
@@ -701,6 +796,15 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'battle-royale',
     launchers: ['Battle.net', 'Steam', 'Xbox app'],
     antiCheat: ['ricochet'],
+    enforcementScope: 'all_online',
+    enforcementNotes: 'TPM 2.0 and Secure Boot required for any online Warzone mode.',
+    errorCodes: [
+      {
+        code: 'Failed Attestation Status',
+        meaning: 'Could not confirm TPM 2.0 / Secure Boot via attestation',
+        relatedTo: 'attestation',
+      },
+    ],
     platformRequirements: {
       windows: {
         minimumOs: {
@@ -762,20 +866,127 @@ export const MATRIX_GAMES: GameMatrixEntry[] = [
     genre: 'extraction-shooter',
     launchers: ['Steam', 'Publisher'],
     antiCheat: ['eac', 'publisher_native'],
+    enforcementScope: 'lobby_check_once',
+    enforcementNotes: 'Checks Secure Boot and TPM 2.0 once when entering the lobby — not a continuous ranked-only gate.',
     platformRequirements: {
       windows: {
         minimumOs: { value: 'Windows 10 / Windows 11', status: 'community-reported' },
-        secureBoot: { value: 'title_dependent', status: 'unverified' },
+        secureBoot: {
+          value: 'required',
+          status: 'community-reported',
+          notes: 'Lobby entry check.',
+        },
+        tpm: { version: '2.0', status: 'required', notes: 'Lobby entry check.' },
       },
       linux: { support: { value: 'unverified', status: 'unverified' } },
     },
     antiCheatProfiles: [VENDOR_BASELINES.eac],
-    riskSignals: ['Region-specific APK / unofficial client risk', 'Account trading fraud'],
+    riskSignals: ['Lobby hardware check failure', 'Region-specific APK / unofficial client risk', 'Account trading fraud'],
     recommendedActions: [
+      'Enable Secure Boot and TPM 2.0 before first lobby entry',
       'Use official storefronts only',
       'Avoid unofficial APKs and private clients',
       'Enable Steam Guard',
     ],
+    lastUpdated: '2026-12-04',
+  },
+  {
+    id: 'cod-bo7',
+    title: 'Call of Duty: Black Ops 7',
+    publisher: 'Activision',
+    releaseStatus: 'released',
+    genre: 'fps',
+    launchers: ['Steam', 'Battle.net', 'Xbox app'],
+    antiCheat: ['ricochet'],
+    enforcementScope: 'ranked_only',
+    enforcementNotes:
+      'TPM 2.0 and Secure Boot required. Players who fail may lose Ranked / some playlists and be placed in separate matchmaking pools — stricter than a soft warning.',
+    errorCodes: [
+      {
+        code: 'Failed Attestation Status',
+        meaning: 'TPM/Secure Boot attestation failed via Microsoft Azure Attestation',
+        relatedTo: 'attestation',
+      },
+    ],
+    platformRequirements: {
+      windows: {
+        minimumOs: {
+          value: 'Windows 10 22H2 or Windows 11',
+          status: 'verified',
+          source: activisionTpmSource,
+        },
+        secureBoot: { value: 'required', status: 'verified', source: activisionTpmSource },
+        tpm: { version: '2.0', status: 'required', source: activisionTpmSource },
+        bootMode: { value: 'UEFI', status: 'verified', source: activisionTpmSource },
+        diskPartition: { value: 'GPT', status: 'verified', source: activisionTpmSource },
+      },
+      linux: {
+        support: { value: 'unverified_or_not_supported', status: 'unverified' },
+        notes: 'Do not infer Linux support from other RICOCHET titles.',
+      },
+      console: { support: { value: true, status: 'verified' } },
+    },
+    antiCheatProfiles: [VENDOR_BASELINES.ricochet],
+    riskSignals: [
+      'Failed attestation → Ranked lock / separate pools',
+      'Legacy BIOS or MBR',
+      'Outdated AMD fTPM firmware',
+      'Declining CODBrokerInstaller / enrollaik prompts',
+    ],
+    recommendedActions: [
+      'Enable TPM 2.0 and Secure Boot (UEFI + GPT)',
+      'Update motherboard BIOS if attestation fails on supported hardware',
+      'Accept Windows attestation permission prompts when shown',
+      'Enable Activision 2FA before Ranked',
+    ],
+    accountAdvice: ['Enable Activision / Battle.net 2FA', 'Save recovery codes offline'],
+    lastUpdated: '2026-12-04',
+  },
+  {
+    id: 'faceit',
+    title: 'FACEIT Anti-Cheat (platform)',
+    publisher: 'FACEIT',
+    releaseStatus: 'released',
+    genre: 'esports-platform',
+    launchers: ['Steam', 'Publisher'],
+    antiCheat: ['faceit'],
+    enforcementScope: 'wave_rollout',
+    enforcementNotes:
+      'TPM 2.0 and Secure Boot required for all FACEIT Anti-Cheat users from 25 Nov 2025. IOMMU and VBS continue rolling out in waves (already required for many players, including high-Elo groups).',
+    platformRequirements: {
+      windows: {
+        minimumOs: { value: 'Windows 10 / Windows 11', status: 'verified' },
+        secureBoot: { value: 'required', status: 'verified' },
+        tpm: { version: '2.0', status: 'required' },
+        bootMode: { value: 'UEFI', status: 'verified' },
+        iommu: {
+          value: 'conditional',
+          notes: 'Wave rollout with VBS; already enforced for many player groups.',
+        },
+        hvciMemoryIntegrity: {
+          value: 'conditional',
+          notes: 'Paired with IOMMU/VBS rollout on FACEIT.',
+        },
+      },
+      linux: {
+        support: { value: 'not_supported', status: 'community-reported' },
+      },
+      steamDeck: {
+        support: { value: 'not_supported', status: 'community-reported' },
+      },
+    },
+    antiCheatProfiles: [VENDOR_BASELINES.faceit],
+    riskSignals: [
+      'Assuming casual Steam VAC settings are enough for FACEIT',
+      'IOMMU/VBS wave catching mid-season',
+      'Outdated BIOS / TPM attestation failures',
+    ],
+    recommendedActions: [
+      'Verify TPM 2.0 ready in tpm.msc and Secure Boot On in msinfo32',
+      'Enable IOMMU (Intel VT-d / AMD-Vi) before high-Elo requirements hit your account',
+      'Update motherboard BIOS if attestation/storage shows not ready',
+    ],
+    accountAdvice: ['Secure the Steam account linked to FACEIT', 'Enable Steam Guard Mobile Authenticator'],
     lastUpdated: '2026-12-04',
   },
   {

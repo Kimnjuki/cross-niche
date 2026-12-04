@@ -1,0 +1,2385 @@
+{
+  "meta": {
+    "name": "The Grid Nexus Anti-Cheat Compatibility Matrix",
+    "license": "CC BY 4.0",
+    "attribution": "The Grid Nexus",
+    "url": "https://thegridnexus.com/tools/anti-cheat-matrix",
+    "dataUrl": "https://thegridnexus.com/data/anti-cheat-matrix.json",
+    "generatedAt": "2026-12-04",
+    "note": "Document-based, versioned requirements — not a live device scan or safety certification."
+  },
+  "games": [
+    {
+      "id": "cod-mw4",
+      "title": "Call of Duty: Modern Warfare 4",
+      "publisher": "Activision",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Steam",
+        "Battle.net",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "ricochet"
+      ],
+      "enforcementScope": "all_online",
+      "enforcementNotes": "TPM 2.0 and Secure Boot required for any online mode. Players who fail attestation cannot play online.",
+      "errorCodes": [
+        {
+          "code": "Failed Attestation Status",
+          "meaning": "Could not confirm TPM 2.0 / Secure Boot via attestation",
+          "relatedTo": "attestation"
+        }
+      ],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 22H2 or Windows 11",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "bootMode": {
+            "value": "UEFI",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "diskPartition": {
+            "value": "GPT",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "virtualization": {
+            "value": "conditional",
+            "notes": "VM / nested setups are case-by-case; DMA passthrough is high risk."
+          },
+          "hvciMemoryIntegrity": {
+            "value": "recommended_or_title_dependent"
+          },
+          "notes": "Supported Intel platforms begin at 8th Gen with Intel PTT; AMD platforms begin at Ryzen 2000-series with fTPM."
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          },
+          "proton": {
+            "value": "unverified"
+          },
+          "notes": "Do not infer Linux support from another RICOCHET-protected title."
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          },
+          "crossPlayRisk": {
+            "value": "account_and_harassment_exposure",
+            "notes": "Console players inherit cross-play account and social exposure."
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "ricochet",
+          "displayName": "Activision RICOCHET",
+          "kernelComponent": "possible",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "active",
+          "vmCompatibility": "case_by_case",
+          "notes": "Strict hardware gate for specified Call of Duty titles. Per-title verification required — do not assume identical rules across the CoD portfolio.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Legacy BIOS or MBR disk",
+        "TPM disabled in UEFI",
+        "Custom unsigned kernel or bootloader",
+        "Virtual machine without approved passthrough configuration",
+        "DMA capture card or second-PC setup",
+        "Unknown mods, trainers, or cheat-adjacent software"
+      ],
+      "recommendedActions": [
+        "Enable TPM 2.0 in UEFI",
+        "Switch boot mode from Legacy to UEFI",
+        "Convert disk partitioning from MBR to GPT only after backup",
+        "Enable Secure Boot",
+        "Remove unverified cheat tools and DMA hardware before launch",
+        "Re-run the readiness scan after BIOS changes"
+      ],
+      "accountAdvice": [
+        "Enable Activision / Battle.net 2FA before purchase",
+        "Save recovery codes offline",
+        "Review linked Xbox / Steam accounts"
+      ],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "valorant",
+      "title": "Valorant",
+      "publisher": "Riot Games",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Riot Client"
+      ],
+      "antiCheat": [
+        "vanguard"
+      ],
+      "enforcementScope": "launch",
+      "enforcementNotes": "On Windows 11, Riot requires TPM 2.0 and UEFI Secure Boot to launch. Windows 10 is not normally gated the same way, but VAN:RESTRICTION can still demand security stack updates.",
+      "errorCodes": [
+        {
+          "code": "VAN 9001",
+          "meaning": "TPM 2.0 not detected / not enabled",
+          "relatedTo": "tpm"
+        },
+        {
+          "code": "VAN 9003",
+          "meaning": "Secure Boot not enabled",
+          "relatedTo": "secure_boot"
+        },
+        {
+          "code": "VAN 9005",
+          "meaning": "UEFI / TPM / VBS security requirements not met",
+          "relatedTo": "boot_stack"
+        }
+      ],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 (19041+) or Windows 11",
+            "status": "verified",
+            "source": {
+              "label": "Riot Support — Vanguard system requirements",
+              "url": "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            },
+            "notes": "Win11 additionally requires TPM 2.0 + UEFI Secure Boot per official specs."
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified",
+            "source": {
+              "label": "Riot Support — Vanguard system requirements",
+              "url": "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            },
+            "notes": "Required on Windows 11 to launch. Confirm with playvalorant.com/specs."
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "source": {
+              "label": "Riot Support — Vanguard system requirements",
+              "url": "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "bootMode": {
+            "value": "UEFI",
+            "status": "verified"
+          },
+          "virtualization": {
+            "value": "conditional",
+            "notes": "VMs are generally unsupported for competitive play."
+          },
+          "hvciMemoryIntegrity": {
+            "value": "conditional"
+          },
+          "iommu": {
+            "value": "conditional",
+            "notes": "Required for some accounts / Vanguard Pre-Check paths."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "not_supported",
+            "status": "verified"
+          },
+          "notes": "Vanguard does not support Linux desktop or Proton play."
+        },
+        "steamDeck": {
+          "support": {
+            "value": "not_supported",
+            "status": "verified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          },
+          "notes": "Console clients do not use PC Vanguard; account security still matters."
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "vanguard",
+          "displayName": "Riot Vanguard",
+          "kernelComponent": "yes",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "not_supported",
+          "notes": "High-sensitivity Windows profile with explicit pre-launch Secure Boot / TPM / VBS checks.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Riot Support — Vanguard",
+              "url": "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Secure Boot disabled (especially on Windows 11)",
+        "TPM 2.0 missing or disabled",
+        "Hypervisor / VM environments",
+        "Conflicting kernel drivers and overlays"
+      ],
+      "recommendedActions": [
+        "On Windows 11: enable Secure Boot and TPM 2.0 in UEFI",
+        "Boot Windows in UEFI mode on a GPT disk",
+        "Close conflicting overlays before launch",
+        "Keep Riot Client and Vanguard updated"
+      ],
+      "accountAdvice": [
+        "Enable Riot 2FA",
+        "Use a unique password for Riot account"
+      ],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "league-of-legends",
+      "title": "League of Legends",
+      "publisher": "Riot Games",
+      "releaseStatus": "released",
+      "genre": "moba",
+      "launchers": [
+        "Riot Client"
+      ],
+      "antiCheat": [
+        "vanguard"
+      ],
+      "enforcementScope": "title_dependent",
+      "enforcementNotes": "LoL runs Vanguard but does not inherit Valorant’s universal Windows 11 Secure Boot / TPM launch gate. Do not treat Valorant requirements as LoL requirements.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "not_required",
+            "status": "community-reported",
+            "notes": "Unlike Valorant, LoL is not documented as requiring Secure Boot for Windows 11 launch."
+          },
+          "tpm": {
+            "status": "not_required",
+            "notes": "Do not block LoL players solely because Valorant requires TPM 2.0."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "not_supported",
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "vanguard",
+          "displayName": "Riot Vanguard",
+          "kernelComponent": "yes",
+          "secureBoot": "not_required",
+          "tpm20": "not_required",
+          "remoteAttestation": "used",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "not_supported",
+          "notes": "Same Vanguard family as Valorant, different title enforcement. Never merge LoL and Valorant Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Riot Support — Vanguard",
+              "url": "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Assuming Valorant hardware gates apply to LoL",
+        "Kernel driver conflicts",
+        "Account credential reuse"
+      ],
+      "recommendedActions": [
+        "Do not enable Secure Boot solely because Valorant requires it — verify LoL’s current Riot guidance",
+        "Enable Riot 2FA and unique credentials",
+        "Remove unsigned overlays that conflict with Vanguard"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "fortnite",
+      "title": "Fortnite",
+      "publisher": "Epic Games",
+      "releaseStatus": "released",
+      "genre": "battle-royale",
+      "launchers": [
+        "Epic",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "eac",
+        "eac_linux_v2"
+      ],
+      "enforcementScope": "tournaments_only",
+      "enforcementNotes": "On Windows, Secure Boot + TPM 2.0 + IOMMU are required for Fortnite tournaments — not documented as a universal casual-match gate. Linux uses EAC v2 integrity model. Steam Deck / Steam Machine are unsupported.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified",
+            "notes": "Required for all Fortnite tournaments on PC. Casual matchmaking is not the same gate."
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "notes": "Tournament enforcement with Secure Boot and IOMMU."
+          },
+          "iommu": {
+            "value": "required",
+            "notes": "Tournament requirement on PC."
+          },
+          "virtualization": {
+            "value": "conditional"
+          },
+          "notes": "Separate casual vs tournament posture. Do not merge with EAC Linux v2."
+        },
+        "linux": {
+          "support": {
+            "value": "conditional",
+            "status": "verified"
+          },
+          "proton": {
+            "value": "supported_in_beta",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified"
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required"
+          },
+          "measuredBoot": {
+            "value": "required"
+          },
+          "iommu": {
+            "value": "required"
+          },
+          "kernelLockdown": {
+            "value": "integrity mode required"
+          },
+          "kexec": {
+            "value": "must_be_disabled"
+          },
+          "bpfLsm": {
+            "value": "required"
+          },
+          "signedKernel": {
+            "value": "required"
+          },
+          "notes": "EAC Linux v2 beta (Epic, Dec 2026). Tested distros include Bazzite, CachyOS, Fedora, Omarchy, Ubuntu. Tournaments not yet supported on Linux."
+        },
+        "steamDeck": {
+          "support": {
+            "value": "not_supported",
+            "status": "verified"
+          },
+          "notes": "Epic: Steam Deck and Steam Machine lack Secure Boot features EAC Linux v2 requires. Do not mark compatible."
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        },
+        {
+          "vendor": "eac_linux_v2",
+          "displayName": "Easy Anti-Cheat Linux v2",
+          "kernelComponent": "yes",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "not_supported",
+          "notes": "Requires trusted signed kernel, Secure Boot, TPM 2.0, measured boot, IOMMU, kernel lockdown (integrity), disabled kexec, and active BPF LSM.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Epic — Fortnite on Linux (Proton / EAC)",
+              "url": "https://www.fortnite.com/",
+              "verifiedAt": "2026-12-04",
+              "status": "community-reported"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Expecting Steam Deck Fortnite via Linux beta",
+        "Tournament hardware gate surprises on Windows",
+        "Unsigned Linux kernel or modules",
+        "Unofficial APK / sideload clients"
+      ],
+      "recommendedActions": [
+        "For tournaments on Windows: enable Secure Boot, TPM 2.0, and IOMMU before queueing",
+        "On Linux desktop: use a distro path Epic lists (e.g. Ubuntu/Fedora/Bazzite/CachyOS) with full EAC v2 integrity stack",
+        "Do not buy expecting Steam Deck support until Valve/Epic change Secure Boot posture"
+      ],
+      "accountAdvice": [
+        "Enable Epic 2FA",
+        "Avoid unofficial clients and APK mirrors"
+      ],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "apex-legends",
+      "title": "Apex Legends",
+      "publisher": "Electronic Arts",
+      "releaseStatus": "released",
+      "genre": "battle-royale",
+      "launchers": [
+        "Steam",
+        "EA App",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "javelin"
+      ],
+      "enforcementScope": "not_enforced",
+      "enforcementNotes": "Uses EA Javelin like Battlefield, but does not require Secure Boot. Do not copy Battlefield 6 gates onto Apex.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "not_required",
+            "status": "community-reported"
+          },
+          "tpm": {
+            "status": "not_required"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          },
+          "proton": {
+            "value": "unverified"
+          },
+          "notes": "Do not merge Windows Javelin/EAC assumptions with EAC Linux v2."
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "javelin",
+          "displayName": "EA Javelin",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Per-title. Battlefield 6 requires Secure Boot, TPM 2.0, and a PC capable of HVCI/VBS — capability ≠ always-on. Apex Legends does not require Secure Boot.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "EA — Secure Boot",
+              "url": "https://help.ea.com/en/articles/technical-issues/secure-boot/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            },
+            {
+              "label": "EA — TPM 2.0",
+              "url": "https://help.ea.com/en/articles/technical-issues/tpm-2-0/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Overlay conflicts",
+        "Trainer / private-server adjacent software",
+        "Weak EA account 2FA"
+      ],
+      "recommendedActions": [
+        "Enable EA account 2FA",
+        "Validate overlays before competitive sessions"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "pubg",
+      "title": "PUBG: Battlegrounds",
+      "publisher": "Krafton",
+      "releaseStatus": "released",
+      "genre": "battle-royale",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "battleye",
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "title_dependent"
+          },
+          "notes": "BattlEye policy is title-specific; region-aware anti-cheat roadmaps may change enforcement."
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "battleye",
+          "displayName": "BattlEye",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "No universal vendor-wide Secure Boot/TPM baseline. Per-game override required.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "BattlEye",
+              "url": "https://www.battleye.com/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Third-party overlays",
+        "Account trading exposure",
+        "Region-specific scam campaigns"
+      ],
+      "recommendedActions": [
+        "Keep BattlEye and game client updated",
+        "Enable Steam / Xbox 2FA before spending on cosmetics"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "escape-from-tarkov",
+      "title": "Escape from Tarkov",
+      "publisher": "Battlestate Games",
+      "releaseStatus": "released",
+      "genre": "extraction-shooter",
+      "launchers": [
+        "Publisher"
+      ],
+      "antiCheat": [
+        "battleye"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "unverified"
+          },
+          "virtualization": {
+            "value": "conditional"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "not_supported",
+            "status": "community-reported"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "battleye",
+          "displayName": "BattlEye",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "No universal vendor-wide Secure Boot/TPM baseline. Per-game override required.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "BattlEye",
+              "url": "https://www.battleye.com/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Cheat-adjacent software",
+        "Account marketplace fraud",
+        "Malicious mods"
+      ],
+      "recommendedActions": [
+        "Avoid third-party trainers",
+        "Use unique credentials and 2FA on linked email"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "rainbow-six-siege",
+      "title": "Tom Clancy's Rainbow Six Siege",
+      "publisher": "Ubisoft",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Ubisoft Connect",
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "battleye"
+      ],
+      "enforcementScope": "ranked_only",
+      "enforcementNotes": "Rainbow Six Siege X: Secure Boot, TPM 2.0, and memory integrity (HVCI) apply to Ranked Legend Division on PC — not a blanket launch ban for all modes.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "community-reported",
+            "notes": "Required for Ranked Legend Division on PC (Siege X), not all playlists."
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "notes": "Legend Division gate."
+          },
+          "hvciMemoryIntegrity": {
+            "value": "required",
+            "notes": "Legend Division requires Memory Integrity / HVCI."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "battleye",
+          "displayName": "BattlEye",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "No universal vendor-wide Secure Boot/TPM baseline. Per-game override required.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "BattlEye",
+              "url": "https://www.battleye.com/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Legend Division hardware gate surprise",
+        "Overlay conflicts",
+        "Ubisoft credential reuse"
+      ],
+      "recommendedActions": [
+        "If chasing Legend ranked: enable Secure Boot, TPM 2.0, and Memory Integrity",
+        "Enable Ubisoft 2FA",
+        "Review connected Steam / Xbox links"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "destiny-2",
+      "title": "Destiny 2",
+      "publisher": "Bungie",
+      "releaseStatus": "released",
+      "genre": "looter-shooter",
+      "launchers": [
+        "Steam",
+        "Epic",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "battleye"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "title_dependent"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "battleye",
+          "displayName": "BattlEye",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "No universal vendor-wide Secure Boot/TPM baseline. Per-game override required.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "BattlEye",
+              "url": "https://www.battleye.com/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Account recovery social engineering",
+        "Third-party “recovery” sites"
+      ],
+      "recommendedActions": [
+        "Enable Steam / Bungie 2FA",
+        "Ignore unsolicited recovery offers"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "publisher": "Facepunch Studios",
+      "releaseStatus": "released",
+      "genre": "survival",
+      "launchers": [
+        "Steam"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "title_dependent"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          },
+          "proton": {
+            "value": "conditional"
+          },
+          "notes": "Linux EAC support is title-dependent; verify current ProtonDB + EAC status before purchase."
+        },
+        "steamDeck": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Malicious mods",
+        "Server plugin abuse",
+        "Steam trade phishing"
+      ],
+      "recommendedActions": [
+        "Prefer official servers / trusted hosts",
+        "Enable Steam Guard Mobile Authenticator"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "lost-ark",
+      "title": "Lost Ark",
+      "publisher": "Amazon Games / Smilegate",
+      "releaseStatus": "released",
+      "genre": "mmo",
+      "launchers": [
+        "Steam"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "RMT / account trading scams",
+        "Phishing for Steam / Amazon credentials"
+      ],
+      "recommendedActions": [
+        "Enable Steam Guard",
+        "Never share account credentials for “carries”"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "new-world",
+      "title": "New World",
+      "publisher": "Amazon Games",
+      "releaseStatus": "released",
+      "genre": "mmo",
+      "launchers": [
+        "Steam"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Credential phishing",
+        "Malicious overlays"
+      ],
+      "recommendedActions": [
+        "Keep Steam Guard on",
+        "Avoid unofficial launchers"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "battlefield-6",
+      "title": "Battlefield 6",
+      "publisher": "Electronic Arts",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Steam",
+        "EA App",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "javelin"
+      ],
+      "enforcementScope": "all_online",
+      "enforcementNotes": "EA requires Secure Boot and TPM 2.0 to play on PC, plus a PC capable of HVCI/VBS (capability — not always that HVCI must stay on).",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified"
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required"
+          },
+          "bootMode": {
+            "value": "UEFI",
+            "status": "verified"
+          },
+          "diskPartition": {
+            "value": "GPT",
+            "status": "verified"
+          },
+          "hvciMemoryIntegrity": {
+            "value": "conditional",
+            "notes": "EA asks for HVCI/VBS-capable hardware; that is not identical to “HVCI must be enabled”."
+          },
+          "notes": "Follow EA Secure Boot and TPM guides before purchase."
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "javelin",
+          "displayName": "EA Javelin",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Per-title. Battlefield 6 requires Secure Boot, TPM 2.0, and a PC capable of HVCI/VBS — capability ≠ always-on. Apex Legends does not require Secure Boot.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "EA — Secure Boot",
+              "url": "https://help.ea.com/en/articles/technical-issues/secure-boot/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            },
+            {
+              "label": "EA — TPM 2.0",
+              "url": "https://help.ea.com/en/articles/technical-issues/tpm-2-0/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Secure Boot/TPM gaps",
+        "Legacy BIOS / MBR",
+        "EA account takeover"
+      ],
+      "recommendedActions": [
+        "Enable TPM 2.0 and Secure Boot (UEFI + GPT) per EA guides",
+        "Confirm motherboard supports HVCI/VBS capability",
+        "Enable EA 2FA before spending"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "overwatch-2",
+      "title": "Overwatch 2",
+      "publisher": "Blizzard",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Battle.net",
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Blizzard anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "unverified",
+          "tpm20": "unverified",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "lastVerified": "2026-12-04",
+          "sources": [],
+          "notes": "Publisher has not published a universal Secure Boot/TPM matrix for this title in our verified set."
+        }
+      ],
+      "riskSignals": [
+        "Battle.net credential stuffing",
+        "Fake GM / support Discord scams"
+      ],
+      "recommendedActions": [
+        "Enable Battle.net 2FA",
+        "Ignore unsolicited “support” DMs"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "cs2",
+      "title": "Counter-Strike 2",
+      "publisher": "Valve",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Steam"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "not_required",
+            "status": "community-reported"
+          },
+          "tpm": {
+            "status": "not_required"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "supported",
+            "status": "verified"
+          },
+          "proton": {
+            "value": "native_or_proton",
+            "status": "verified"
+          }
+        },
+        "steamDeck": {
+          "support": {
+            "value": "supported",
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Valve Anti-Cheat (VAC) + Trust Factor",
+          "kernelComponent": "no",
+          "secureBoot": "not_required",
+          "tpm20": "not_required",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Steam — VAC",
+              "url": "https://help.steampowered.com/en/faqs/view/3D2D-5B5D-A4F3-9C8A",
+              "verifiedAt": "2026-12-04",
+              "status": "community-reported"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Skin marketplace phishing",
+        "API key theft",
+        "Malicious CS2 workshop items"
+      ],
+      "recommendedActions": [
+        "Enable Steam Guard Mobile Authenticator",
+        "Revoke unknown Steam Web API keys",
+        "Avoid third-party “skin unlock” sites"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "dota-2",
+      "title": "Dota 2",
+      "publisher": "Valve",
+      "releaseStatus": "released",
+      "genre": "moba",
+      "launchers": [
+        "Steam"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "not_required",
+            "status": "community-reported"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "supported",
+            "status": "verified"
+          }
+        },
+        "steamDeck": {
+          "support": {
+            "value": "supported",
+            "status": "community-reported"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Valve / Dota anti-cheat stack",
+          "kernelComponent": "no",
+          "secureBoot": "not_required",
+          "tpm20": "not_required",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "lastVerified": "2026-12-04",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Steam phishing",
+        "Tournament / ticket scams"
+      ],
+      "recommendedActions": [
+        "Steam Guard on",
+        "Never share Steam Guard codes"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "halo-infinite",
+      "title": "Halo Infinite",
+      "publisher": "Xbox Game Studios",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Xbox / Easy Anti-Cheat (title-dependent)",
+          "kernelComponent": "unverified",
+          "secureBoot": "unverified",
+          "tpm20": "unverified",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "lastVerified": "2026-12-04",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Microsoft account takeover",
+        "Cross-play harassment"
+      ],
+      "recommendedActions": [
+        "Enable Microsoft Authenticator (not SMS-only)",
+        "Review Xbox privacy settings"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "rocket-league",
+      "title": "Rocket League",
+      "publisher": "Epic Games",
+      "releaseStatus": "released",
+      "genre": "sports",
+      "launchers": [
+        "Epic",
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          },
+          "proton": {
+            "value": "conditional"
+          }
+        },
+        "steamDeck": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Epic account phishing",
+        "Trade / item scams on linked accounts"
+      ],
+      "recommendedActions": [
+        "Epic 2FA",
+        "Avoid third-party “item unlock” tools"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "deadlock",
+      "title": "Deadlock",
+      "publisher": "Valve",
+      "releaseStatus": "beta",
+      "genre": "hero-shooter",
+      "launchers": [
+        "Steam"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "community-reported"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "steamDeck": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Valve anti-cheat (invite/beta)",
+          "kernelComponent": "unverified",
+          "secureBoot": "unverified",
+          "tpm20": "unverified",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Beta policies change quickly — mark unverified until Valve publishes stable requirements.",
+          "lastVerified": "2026-12-04",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Invite phishing",
+        "Fake client downloads"
+      ],
+      "recommendedActions": [
+        "Only install via Steam",
+        "Ignore Discord “invite key” sellers"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "the-finals",
+      "title": "THE FINALS",
+      "publisher": "Embark Studios / Nexon",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Steam",
+        "Epic",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": "wave_rollout",
+      "enforcementNotes": "Secure Boot required for some players since Update 2.6.0 (May 2024). Treat as a possible gate, not universal undocumented noise.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "conditional",
+            "status": "community-reported",
+            "notes": "Enforced for some players after Update 2.6.0."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Partial Secure Boot rollout confusion",
+        "Overlay conflicts",
+        "Account credential reuse"
+      ],
+      "recommendedActions": [
+        "Enable Secure Boot if the client prompts",
+        "Enable platform 2FA",
+        "Keep EAC updated via launcher"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "helldivers-2",
+      "title": "Helldivers 2",
+      "publisher": "Sony / Arrowhead",
+      "releaseStatus": "released",
+      "genre": "co-op-shooter",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "nprotect"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          },
+          "virtualization": {
+            "value": "conditional",
+            "notes": "Some kernel security tools historically conflicted — verify current patch notes."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "nprotect",
+          "displayName": "nProtect GameGuard",
+          "kernelComponent": "possible",
+          "secureBoot": "unverified",
+          "tpm20": "unverified",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "lastVerified": "2026-12-04",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Kernel-tool conflicts",
+        "PSN / Steam link account phishing"
+      ],
+      "recommendedActions": [
+        "Keep game and GameGuard updated",
+        "Protect linked PSN / Steam accounts"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "warzone",
+      "title": "Call of Duty: Warzone",
+      "publisher": "Activision",
+      "releaseStatus": "released",
+      "genre": "battle-royale",
+      "launchers": [
+        "Battle.net",
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "ricochet"
+      ],
+      "enforcementScope": "all_online",
+      "enforcementNotes": "TPM 2.0 and Secure Boot required for any online Warzone mode.",
+      "errorCodes": [
+        {
+          "code": "Failed Attestation Status",
+          "meaning": "Could not confirm TPM 2.0 / Secure Boot via attestation",
+          "relatedTo": "attestation"
+        }
+      ],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 22H2 or Windows 11",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "bootMode": {
+            "value": "UEFI",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "diskPartition": {
+            "value": "GPT",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          },
+          "notes": "Do not infer support from other RICOCHET titles."
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "ricochet",
+          "displayName": "Activision RICOCHET",
+          "kernelComponent": "possible",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "active",
+          "vmCompatibility": "case_by_case",
+          "notes": "Strict hardware gate for specified Call of Duty titles. Per-title verification required — do not assume identical rules across the CoD portfolio.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Legacy BIOS / MBR",
+        "TPM disabled",
+        "DMA second-PC setups",
+        "Activision account phishing"
+      ],
+      "recommendedActions": [
+        "Enable TPM 2.0 and Secure Boot",
+        "Use UEFI + GPT",
+        "Enable Activision 2FA before Cosmetics / Battle Pass spend"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "marvel-rivals",
+      "title": "Marvel Rivals",
+      "publisher": "NetEase",
+      "releaseStatus": "released",
+      "genre": "hero-shooter",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Launcher phishing",
+        "Unofficial skin tools"
+      ],
+      "recommendedActions": [
+        "Install only via Steam / Xbox",
+        "Enable platform 2FA"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "delta-force",
+      "title": "Delta Force",
+      "publisher": "TiMi / Tencent",
+      "releaseStatus": "released",
+      "genre": "extraction-shooter",
+      "launchers": [
+        "Steam",
+        "Publisher"
+      ],
+      "antiCheat": [
+        "eac",
+        "publisher_native"
+      ],
+      "enforcementScope": "lobby_check_once",
+      "enforcementNotes": "Checks Secure Boot and TPM 2.0 once when entering the lobby — not a continuous ranked-only gate.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "community-reported"
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "community-reported",
+            "notes": "Lobby entry check."
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "notes": "Lobby entry check."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Lobby hardware check failure",
+        "Region-specific APK / unofficial client risk",
+        "Account trading fraud"
+      ],
+      "recommendedActions": [
+        "Enable Secure Boot and TPM 2.0 before first lobby entry",
+        "Use official storefronts only",
+        "Avoid unofficial APKs and private clients",
+        "Enable Steam Guard"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "cod-bo7",
+      "title": "Call of Duty: Black Ops 7",
+      "publisher": "Activision",
+      "releaseStatus": "released",
+      "genre": "fps",
+      "launchers": [
+        "Steam",
+        "Battle.net",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "ricochet"
+      ],
+      "enforcementScope": "ranked_only",
+      "enforcementNotes": "TPM 2.0 and Secure Boot required. Players who fail may lose Ranked / some playlists and be placed in separate matchmaking pools — stricter than a soft warning.",
+      "errorCodes": [
+        {
+          "code": "Failed Attestation Status",
+          "meaning": "TPM/Secure Boot attestation failed via Microsoft Azure Attestation",
+          "relatedTo": "attestation"
+        }
+      ],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 22H2 or Windows 11",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "bootMode": {
+            "value": "UEFI",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          },
+          "diskPartition": {
+            "value": "GPT",
+            "status": "verified",
+            "source": {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          },
+          "notes": "Do not infer Linux support from other RICOCHET titles."
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "ricochet",
+          "displayName": "Activision RICOCHET",
+          "kernelComponent": "possible",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "active",
+          "vmCompatibility": "case_by_case",
+          "notes": "Strict hardware gate for specified Call of Duty titles. Per-title verification required — do not assume identical rules across the CoD portfolio.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Activision — TPM and Secure Boot",
+              "url": "https://support.activision.com/articles/trusted-platform-module-and-secure-boot",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Failed attestation → Ranked lock / separate pools",
+        "Legacy BIOS or MBR",
+        "Outdated AMD fTPM firmware",
+        "Declining CODBrokerInstaller / enrollaik prompts"
+      ],
+      "recommendedActions": [
+        "Enable TPM 2.0 and Secure Boot (UEFI + GPT)",
+        "Update motherboard BIOS if attestation fails on supported hardware",
+        "Accept Windows attestation permission prompts when shown",
+        "Enable Activision 2FA before Ranked"
+      ],
+      "accountAdvice": [
+        "Enable Activision / Battle.net 2FA",
+        "Save recovery codes offline"
+      ],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "faceit",
+      "title": "FACEIT Anti-Cheat (platform)",
+      "publisher": "FACEIT",
+      "releaseStatus": "released",
+      "genre": "esports-platform",
+      "launchers": [
+        "Steam",
+        "Publisher"
+      ],
+      "antiCheat": [
+        "faceit"
+      ],
+      "enforcementScope": "wave_rollout",
+      "enforcementNotes": "TPM 2.0 and Secure Boot required for all FACEIT Anti-Cheat users from 25 Nov 2025. IOMMU and VBS continue rolling out in waves (already required for many players, including high-Elo groups).",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "required",
+            "status": "verified"
+          },
+          "tpm": {
+            "version": "2.0",
+            "status": "required"
+          },
+          "bootMode": {
+            "value": "UEFI",
+            "status": "verified"
+          },
+          "iommu": {
+            "value": "conditional",
+            "notes": "Wave rollout with VBS; already enforced for many player groups."
+          },
+          "hvciMemoryIntegrity": {
+            "value": "conditional",
+            "notes": "Paired with IOMMU/VBS rollout on FACEIT."
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "not_supported",
+            "status": "community-reported"
+          }
+        },
+        "steamDeck": {
+          "support": {
+            "value": "not_supported",
+            "status": "community-reported"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "faceit",
+          "displayName": "FACEIT Anti-Cheat",
+          "kernelComponent": "yes",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "not_supported",
+          "notes": "From 25 Nov 2025: TPM 2.0 + Secure Boot required for all players. IOMMU + VBS rolling out in waves (already enforced for many high-Elo groups).",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "FACEIT — PC changes before anti-cheat",
+              "url": "https://support.faceit.com/hc/en-us/articles/23117375791772-How-can-I-check-if-I-need-to-make-any-changes-to-my-PC-before-using-the-FACEIT-Anti-Cheat",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Assuming casual Steam VAC settings are enough for FACEIT",
+        "IOMMU/VBS wave catching mid-season",
+        "Outdated BIOS / TPM attestation failures"
+      ],
+      "recommendedActions": [
+        "Verify TPM 2.0 ready in tpm.msc and Secure Boot On in msinfo32",
+        "Enable IOMMU (Intel VT-d / AMD-Vi) before high-Elo requirements hit your account",
+        "Update motherboard BIOS if attestation/storage shows not ready"
+      ],
+      "accountAdvice": [
+        "Secure the Steam account linked to FACEIT",
+        "Enable Steam Guard Mobile Authenticator"
+      ],
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "gta-online",
+      "title": "GTA Online",
+      "publisher": "Rockstar Games",
+      "releaseStatus": "released",
+      "genre": "open-world",
+      "launchers": [
+        "Rockstar Launcher",
+        "Steam",
+        "Epic",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Rockstar anti-cheat / recovery systems",
+          "kernelComponent": "unverified",
+          "secureBoot": "unverified",
+          "tpm20": "unverified",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "lastVerified": "2026-12-04",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Mod menus / malware",
+        "Account takeover",
+        "Shark Card phishing"
+      ],
+      "recommendedActions": [
+        "Enable Rockstar / Steam / Epic 2FA",
+        "Avoid cracked clients and unknown “mod menus”"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-04"
+    }
+  ]
+}

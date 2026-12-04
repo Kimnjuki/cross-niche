@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Shield, Target, Zap, Activity, Gamepad2, ArrowRight } from 'lucide-react';
+import { Shield, Cpu, Zap, Activity, Gamepad2, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const tools = [
   {
-    href: '/tools/nexusguard',
-    icon: Shield,
-    label: 'NexusGuard',
-    sub: 'Threat assessment',
-    color: 'text-security hover:bg-security/10 border-security/20',
+    href: '/tools/anti-cheat-matrix',
+    icon: Cpu,
+    label: 'Anti-Cheat Matrix',
+    sub: 'TPM · Secure Boot',
+    color: 'text-gaming hover:bg-gaming/10 border-gaming/20',
   },
   {
     href: '/tools/steam-scanner',
@@ -18,11 +18,11 @@ const tools = [
     color: 'text-gaming hover:bg-gaming/10 border-gaming/20',
   },
   {
-    href: '/breach-sim',
-    icon: Target,
-    label: 'Breach Sim',
-    sub: 'Attack scenarios',
-    color: 'text-tech hover:bg-tech/10 border-tech/20',
+    href: '/tools/gaming-security-checkup',
+    icon: Shield,
+    label: 'Security Checkup',
+    sub: 'Account readiness',
+    color: 'text-security hover:bg-security/10 border-security/20',
   },
   {
     href: '/security-score',

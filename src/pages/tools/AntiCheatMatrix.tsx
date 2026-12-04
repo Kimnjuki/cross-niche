@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { ToolPageSEO, ToolCrossLinks } from '@/components/tools/ToolPageSEO';
-import { MATRIX_GAMES, searchGames } from '@/lib/antiCheat/games';
+import { MATRIX_GAMES, getGameById, searchGames } from '@/lib/antiCheat/games';
 import {
   BAND_LABELS,
   WEIGHTS,
@@ -42,6 +42,14 @@ import {
 } from 'lucide-react';
 
 type Phase = 'game' | 'device' | 'scan' | 'results';
+
+const ERROR_SHORTCUTS = [
+  { code: 'VAN 9001', gameId: 'valorant', hint: 'TPM 2.0 missing' },
+  { code: 'VAN 9003', gameId: 'valorant', hint: 'Secure Boot off' },
+  { code: 'VAN 9005', gameId: 'valorant', hint: 'UEFI / TPM / VBS stack' },
+  { code: 'Failed Attestation', gameId: 'warzone', hint: 'COD TPM/Secure Boot' },
+  { code: 'FACEIT TPM', gameId: 'faceit', hint: 'Platform anti-cheat gate' },
+] as const;
 
 const DEVICE_OPTIONS: { id: DeviceProfile; label: string; hint: string }[] = [
   { id: 'windows_pc', label: 'Windows PC', hint: 'Win10/11 · UEFI · TPM' },
@@ -138,6 +146,7 @@ function ScoreBar({ label, value, weight }: { label: string; value: number; weig
 }
 
 export default function AntiCheatMatrix() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [phase, setPhase] = useState<Phase>('game');
   const [query, setQuery] = useState('');
   const [game, setGame] = useState<GameMatrixEntry | null>(null);
@@ -145,6 +154,20 @@ export default function AntiCheatMatrix() {
   const [result, setResult] = useState<ReadinessResult | null>(null);
 
   const filtered = useMemo(() => searchGames(query), [query]);
+
+  useEffect(() => {
+    const gameParam = searchParams.get('game');
+    if (!gameParam) return;
+    const match =
+      getGameById(gameParam) ||
+      MATRIX_GAMES.find((g) => g.id === gameParam.toLowerCase()) ||
+      searchGames(gameParam)[0];
+    if (match) {
+      setGame(match);
+      setPhase('device');
+      setQuery(match.title);
+    }
+  }, [searchParams]);
 
   const patch = <K extends keyof DeviceAnswers>(key: K, value: DeviceAnswers[K]) => {
     setAnswers((prev) => ({ ...prev, [key]: value }));
@@ -154,6 +177,7 @@ export default function AntiCheatMatrix() {
     setGame(g);
     setPhase('device');
     setResult(null);
+    setSearchParams({ game: g.id }, { replace: true });
   };
 
   const selectDevice = (d: DeviceProfile) => {
@@ -174,6 +198,7 @@ export default function AntiCheatMatrix() {
     setQuery('');
     setAnswers(defaultAnswers('windows_pc'));
     setResult(null);
+    setSearchParams({}, { replace: true });
   };
 
   const band = result?.band;
@@ -211,6 +236,22 @@ export default function AntiCheatMatrix() {
             Search a game, describe your device, and get a clear result: ready, fixable, conditional,
             blocked, or unknown — with exact fixes, trade-offs, and official sources. Client-side only.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {ERROR_SHORTCUTS.map((e) => (
+              <button
+                key={e.code}
+                type="button"
+                onClick={() => {
+                  const g = getGameById(e.gameId);
+                  if (g) selectGame(g);
+                }}
+                className="text-xs rounded-full border px-3 py-1.5 hover:border-gaming/50 hover:bg-gaming/5 transition-colors"
+              >
+                <span className="font-mono font-semibold">{e.code}</span>
+                <span className="text-muted-foreground ml-1.5">{e.hint}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Progress steps */}
@@ -252,7 +293,10 @@ export default function AntiCheatMatrix() {
             </div>
             <p className="text-xs text-muted-foreground">
               {filtered.length} of {MATRIX_GAMES.length} launch-scope titles · verified / community /
-              unverified statuses on every requirement
+              unverified statuses on every requirement ·{' '}
+              <a href="/data/anti-cheat-matrix.json" className="text-gaming hover:underline">
+                download JSON
+              </a>
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {filtered.map((g) => (
@@ -269,6 +313,7 @@ export default function AntiCheatMatrix() {
                       </h2>
                       <p className="text-xs text-muted-foreground mt-0.5">
                         {g.publisher} · {g.releaseStatus}
+                        {g.enforcementScope ? ` · ${g.enforcementScope.replace(/_/g, ' ')}` : ''}
                       </p>
                     </div>
                     <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
@@ -343,11 +388,26 @@ export default function AntiCheatMatrix() {
 
             <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground flex gap-2">
               <Lock className="h-4 w-4 shrink-0 mt-0.5 text-gaming" />
-              <p>
-                Local self-report scan — browsers cannot safely read Secure Boot/TPM without elevated
-                access. Answers stay on this device; we never request game passwords, recovery codes, or
-                session tokens.
-              </p>
+              <div className="space-y-2">
+                <p>
+                  Local self-report scan — browsers cannot safely read Secure Boot/TPM without elevated
+                  access. Answers stay on this device; we never request game passwords, recovery codes, or
+                  session tokens.
+                </p>
+                <p>
+                  <span className="font-medium text-foreground">How to check on Windows: </span>
+                  Run <code className="text-xs px-1 py-0.5 rounded bg-muted">msinfo32</code> → BIOS Mode
+                  should be UEFI and Secure Boot State On. Run{' '}
+                  <code className="text-xs px-1 py-0.5 rounded bg-muted">tpm.msc</code> → Status “ready for
+                  use”, Specification Version 2.0.
+                </p>
+                {game.enforcementNotes && (
+                  <p>
+                    <span className="font-medium text-foreground">Enforcement: </span>
+                    {game.enforcementNotes}
+                  </p>
+                )}
+              </div>
             </div>
 
             {(answers.deviceProfile === 'windows_pc' ||

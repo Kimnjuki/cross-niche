@@ -65,3 +65,29 @@ test('does not let strong account security erase Secure Boot blockers', () => {
   assert.ok(['blocked', 'conditional'].includes(result.band));
   assert.ok(result.findings.some((f) => f.severity === 'blocker'));
 });
+
+test('does not apply Valorant Secure Boot gate to League of Legends', () => {
+  const game = getGameById('league-of-legends');
+  assert.ok(game);
+  const answers = defaultAnswers('windows_pc');
+  answers.secureBoot = 'disabled';
+  answers.tpm = 'absent';
+  answers.twoFactorEnabled = true;
+  answers.recoveryCodesSaved = true;
+
+  const result = scoreReadiness(game, answers);
+  assert.notEqual(result.band, 'blocked');
+  assert.equal(result.findings.some((f) => f.id === 'secure-boot'), false);
+});
+
+test('marks Fortnite unsupported on Steam Deck', () => {
+  const game = getGameById('fortnite');
+  assert.ok(game);
+  const result = scoreReadiness(game, defaultAnswers('steam_deck'));
+  assert.equal(result.band, 'not_supported');
+});
+
+test('includes FACEIT and Black Ops 7 in the matrix', () => {
+  assert.ok(getGameById('faceit'));
+  assert.ok(getGameById('cod-bo7'));
+});

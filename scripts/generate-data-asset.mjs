@@ -107,6 +107,7 @@ function generateDataPage(stats) {
     ['safety-verdicts.json', '"Is it safe?" verdicts (16 entries) — verdict, risk level, summary.'],
     ['safety-verdicts.csv', 'Same as safety-verdicts.json, CSV for spreadsheets.'],
     ['recovery-playbooks.json', 'Account-recovery playbooks (56 guides) — platform × scenario steps.'],
+    ['anti-cheat-matrix.json', 'Anti-cheat compatibility matrix — Secure Boot, TPM, Linux/Deck, enforcement scope.'],
   ];
 
   const rows = fileList
@@ -222,6 +223,12 @@ function main() {
     writeData(outDir, 'safety-verdicts.csv', buildSafetyCsv(verdicts));
     writeData(outDir, 'recovery-playbooks.json', JSON.stringify({ pages: cleanRecovery, _note: 'Recovery playbooks. CC BY 4.0.', _source: `${BASE_URL}/data` }, null, 2));
 
+    // Anti-cheat matrix is authored in src/lib/antiCheat and exported to public/data.
+    const matrixSrc = path.join(projectRoot, 'public', 'data', 'anti-cheat-matrix.json');
+    if (fs.existsSync(matrixSrc) && dir === 'dist') {
+      fs.copyFileSync(matrixSrc, path.join(outDir, 'anti-cheat-matrix.json'));
+    }
+
     // Documentation page (only in dist/, where nginx serves static HTML).
     if (dir === 'dist') {
       writeData(outDir, 'index.html', generateDataPage({ games: games.length, platforms: platforms.length, verdicts: verdicts.length, recovery: recovery.length }));
@@ -247,6 +254,7 @@ function main() {
         { name: 'Platform Security', url: `${BASE_URL}/data/platforms.json`, format: 'application/json' },
         { name: 'Safety Verdicts', url: `${BASE_URL}/data/safety-verdicts.json`, format: 'application/json' },
         { name: 'Recovery Playbooks', url: `${BASE_URL}/data/recovery-playbooks.json`, format: 'application/json' },
+        { name: 'Anti-Cheat Compatibility Matrix', url: `${BASE_URL}/data/anti-cheat-matrix.json`, format: 'application/json' },
         { name: 'Full Text Corpus', url: `${BASE_URL}/llms-full.txt`, format: 'text/plain' },
       ],
       // RFC 9264 linkset — required by the agent-discovery `api-catalog` check.
@@ -258,6 +266,7 @@ function main() {
         { anchor: `${BASE_URL}/data`, rel: 'item', href: `${BASE_URL}/data/platforms.json`, type: 'application/json' },
         { anchor: `${BASE_URL}/data`, rel: 'item', href: `${BASE_URL}/data/safety-verdicts.json`, type: 'application/json' },
         { anchor: `${BASE_URL}/data`, rel: 'item', href: `${BASE_URL}/data/recovery-playbooks.json`, type: 'application/json' },
+        { anchor: `${BASE_URL}/data`, rel: 'item', href: `${BASE_URL}/data/anti-cheat-matrix.json`, type: 'application/json' },
         { anchor: `${BASE_URL}/data`, rel: 'item', href: `${BASE_URL}/llms-full.txt`, type: 'text/plain' },
       ],
     },

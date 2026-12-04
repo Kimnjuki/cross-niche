@@ -117,4 +117,52 @@ export const VENDOR_BASELINES: Record<string, AntiCheatProfile> = {
     lastVerified: '2026-12-04',
     sources: [],
   },
+  faceit: {
+    vendor: 'faceit',
+    displayName: 'FACEIT Anti-Cheat',
+    kernelComponent: 'yes',
+    secureBoot: 'required',
+    tpm20: 'required',
+    remoteAttestation: 'used',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'not_supported',
+    notes:
+      'From 25 Nov 2025: TPM 2.0 + Secure Boot required for all players. IOMMU + VBS rolling out in waves (already enforced for many high-Elo groups).',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'FACEIT — PC changes before anti-cheat',
+        url: 'https://support.faceit.com/hc/en-us/articles/23117375791772-How-can-I-check-if-I-need-to-make-any-changes-to-my-PC-before-using-the-FACEIT-Anti-Cheat',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+    ],
+  },
+  javelin: {
+    vendor: 'javelin',
+    displayName: 'EA Javelin',
+    kernelComponent: 'possible',
+    secureBoot: 'title_dependent',
+    tpm20: 'title_dependent',
+    remoteAttestation: 'unverified',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'case_by_case',
+    notes:
+      'Per-title. Battlefield 6 requires Secure Boot, TPM 2.0, and a PC capable of HVCI/VBS — capability ≠ always-on. Apex Legends does not require Secure Boot.',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'EA — Secure Boot',
+        url: 'https://help.ea.com/en/articles/technical-issues/secure-boot/',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+      {
+        label: 'EA — TPM 2.0',
+        url: 'https://help.ea.com/en/articles/technical-issues/tpm-2-0/',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+    ],
+  },
 };

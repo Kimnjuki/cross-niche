@@ -20,11 +20,10 @@ const WEIGHTS = {
 } as const;
 
 function isRequired(value: unknown): boolean {
-  if (typeof value === 'string') {
-    const v = value.toLowerCase();
-    return v === 'required' || v.includes('required');
-  }
-  return false;
+  if (typeof value !== 'string') return false;
+  const v = value.toLowerCase().trim();
+  // Exact match only — "not_required" must never count as required.
+  return v === 'required' || v === 'must_be_disabled' || v.startsWith('required ');
 }
 
 function reqStatus(field?: { value?: unknown; status?: string }): RequirementLevel | string {

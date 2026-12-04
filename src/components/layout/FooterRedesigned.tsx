@@ -18,10 +18,10 @@ const coverageLinks = [
 ];
 
 const toolsLinks = [
+  { label: 'Anti-Cheat Matrix', href: '/tools/anti-cheat-matrix', badge: 'New' },
   { label: 'Scam Checker', href: '/tools/scam-check', badge: null },
   { label: 'Security Checkup', href: '/tools/gaming-security-checkup', badge: null },
   { label: 'Steam Scanner', href: '/tools/steam-scanner', badge: null },
-  { label: 'IOC Lookup', href: '/tools/ioc-lookup', badge: null },
 ];
 
 const companyLinks = [

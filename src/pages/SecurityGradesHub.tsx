@@ -88,6 +88,19 @@ export default function SecurityGradesHub() {
           </table>
         </div>
 
+        <div className="mt-10 p-6 rounded-xl border border-gaming/30 bg-gaming/5">
+          <h2 className="font-bold text-xl mb-2">Before you buy or queue</h2>
+          <p className="text-muted-foreground mb-4 text-sm max-w-2xl">
+            Grades cover account protections. For Secure Boot, TPM, Linux, and anti-cheat launch gates, run the Anti-Cheat Compatibility Matrix.
+          </p>
+          <Link
+            to="/tools/anti-cheat-matrix"
+            className="inline-flex items-center text-sm font-semibold text-gaming hover:underline"
+          >
+            Open Anti-Cheat Compatibility Matrix →
+          </Link>
+        </div>
+
         <div className="mt-12 p-8 rounded-xl bg-muted/50 border border-border/30">
           <h2 className="font-bold text-2xl mb-4">How we grade</h2>
           <p className="text-muted-foreground mb-4">

@@ -46,11 +46,24 @@ export type AntiCheatVendorId =
   | 'eac_linux_v2'
   | 'battleye'
   | 'vanguard'
+  | 'faceit'
   | 'nprotect'
   | 'fairfight'
+  | 'javelin'
   | 'publisher_native'
   | 'console_platform'
   | 'none';
+
+/** Where a hardware gate applies — avoids binary “required for all” false certainty. */
+export type EnforcementScope =
+  | 'all_online'
+  | 'launch'
+  | 'ranked_only'
+  | 'tournaments_only'
+  | 'lobby_check_once'
+  | 'wave_rollout'
+  | 'title_dependent'
+  | 'not_enforced';
 
 export interface SourceLink {
   label: string;
@@ -114,6 +127,10 @@ export interface GameMatrixEntry {
   genre: string;
   launchers: LauncherId[];
   antiCheat: AntiCheatVendorId[];
+  /** Optional: how Secure Boot / TPM / IOMMU gates are applied */
+  enforcementScope?: EnforcementScope;
+  enforcementNotes?: string;
+  errorCodes?: { code: string; meaning: string; relatedTo?: string }[];
   regions?: string[];
   platformRequirements: {
     windows?: PlatformRequirements;
