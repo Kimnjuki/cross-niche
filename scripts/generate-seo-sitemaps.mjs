@@ -26,6 +26,7 @@ import {
   NON_INDEXABLE_ROUTES,
   isNonIndexable,
 } from './lib/route-metadata.mjs';
+import { loadHowToGuides } from './lib/howto-guides-source.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -81,10 +82,12 @@ function getStaticPages() {
     loc: route.path === '/' ? `${BASE_URL}/` : `${BASE_URL}${route.path}`,
     lastmod: '',
   }));
-  // Q3 trust fix: no persona author pages are indexed. The 12 named profiles
-  // don't back any content (articles carry the "The Grid Nexus Editorial Team"
-  // byline), so they're excluded from the sitemap until their authors are
-  // verified as real, credentialed people. The /about page covers the team.
+  // Real author profiles only (authorData.ts). Fabricated personas were
+  // removed; remaining bylines are E-E-A-T signals and ship indexable shells.
+  for (const slug of Object.keys(authorProfiles)) {
+    if (!slug || slug === 'the-grid-nexus-editorial-team') continue;
+    pages.push({ loc: `${BASE_URL}/author/${slug}`, lastmod: '' });
+  }
   return pages;
 }
 
@@ -233,17 +236,28 @@ function getNewSEOPages() {
   ];
 }
 
+function getGuidePages() {
+  // Static shells are now emitted for every how-to guide (/guides/:slug).
+  return loadHowToGuides().map((guide) => ({
+    loc: `${BASE_URL}/guides/${guide.id}`,
+    lastmod: TODAY,
+  }));
+}
+
 function generateMainSitemap() {
-  const urls = [...getStaticPages(), ...getGamePages(), ...getRecoveryPages(), ...getPlatformHubPages(), ...getSafetyPages(), ...getTrustPages(), ...getNewSEOPages()].filter((u) => {
+  const urls = [
+    ...getStaticPages(),
+    ...getGuidePages(),
+    ...getGamePages(),
+    ...getRecoveryPages(),
+    ...getPlatformHubPages(),
+    ...getSafetyPages(),
+    ...getTrustPages(),
+    ...getNewSEOPages(),
+  ].filter((u) => {
     const pathname = new URL(u.loc).pathname.replace(/\/+$/, '') || '/';
     return !isNonIndexable(pathname) && !NON_INDEXABLE_ROUTES.includes(pathname);
   });
-
-  // NOTE (2026-09-28): /guides/<slug> and /topics/<slug> are intentionally NOT
-  // listed. Both are Convex-backed routes that receive no build-time HTML, so a
-  // crawler would hit them and be handed the homepage shell — the soft-404
-  // pattern this remediation exists to eliminate. They return to the sitemap
-  // once scripts/generate-static-route-shells.mjs can emit HTML for them too.
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

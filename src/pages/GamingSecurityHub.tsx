@@ -34,9 +34,9 @@ const KEY_STATISTICS = [
 ];
 
 const RECOMMENDED_TOOLS = [
-  { icon: Shield, label: 'Steam Security Scanner', href: '/tools/steam-scanner', desc: 'Scan your Steam account for compromise' },
-  { icon: Lock, label: 'Gaming Security Checkup', href: '/tools/gaming-security-checkup', desc: 'Quick 3-question risk assessment' },
-  { icon: Smartphone, label: 'Security Score', href: '/security-score', desc: 'Calculate your overall security posture' },
+  { icon: Shield, label: 'Anti-Cheat Compatibility Matrix', href: '/tools/anti-cheat-matrix', desc: 'TPM, Secure Boot, and anti-cheat readiness before you buy' },
+  { icon: Lock, label: 'Steam Security Scanner', href: '/tools/steam-scanner', desc: 'Scan your Steam account for compromise' },
+  { icon: Smartphone, label: 'Gaming Security Checkup', href: '/tools/gaming-security-checkup', desc: 'Quick account readiness assessment' },
 ];
 
 export default function GamingSecurityHub() {

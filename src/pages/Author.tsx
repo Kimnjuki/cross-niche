@@ -115,6 +115,8 @@ export default function Author() {
       <SEOHead
         title={`${authorDisplay} | The Grid Nexus`}
         description={seoDescription}
+        url={`https://thegridnexus.com/author/${paramSlug || 'kim-njuki'}`}
+        canonicalUrl={`https://thegridnexus.com/author/${paramSlug || 'kim-njuki'}`}
         person={personSchema}
       />
       <div className="container mx-auto px-4 py-8">
@@ -198,10 +200,10 @@ export default function Author() {
                   </Button>
                 ))}
                 <Button variant="secondary" size="sm" asChild>
-                  <Link to={`/article?author=${encodeURIComponent(authorDisplay)}`}>
-                    <Newspaper className="h-4 w-4 mr-2" />
+                  <a href="#author-articles">
+                    <Newspaper className="h-4 w-4 mr-2 inline" />
                     Latest articles
-                  </Link>
+                  </a>
                 </Button>
               </div>
             )}

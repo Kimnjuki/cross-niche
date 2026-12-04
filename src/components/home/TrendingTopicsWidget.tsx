@@ -3,27 +3,28 @@ import { TrendingUp, Hash } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-// High-volume SEO keywords from the list
+// Point to clean hub URLs only — query variants (?q=, ?filter=) are blocked in
+// robots.txt and previously polluted GSC as "Crawled - currently not indexed".
 const trendingTopics = [
-  { keyword: 'artificial intelligence', volume: '350K', href: '/tech?q=artificial+intelligence' },
-  { keyword: 'machine learning', volume: '350K', href: '/tech?q=machine+learning' },
-  { keyword: 'cybersecurity', volume: '150K', href: '/security?q=cybersecurity' },
-  { keyword: 'cloud computing', volume: '250K', href: '/tech?q=cloud+computing' },
+  { keyword: 'artificial intelligence', volume: '350K', href: '/ai-pulse' },
+  { keyword: 'machine learning', volume: '350K', href: '/ai-pulse' },
+  { keyword: 'cybersecurity', volume: '150K', href: '/security' },
+  { keyword: 'cloud computing', volume: '250K', href: '/tech' },
   { keyword: 'gaming', volume: '200K', href: '/gaming' },
-  { keyword: 'blockchain', volume: '140K', href: '/tech?q=blockchain' },
-  { keyword: 'robotics', volume: '150K', href: '/tech?q=robotics' },
-  { keyword: 'latest tech news', volume: '14.8K', href: '/tech?filter=latest' },
-  { keyword: 'technology trends', volume: '14.8K', href: '/tech?filter=trends' },
-  { keyword: 'data privacy', volume: '110K', href: '/security?q=data+privacy' },
-  { keyword: 'quantum computing', volume: '70K', href: '/tech?q=quantum+computing' },
-  { keyword: 'virtual reality', volume: '120K', href: '/gaming?q=virtual+reality' },
-  { keyword: 'internet of things', volume: '200K', href: '/tech?q=iot' },
-  { keyword: 'big data', volume: '180K', href: '/tech?q=big+data' },
-  { keyword: 'network security', volume: '9.9K', href: '/security?q=network+security' },
-  { keyword: 'cyber security news', volume: 'High', href: '/security?filter=latest' },
-  { keyword: 'gaming news', volume: 'High', href: '/gaming?filter=latest' },
-  { keyword: 'tech innovations 2026', volume: 'High', href: '/tech?filter=innovations' },
-  { keyword: 'cybersecurity threats latest', volume: 'High', href: '/security?filter=threats' },
+  { keyword: 'blockchain', volume: '140K', href: '/tech' },
+  { keyword: 'robotics', volume: '150K', href: '/tech' },
+  { keyword: 'latest tech news', volume: '14.8K', href: '/tech' },
+  { keyword: 'technology trends', volume: '14.8K', href: '/tech' },
+  { keyword: 'data privacy', volume: '110K', href: '/security' },
+  { keyword: 'quantum computing', volume: '70K', href: '/tech' },
+  { keyword: 'virtual reality', volume: '120K', href: '/gaming' },
+  { keyword: 'internet of things', volume: '200K', href: '/tech' },
+  { keyword: 'big data', volume: '180K', href: '/tech' },
+  { keyword: 'network security', volume: '9.9K', href: '/security' },
+  { keyword: 'cyber security news', volume: 'High', href: '/security' },
+  { keyword: 'gaming news', volume: 'High', href: '/gaming' },
+  { keyword: 'tech innovations 2026', volume: 'High', href: '/tech' },
+  { keyword: 'cybersecurity threats latest', volume: 'High', href: '/live-threat-dashboard' },
 ];
 
 export function TrendingTopicsWidget() {
@@ -72,11 +73,3 @@ export function TrendingTopicsWidget() {
     </Card>
   );
 }
-
-
-
-
-
-
-
-

@@ -67,12 +67,14 @@ Disallow: /*?*draft=*
 # ── Author bio pages stay crawlable (E-E-A-T bylines) ────────────────────────
 Allow: /author/
 
-# ── Search/filter variants duplicate the canonical listings ──────────────────
+# ── Search/filter/query variants duplicate the canonical listings ────────────
 Disallow: /search
 Disallow: /*?search=*
 Disallow: /*?*&search=*
 Disallow: /*?filter=*
 Disallow: /*?*&filter=*
+Disallow: /*?q=*
+Disallow: /*?*&q=*
 
 # ── Dev / test pages (not for indexing) ──────────────────────────────────────
 Disallow: /simple

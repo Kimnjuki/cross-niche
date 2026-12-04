@@ -124,6 +124,11 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     description: 'Free security tools for gamers and IT pros: threat scanners, breach simulators, AI PC builder, gaming copilot. Run security audits in your browser.',
     h1: 'Security Tools & Utilities',
   },
+  '/tools/anti-cheat-matrix': {
+    title: 'Anti-Cheat Compatibility Matrix | The Grid Nexus',    // 52 chars
+    description: 'Check if a game will run securely on your PC, Linux, or Steam Deck. TPM, Secure Boot, RICOCHET, EAC, BattlEye, and Vanguard readiness — no credentials.',
+    h1: 'Anti-Cheat Compatibility Matrix',
+  },
   '/live-updates': {
     title: 'Live Tech & Security Updates | The Grid Nexus',        // 49 chars
     description: 'Real-time breaking news feed covering the latest technology releases, cybersecurity incidents, and gaming industry developments as they unfold.',

@@ -21,7 +21,7 @@ test('public editorial and tool routes remain crawlable', () => {
   }
 });
 test('account, unpublished, API and search/filter states are excluded', () => {
-  for (const route of ['/admin', '/admin/editor', '/api/content', '/api', '/auth', '/auth/callback', '/signin', '/signup', '/settings', '/billing', '/subscription', '/subscription/success', '/bookmarks', '/original-index', '/notifications', '/security-profile', '/preview/example', '/draft/example', '/article/example/preview', '/article/example?preview=true', '/simple', '/enhanced', '/enhanced-simple', '/test-features', '/newsletter/verify', '/tools-old', '/topics?search=gaming', '/topics?sort=date&search=gaming', '/explore?filter=tech', '/explore?page=2&filter=gaming', '/article/example/edit', '/article-detail']) {
+  for (const route of ['/admin', '/admin/editor', '/api/content', '/api', '/auth', '/auth/callback', '/signin', '/signup', '/settings', '/billing', '/subscription', '/subscription/success', '/bookmarks', '/original-index', '/notifications', '/security-profile', '/preview/example', '/draft/example', '/article/example/preview', '/article/example?preview=true', '/simple', '/enhanced', '/enhanced-simple', '/test-features', '/newsletter/verify', '/tools-old', '/topics?search=gaming', '/topics?sort=date&search=gaming', '/explore?filter=tech', '/explore?page=2&filter=gaming', '/article/example/edit', '/article-detail', '/blog?q=Security%20Suites', '/topics?q=artificial+intelligence', '/tech?q=blockchain', '/explore?page=2&q=gaming']) {
     assert.equal(allowed(route), false, route);
   }
 });

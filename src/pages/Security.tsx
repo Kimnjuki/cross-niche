@@ -57,9 +57,9 @@ export default function Security() {
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <Link to="/topics?q=cybersecurity" className="text-primary hover:underline">Threat Intelligence</Link>
+            <Link to="/live-threat-dashboard" className="text-primary hover:underline">Threat Intelligence</Link>
             <span className="text-muted-foreground">•</span>
-            <Link to="/topics?q=gaming+security" className="text-primary hover:underline">Gaming Security</Link>
+            <Link to="/gaming" className="text-primary hover:underline">Gaming Security</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/live-threat-dashboard" className="text-primary hover:underline">Live Threats</Link>
             <span className="text-muted-foreground">•</span>

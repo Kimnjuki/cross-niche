@@ -45,6 +45,7 @@ import {
 } from './lib/route-metadata.mjs';
 import { loadPublishedContent } from './lib/content-source.mjs';
 import { authorProfiles } from './lib/author-source.mjs';
+import { loadHowToGuides } from './lib/howto-guides-source.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -241,9 +242,26 @@ function buildMain(route, latestArticles) {
       </section>`
       : '';
 
+  const guides = route.path === '/guides' ? loadHowToGuides() : [];
+  const allGuidesBlock =
+    guides.length > 0
+      ? `
+      <section aria-labelledby="all-guides" style="margin-top:2rem">
+        <h2 id="all-guides" style="font-size:1.25rem;color:#f8fafc;margin-bottom:0.75rem">All how-to guides</h2>
+        <ul style="list-style:none;padding:0;margin:0">
+          ${guides
+            .map(
+              (g) =>
+                `<li style="margin-bottom:0.5rem"><a href="/guides/${encodeURIComponent(g.id)}" style="color:#60a5fa;text-decoration:none">${escapeHtml(g.title)}</a></li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </section>`
+      : '';
+
   return `<main id="main-content" style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem">${breadcrumb}
     <h1 style="font-size:2rem;line-height:1.2;margin-bottom:0.75rem;color:#f8fafc">${escapeHtml(route.h1)}</h1>
-    <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:1.5rem;max-width:60rem">${escapeHtml(route.intro)}</p>${linksBlock}${latestBlock}${teamBlock}${allToolsBlock}
+    <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:1.5rem;max-width:60rem">${escapeHtml(route.intro)}</p>${linksBlock}${latestBlock}${teamBlock}${allToolsBlock}${allGuidesBlock}
   </main>`;
 }
 
@@ -408,7 +426,7 @@ function writeRoute(routePath, html) {
  *
  * These are already listed in sitemap.xml, but before this script they had no
  * HTML of their own and fell through to the homepage shell — the classic
- * "orphan + duplicate" combination.
+ * "orphan + duplicate" combination. Profiles stay indexable (E-E-A-T).
  */
 function buildAuthorRoutes() {
   return Object.entries(authorProfiles)
@@ -434,12 +452,43 @@ function buildAuthorRoutes() {
           `${bio || 'Their work covers technology, cybersecurity and gaming with sources attached and dates kept current.'} ` +
           `Follow this page for every article, guide and analysis piece published under this byline, including corrections and updates after publication.`,
         links: [
+          { href: '/author', label: 'All authors' },
           { href: '/about', label: 'About The Grid Nexus' },
           { href: '/editorial', label: 'Editorial policy' },
           { href: '/news', label: 'Latest news' },
         ],
       };
     });
+}
+
+/**
+ * How-to guide detail routes — previously fell through to the homepage shell
+ * (wrong canonical) because Convex/static article generators never emitted them.
+ */
+function buildGuideRoutes() {
+  return loadHowToGuides().map((guide) => {
+    const suffix = ` | ${SITE_NAME}`;
+    const rawTitle = `${guide.title}${suffix}`;
+    const title = rawTitle.length <= 60 ? rawTitle : `${guide.title.slice(0, 55 - suffix.length).trim()}…${suffix}`;
+    const words = guide.description.split(/\s+/).filter(Boolean);
+    const intro =
+      words.length >= 25
+        ? guide.description
+        : `${guide.description} This ${guide.category} how-to walks through each step with prerequisites, tools and rollback notes so you can follow it on a live machine without guessing.`;
+
+    return {
+      path: `/guides/${guide.id}`,
+      title,
+      description: clampDescription(guide.description),
+      h1: guide.title.replace(/\s*\(20\d{2}\)\s*$/, '').trim() || guide.title,
+      intro,
+      links: [
+        { href: '/guides', label: 'All guides' },
+        { href: '/gaming/security-guides', label: 'Gaming security guides' },
+        { href: '/tools', label: 'Free tools' },
+      ],
+    };
+  });
 }
 
 async function main() {
@@ -456,16 +505,24 @@ async function main() {
     .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')))
     .slice(0, 8);
 
+  const guideRoutes = buildGuideRoutes();
+  const authorRoutes = buildAuthorRoutes();
+
   const groups = [
     { label: 'indexable content routes', routes: INDEXABLE_ROUTES, directive: INDEX_DIRECTIVE },
     {
-      label: 'demoted tools (noindex, follow)',
-      routes: ROUTE_METADATA.filter((r) => r.indexable === false),
-      directive: NOINDEX_DIRECTIVE,
+      label: 'how-to guide pages',
+      routes: guideRoutes,
+      directive: INDEX_DIRECTIVE,
     },
     {
-      label: 'persona author pages (noindex, follow)',
-      routes: buildAuthorRoutes(),
+      label: 'author profile pages (E-E-A-T)',
+      routes: authorRoutes,
+      directive: INDEX_DIRECTIVE,
+    },
+    {
+      label: 'demoted routes (noindex, follow)',
+      routes: ROUTE_METADATA.filter((r) => r.indexable === false),
       directive: NOINDEX_DIRECTIVE,
     },
     {

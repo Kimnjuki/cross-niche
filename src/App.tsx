@@ -112,6 +112,7 @@ const CommunityGuidelines = lazy(() => import("./pages/CommunityGuidelines"));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const NexusIntersection = lazy(() => import("./pages/NexusIntersectionEnhanced"));
 const Author = lazy(() => import("./pages/Author"));
+const AuthorsIndex = lazy(() => import("./pages/AuthorsIndex"));
 const Bookmarks = lazy(() => import("./pages/Bookmarks"));
 const Profile = lazy(() => import("./pages/Profile"));
 // Nexus AI Features
@@ -128,6 +129,7 @@ const ScamChecker = lazy(() => import("./pages/ScamChecker"));
 const BreachExplainer = lazy(() => import("./pages/tools/BreachExplainer"));
 const AIToolFinder = lazy(() => import("./pages/tools/AIToolFinder"));
 const PatchRiskTracker = lazy(() => import("./pages/tools/PatchRiskTracker"));
+const AntiCheatMatrix = lazy(() => import("./pages/tools/AntiCheatMatrix"));
 const ZeroTrustQuiz = lazy(() => import("./pages/tools/ZeroTrustQuiz"));
 const ExploitRiskMeter = lazy(() => import("./pages/tools/ExploitRiskMeter"));
 const PCBuilder = lazy(() => import("./pages/tools/PCBuilder"));
@@ -270,6 +272,7 @@ const App = () => (
                     <Route path="/sitemap" element={<Sitemap />} />
                     <Route path="/nexus-intersection" element={<NexusIntersection />} />
                     {/* User account pages */}
+                    <Route path="/author" element={<AuthorsIndex />} />
                     <Route path="/author/:authorSlug" element={<Author />} />
                     <Route path="/bookmarks" element={<Bookmarks />} />
                     <Route path="/profile" element={<Profile />} />
@@ -289,6 +292,7 @@ const App = () => (
                     <Route path="/tools/breach-explainer" element={<BreachExplainer />} />
                     <Route path="/tools/ai-tool-finder" element={<AIToolFinder />} />
                     <Route path="/tools/patch-risk-tracker" element={<PatchRiskTracker />} />
+                    <Route path="/tools/anti-cheat-matrix" element={<AntiCheatMatrix />} />
                     <Route path="/tools/zero-trust-quiz" element={<ZeroTrustQuiz />} />
                     <Route path="/tools/exploit-risk-meter" element={<ExploitRiskMeter />} />
                     <Route path="/tools/pc-builder" element={<PCBuilder />} />

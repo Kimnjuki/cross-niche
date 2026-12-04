@@ -50,6 +50,7 @@ export const TOOL_PAGES = [
   { slug: '/tools/scam-check',              name: 'Scam Check',                     priority: 0.8, changefreq: 'weekly' as const },
   { slug: '/tools/threat-scanner',          name: 'Real-Time Threat Scanner',       priority: 0.9, changefreq: 'daily' as const },
   { slug: '/tools/patch-risk-tracker',      name: 'Game Patch Risk Tracker',        priority: 0.8, changefreq: 'daily' as const },
+  { slug: '/tools/anti-cheat-matrix',       name: 'Anti-Cheat Compatibility Matrix', priority: 0.9, changefreq: 'daily' as const },
   { slug: '/tools/gaming-copilot',          name: 'Gaming Copilot AI',              priority: 0.9, changefreq: 'daily' as const },
   { slug: '/tools/zero-trust-quiz',         name: 'Zero-Trust Readiness Quiz',      priority: 0.7, changefreq: 'monthly' as const },
   { slug: '/tools/sentiment-analyzer',      name: 'Game Sentiment Analyzer',        priority: 0.8, changefreq: 'weekly' as const },

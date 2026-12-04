@@ -23,7 +23,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Artificial Intelligence & Machine Learning',
-        url: '/tech?q=artificial+intelligence',
+        url: '/ai-pulse',
         description: 'Complete guide to AI and ML technologies',
         keywords: ['artificial intelligence', 'machine learning', 'AI', 'ML', 'deep learning']
       },
@@ -37,7 +37,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Cloud Computing',
-        url: '/tech?q=cloud+computing',
+        url: '/tech',
         description: 'Cloud infrastructure and services',
         keywords: ['cloud computing', 'AWS', 'Azure', 'GCP', 'cloud services']
       },
@@ -50,7 +50,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Blockchain & Cryptocurrency',
-        url: '/tech?q=blockchain',
+        url: '/tech',
         description: 'Blockchain technology and crypto',
         keywords: ['blockchain', 'cryptocurrency', 'bitcoin', 'ethereum', 'web3']
       },
@@ -78,7 +78,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Ransomware & Malware Protection',
-        url: '/security?q=ransomware',
+        url: '/guides/how-to-protect-from-ransomware',
         description: 'Protect against ransomware and malware',
         keywords: ['ransomware', 'malware', 'virus protection', 'antivirus']
       },
@@ -91,7 +91,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Data Privacy & GDPR',
-        url: '/security?q=data+privacy',
+        url: '/security',
         description: 'Data privacy and compliance',
         keywords: ['data privacy', 'GDPR', 'CCPA', 'privacy compliance']
       },
@@ -105,7 +105,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Gaming Security',
-        url: '/gaming?q=security',
+        url: '/gaming/security-guides',
         description: 'Protect your gaming accounts and data',
         keywords: ['gaming security', 'account protection', 'gaming privacy']
       },
@@ -133,7 +133,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Gaming Hardware Reviews',
-        url: '/gaming?q=hardware',
+        url: '/reviews',
         description: 'Gaming hardware reviews and comparisons',
         keywords: ['gaming hardware', 'gaming laptops', 'gaming mice', 'gaming keyboards']
       },
@@ -145,7 +145,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Esports & Competitive Gaming',
-        url: '/gaming?q=esports',
+        url: '/gaming',
         description: 'Esports news and competitive gaming',
         keywords: ['esports', 'competitive gaming', 'tournaments', 'pro gaming']
       },

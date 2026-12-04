@@ -17,6 +17,7 @@
     "test:seo": "node --test scripts/route-shells.test.mjs scripts/robots.test.mjs scripts/homepage-metadata.test.mjs",
     "test:checkup": "tsx --test src/lib/checkup/evaluator.test.ts",
     "test:triage": "tsx --test src/lib/triage/domainTriage.test.ts",
+    "test:anti-cheat": "tsx --test src/lib/antiCheat/scoring.test.ts",
     "export:recovery-playbooks": "node scripts/export-recovery-playbooks.mjs --url https://canny-mule-83.convex.cloud",
     "generate:recovery-pages": "node scripts/generate-recovery-pages.mjs",
     "generate:platform-hubs": "node scripts/generate-platform-hubs.mjs",

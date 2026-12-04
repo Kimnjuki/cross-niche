@@ -81,6 +81,9 @@ export function Footer() {
               <Link to="/tools/steam-scanner" className="text-muted-foreground hover:text-foreground transition-colors">
                 Steam Scanner
               </Link>
+              <Link to="/tools/anti-cheat-matrix" className="text-muted-foreground hover:text-foreground transition-colors">
+                Anti-Cheat Matrix
+              </Link>
               <Link to="/tools/gaming-copilot" className="text-muted-foreground hover:text-foreground transition-colors">
                 Gaming Copilot
               </Link>

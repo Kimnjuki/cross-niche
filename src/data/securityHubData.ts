@@ -130,6 +130,14 @@ export const quickScanOptions: QuickScanOption[] = [
     color: 'from-amber-500 to-orange-600',
   },
   {
+    id: 'anti-cheat-matrix',
+    label: 'Check Anti-Cheat Readiness',
+    icon: 'Cpu',
+    description: 'TPM, Secure Boot, Linux, and anti-cheat compatibility before purchase',
+    toolSlug: '/tools/anti-cheat-matrix',
+    color: 'from-cyan-500 to-teal-600',
+  },
+  {
     id: 'ask-copilot',
     label: 'Ask the Gaming Copilot',
     icon: 'Bot',
@@ -201,6 +209,14 @@ export const toolCategories: ToolCategory[] = [
     ],
   },
   {
+    name: 'Anti-Cheat Readiness',
+    description: 'Check Secure Boot, TPM, Linux, and launcher compatibility before you buy or install.',
+    icon: 'Cpu',
+    tools: [
+      { slug: '/tools/anti-cheat-matrix', name: 'Anti-Cheat Compatibility Matrix', tagline: 'Hardware & anti-cheat readiness' },
+    ],
+  },
+  {
     name: 'Learn Gaming Security',
     description: 'Ask security questions and test your knowledge with curated content.',
     icon: 'Bot',
@@ -223,6 +239,7 @@ export const toolCategories: ToolCategory[] = [
 // ── Tool Analytics (fallback stats for demo mode) ───────────────────────
 
 export const toolUsageFallback: ToolUsageStats[] = [
+  { toolSlug: '/tools/anti-cheat-matrix', toolName: 'Anti-Cheat Matrix', usageCount: 1320, category: 'Anti-Cheat Readiness' },
   { toolSlug: '/tools/threat-scanner', toolName: 'Threat Scanner', usageCount: 1240, category: 'Manage a Game Server' },
   { toolSlug: '/tools/steam-scanner', toolName: 'Steam Scanner', usageCount: 980, category: 'Secure My Account' },
   { toolSlug: '/tools/gaming-copilot', toolName: 'Gaming Copilot', usageCount: 760, category: 'Learn Gaming Security' },

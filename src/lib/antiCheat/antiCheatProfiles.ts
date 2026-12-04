@@ -1,0 +1,120 @@
+import type { AntiCheatProfile } from './types';
+
+/** Vendor baselines — never treat these as universal game rules. Per-title overrides live on each game entry. */
+export const VENDOR_BASELINES: Record<string, AntiCheatProfile> = {
+  ricochet: {
+    vendor: 'ricochet',
+    displayName: 'Activision RICOCHET',
+    kernelComponent: 'possible',
+    secureBoot: 'required',
+    tpm20: 'required',
+    remoteAttestation: 'used',
+    dmaDetection: 'active',
+    vmCompatibility: 'case_by_case',
+    notes:
+      'Strict hardware gate for specified Call of Duty titles. Per-title verification required — do not assume identical rules across the CoD portfolio.',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'Activision — TPM and Secure Boot',
+        url: 'https://support.activision.com/articles/trusted-platform-module-and-secure-boot',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+    ],
+  },
+  eac: {
+    vendor: 'eac',
+    displayName: 'Easy Anti-Cheat (Windows)',
+    kernelComponent: 'possible',
+    secureBoot: 'title_dependent',
+    tpm20: 'title_dependent',
+    remoteAttestation: 'unverified',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'title_dependent',
+    notes: 'Windows requirements are title-dependent. Never merge with EAC Linux v2.',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'Easy Anti-Cheat',
+        url: 'https://www.easy.ac/',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+    ],
+  },
+  eac_linux_v2: {
+    vendor: 'eac_linux_v2',
+    displayName: 'Easy Anti-Cheat Linux v2',
+    kernelComponent: 'yes',
+    secureBoot: 'required',
+    tpm20: 'required',
+    remoteAttestation: 'used',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'not_supported',
+    notes:
+      'Requires trusted signed kernel, Secure Boot, TPM 2.0, measured boot, IOMMU, kernel lockdown (integrity), disabled kexec, and active BPF LSM.',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'Epic — Fortnite on Linux (Proton / EAC)',
+        url: 'https://www.fortnite.com/',
+        verifiedAt: '2026-12-04',
+        status: 'community-reported',
+      },
+    ],
+  },
+  battleye: {
+    vendor: 'battleye',
+    displayName: 'BattlEye',
+    kernelComponent: 'possible',
+    secureBoot: 'title_dependent',
+    tpm20: 'title_dependent',
+    remoteAttestation: 'unverified',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'title_dependent',
+    notes: 'No universal vendor-wide Secure Boot/TPM baseline. Per-game override required.',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'BattlEye',
+        url: 'https://www.battleye.com/',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+    ],
+  },
+  vanguard: {
+    vendor: 'vanguard',
+    displayName: 'Riot Vanguard',
+    kernelComponent: 'yes',
+    secureBoot: 'required',
+    tpm20: 'required',
+    remoteAttestation: 'used',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'not_supported',
+    notes: 'High-sensitivity Windows profile with explicit pre-launch Secure Boot / TPM / VBS checks.',
+    lastVerified: '2026-12-04',
+    sources: [
+      {
+        label: 'Riot Support — Vanguard',
+        url: 'https://support-valorant.riotgames.com/hc/en-us/articles/360046160933',
+        verifiedAt: '2026-12-04',
+        status: 'verified',
+      },
+    ],
+  },
+  console_platform: {
+    vendor: 'console_platform',
+    displayName: 'Console platform anti-cheat',
+    kernelComponent: 'no',
+    secureBoot: 'not_required',
+    tpm20: 'not_required',
+    remoteAttestation: 'unverified',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'case_by_case',
+    notes: 'Focus on account, social, and cross-play risk rather than PC firmware.',
+    lastVerified: '2026-12-04',
+    sources: [],
+  },
+};

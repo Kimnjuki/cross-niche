@@ -30,8 +30,10 @@ const categoryIcons = {
 };
 
 export default function GuideDetail() {
-  const { id } = useParams<{ id: string }>();
-  const guide = howToGuides.find(g => g.id === id);
+  // App route is `/guides/:slug` — reading `id` left every guide as "not found"
+  // and the SPA fallback served the homepage shell (soft-404 / wrong canonical).
+  const { slug } = useParams<{ slug: string }>();
+  const guide = howToGuides.find(g => g.id === slug);
 
   if (!guide) {
     return (
@@ -54,7 +56,8 @@ export default function GuideDetail() {
         title={`${guide.title} | The Grid Nexus`}
         description={guide.description}
         keywords={[...guide.tags, guide.searchQuery, guide.category, guide.difficulty]}
-        url={window.location.href}
+        url={`https://thegridnexus.com/guides/${guide.id}`}
+        canonicalUrl={`https://thegridnexus.com/guides/${guide.id}`}
         type="article"
         howTo={{
           name: guide.title,

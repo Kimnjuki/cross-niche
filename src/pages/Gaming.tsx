@@ -82,7 +82,7 @@ export default function Gaming() {
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <Link to="/topics?q=gaming+security" className="text-primary hover:underline">Gaming Security</Link>
+            <Link to="/gaming/security-guides" className="text-primary hover:underline">Gaming Security</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/security-score" className="text-primary hover:underline">Check Your Score</Link>
             <span className="text-muted-foreground">•</span>

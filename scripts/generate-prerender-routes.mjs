@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { loadPublishedContent, fetchGuidesAndTopics } from './lib/content-source.mjs';
 import { authorProfiles } from './lib/author-source.mjs';
 import { INDEXABLE_ROUTES } from './lib/route-metadata.mjs';
+import { loadHowToGuides } from './lib/howto-guides-source.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputPath = path.resolve(__dirname, '..', 'prerender-routes.json');
@@ -29,6 +30,15 @@ async function main() {
   for (const item of items) {
     if (!item.slug || item.slug.length <= 3) continue;
     const route = `/article/${item.slug}`;
+    if (!seen.has(route)) {
+      seen.add(route);
+      routes.push(route);
+    }
+  }
+
+  // Static how-to guides always ship (shells + SPA route /guides/:slug).
+  for (const g of loadHowToGuides()) {
+    const route = `/guides/${g.id}`;
     if (!seen.has(route)) {
       seen.add(route);
       routes.push(route);

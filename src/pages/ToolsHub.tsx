@@ -74,6 +74,17 @@ const tools = [
     iconColor: 'text-security',
   },
   {
+    href: '/tools/anti-cheat-matrix',
+    icon: Shield,
+    name: 'Anti-Cheat Compatibility Matrix',
+    tagline: 'Hardware & anti-cheat readiness',
+    description:
+      'Search a game and check Secure Boot, TPM, Linux/Steam Deck, VM, and overlay compatibility before you buy or install — source-linked, no credentials.',
+    badge: 'New',
+    badgeVariant: 'default' as const,
+    iconColor: 'text-gaming',
+  },
+  {
     href: '/tools/breach-explainer',
     icon: LifeBuoy,
     name: 'Breach Explainer',

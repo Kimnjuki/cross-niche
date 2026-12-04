@@ -33,6 +33,7 @@ import {
   Activity,
   ShieldAlert,
   Sparkles,
+  Cpu,
 } from 'lucide-react';
 import {
   threatAlerts,
@@ -71,6 +72,7 @@ const iconMap: Record<string, React.ElementType> = {
   Activity,
   ShieldAlert,
   Sparkles,
+  Cpu,
 };
 
 function getIcon(name: string): React.ElementType {

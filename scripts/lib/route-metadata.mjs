@@ -125,7 +125,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery',
-    title: 'Hacked Account Recovery | Steam, Discord, Xbox, PlayStation | The Grid Nexus',
+    title: 'Hacked Account Recovery Guides | The Grid Nexus',
     description:
       'Step-by-step recovery guides for hacked Steam, Discord, Xbox, PlayStation, Epic, EA and Riot accounts. Official links only — we never ask for your password.',
     h1: 'Account recovery — take back your hacked account',
@@ -144,7 +144,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/security-grades',
-    title: 'Game Security Grades | Steam, Discord, Fortnite & More | The Grid Nexus',
+    title: 'Game Security Grades Hub 2026 | The Grid Nexus',
     description:
       'Per-game security grades for Steam, Discord, Fortnite, Minecraft, Roblox and Valorant. Documented controls and breach history — not a safety certification.',
     h1: 'Game security grades — is your game safe?',
@@ -162,9 +162,9 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/gamer-threat-report',
-    title: 'Gamer Threat Report | Weekly Gaming Security Threats | The Grid Nexus',
+    title: 'Gamer Threat Report | Weekly Threats | The Grid Nexus',
     description:
-      'Weekly gamer threat report — actively exploited vulnerabilities affecting Windows, Chrome, GPU drivers and game platforms, ranked by gamer impact with CVE IDs and fixes.',
+      'Weekly gamer threat report: exploited CVEs affecting Windows, Chrome, GPU drivers and game platforms, ranked by player impact with plain-language fixes.',
     h1: 'Gamer threat report — threats that affect players',
     intro:
       'Actively-exploited vulnerabilities that affect gamers, triaged by gamer impact instead of raw CVSS score. Weekly updates with CVE IDs, platform tags, dates and plain-language fixes. Sourced from CISA KEV.',
@@ -458,7 +458,7 @@ export const ROUTE_METADATA = [
   // ── Recovery platform hubs (canonical /recovery/[platform]) ──
   {
     path: '/recovery/steam',
-    title: 'Steam Account Recovery | Hacked Steam Account Help | The Grid Nexus',
+    title: 'Steam Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Steam account with official Steam Guard and Steam Support links. Step-by-step guide for stolen, locked or compromised Steam accounts.',
     h1: 'Steam account recovery',
@@ -474,7 +474,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/discord',
-    title: 'Discord Account Recovery | Hacked Discord Account Help | The Grid Nexus',
+    title: 'Discord Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Discord account with official Discord support links. Step-by-step guide for stolen, locked or compromised Discord accounts.',
     h1: 'Discord account recovery',
@@ -490,7 +490,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/xbox',
-    title: 'Xbox Account Recovery | Hacked Xbox Account Help | The Grid Nexus',
+    title: 'Xbox Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Xbox/Microsoft account with official account recovery links. Step-by-step guide for stolen, locked or compromised Xbox accounts.',
     h1: 'Xbox account recovery',
@@ -506,12 +506,12 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/playstation',
-    title: 'PlayStation Account Recovery | Hacked PSN Account Help | The Grid Nexus',
+    title: 'PlayStation Account Recovery | Hacked PSN | The Grid Nexus',
     description:
       'Recover a hacked PlayStation Network account with official PlayStation support links. Step-by-step guide for stolen, locked or compromised PSN accounts.',
     h1: 'PlayStation account recovery',
     intro:
-      'If your PlayStation Network account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official PlayStation support pages only.',
+      'If your PlayStation Network account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official PlayStation support pages and never ask for your password or payment details.',
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/playstation/security', label: 'PlayStation security hub' },
@@ -522,7 +522,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/epic-games',
-    title: 'Epic Games Account Recovery | Hacked Epic Account Help | The Grid Nexus',
+    title: 'Epic Games Account Recovery | The Grid Nexus',
     description:
       'Recover a hacked Epic Games account with official Epic support links. Step-by-step guide for stolen, locked or compromised Epic accounts.',
     h1: 'Epic Games account recovery',
@@ -538,12 +538,12 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/ea',
-    title: 'EA Account Recovery | Hacked EA Account Help | The Grid Nexus',
+    title: 'EA Account Recovery Guide 2026 | The Grid Nexus',
     description:
       'Recover a hacked EA account with official EA Help links. Step-by-step guide for stolen, locked or compromised EA accounts.',
     h1: 'EA account recovery',
     intro:
-      'If your EA account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official EA Help pages only.',
+      'If your EA account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official EA Help pages and never ask for your password or payment details.',
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/ea/security', label: 'EA security hub' },
@@ -554,7 +554,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/riot-games',
-    title: 'Riot Games Account Recovery | Hacked Riot Account Help | The Grid Nexus',
+    title: 'Riot Games Account Recovery | The Grid Nexus',
     description:
       'Recover a hacked Riot Games account with official Riot support links. Step-by-step guide for stolen, locked or compromised Riot accounts.',
     h1: 'Riot Games account recovery',
@@ -570,12 +570,12 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/recovery/nintendo',
-    title: 'Nintendo Account Recovery | Hacked Nintendo Account Help | The Grid Nexus',
+    title: 'Nintendo Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Nintendo Account with official Nintendo support links. Step-by-step guide for stolen, locked or compromised Nintendo accounts.',
     h1: 'Nintendo account recovery',
     intro:
-      'If your Nintendo Account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Nintendo support pages only.',
+      'If your Nintendo Account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official Nintendo support pages and never ask for your password.',
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/security-grades/nintendo-switch-online', label: 'Nintendo security grade' },
@@ -587,12 +587,12 @@ export const ROUTE_METADATA = [
   // ── Individual threat pages ──
   {
     path: '/threat/template',
-    title: 'Gaming Threat Alert | The Grid Nexus',
+    title: 'Gaming Threat Alert Template | The Grid Nexus',
     description:
       'Gaming security threat alert — CVE details, affected platforms, and plain-language protection steps for players.',
     h1: 'Threat alert',
     intro:
-      'Detailed analysis of a specific gaming security threat, including CVE identifiers, affected platforms, and actionable protection guidance.',
+      'Detailed analysis of a specific gaming security threat, including CVE identifiers, affected platforms, dates, severity notes and actionable protection guidance that players can follow today.',
     links: [
       { href: '/gamer-threat-report', label: 'Gamer threat report' },
       { href: '/security', label: 'Cybersecurity desk' },
@@ -607,7 +607,7 @@ export const ROUTE_METADATA = [
     path: '/best/password-managers',
     title: 'Best Password Manager for Gamers 2026 | The Grid Nexus',
     description:
-      'Compare the best password managers for gamers — 2FA support, autofill on gaming sites, and cross-platform sync. Tested methodology with pros, cons and pricing.',
+      'Compare the best password managers for gamers — 2FA support, autofill on gaming sites, and cross-platform sync. Tested methodology with pros, cons, pricing.',
     h1: 'Best password manager for gamers',
     intro:
       'We tested password managers for gaming use cases: autofill on Steam, Epic, and other launchers, 2FA code storage, cross-platform sync, and price. See which password manager wins for PC, console and mobile gamers.',
@@ -620,7 +620,7 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/best/vpn-gaming',
-    title: 'Best VPN for Gaming 2026 | Low Latency & DDoS Protection | The Grid Nexus',
+    title: 'Best VPN for Gaming 2026 | The Grid Nexus',
     description:
       'Best VPN for gaming: low latency, DDoS protection, and server locations near gaming servers. Tested for FPS impact and ping times.',
     h1: 'Best VPN for gaming',
@@ -655,7 +655,7 @@ export const ROUTE_METADATA = [
       'Best hardware security keys (FIDO2/WebAuthn) for gaming — YubiKey, Titan, and more. Compare compatibility with Steam, Discord, Epic and other platforms.',
     h1: 'Best hardware security key for gaming',
     intro:
-      'Hardware security keys compared for gaming: FIDO2/WebAuthn compatibility with Steam, Discord, Epic, and other platforms. Physical 2FA that stops phishing and account takeover.',
+      'Hardware security keys compared for gaming: FIDO2/WebAuthn compatibility with Steam, Discord, Epic, and other platforms. Physical two-factor authentication that stops phishing and account takeover cold.',
     links: [
       { href: '/comparisons', label: 'All comparisons' },
       { href: '/best/authenticator-apps', label: 'Authenticator apps' },
@@ -1004,25 +1004,25 @@ ROUTE_METADATA.push(
     changefreq: 'weekly',
     priority: 0.6,
   },
-  {
-    path: '/newsletter',
-    title: 'Newsletter: Daily Intelligence Briefing | The Grid Nexus',
-    description:
-      'A short daily briefing on security, AI and gaming developments that matter, plus a weekly deep dive. Free, with one-click unsubscribe and no data resale.',
-    h1: 'Newsletter',
-    intro:
-      'What changed, why it matters and what to do about it — in a brief you can read in three minutes. We link to sources and never sell your address.',
-    links: [
-      { href: '/news', label: 'Breaking news' },
-      { href: '/pulse/nexus-pulse', label: 'Nexus Pulse brief' },
-      { href: '/privacy', label: 'Privacy policy' },
-    ],
-    changefreq: 'daily',
-    priority: 0.7,
-  },
 );
 
 ROUTE_METADATA.push(
+  {
+    path: '/author',
+    title: 'Authors & Contributors Directory | The Grid Nexus',
+    description:
+      'Meet the writers behind The Grid Nexus: named bylines, expertise areas and links to every article, guide and threat brief published under each author profile.',
+    h1: 'Authors and contributors',
+    intro:
+      'Every article on The Grid Nexus carries a real byline. Use this index to open an author profile, read their bio and expertise, and browse the full set of pieces published under that name — including corrections and updates after publication.',
+    links: [
+      { href: '/author/kim-njuki', label: 'Kim Njuki' },
+      { href: '/editorial', label: 'Editorial policy' },
+      { href: '/about', label: 'About us' },
+    ],
+    changefreq: 'monthly',
+    priority: 0.5,
+  },
   {
     path: '/about',
     title: 'About The Grid Nexus | Technology, Security & Gaming',
@@ -1038,6 +1038,7 @@ ROUTE_METADATA.push(
       { href: '/roadmap', label: 'Product roadmap' },
       { href: '/nexus-studio', label: 'Publish with us' },
       { href: '/mobile', label: 'Mobile app' },
+      { href: '/author', label: 'Authors' },
     ],
     changefreq: 'monthly',
     priority: 0.5,
@@ -1231,21 +1232,14 @@ for (const route of ROUTE_METADATA) {
   route.description = fitDescription(route.description);
 }
 
+// Thin, duplicate, or non-editorial surfaces only.
+// Content hubs (/tech, /security, /blog, /guides, /reviews, /media, pillars,
+// tools dashboards) stay indexable — demoting them caused GSC
+// "Crawled - currently not indexed" after Google still found the URLs.
 const DEMOTE_PATHS = new Set([
-  '/startups',
-  '/ai-pulse',
   '/nexus-intersection',
-  '/comparisons',
-  '/topics',
-  '/news',
+  '/topics', // faceted browse; query variants blocked in robots.txt
   '/live-updates',
-  '/tech',
-  '/security',
-  '/blog',
-  '/tutorials',
-  '/reviews',
-  '/guides',
-  '/media',
   '/mobile',
   '/forums',
   '/podcasts',
@@ -1254,12 +1248,6 @@ const DEMOTE_PATHS = new Set([
   '/learn/nexus-path',
   '/pulse/nexus-pulse',
   '/nexus-studio',
-  '/pillar/ai-threat-intelligence',
-  '/pillar/zero-trust-architecture',
-  '/pillar/gaming-security',
-  '/security-score',
-  '/breach-sim',
-  '/live-threat-dashboard',
 ]);
 
 for (const route of ROUTE_METADATA) {

@@ -103,8 +103,14 @@ export function footerHtml() {
 /**
  * Full standalone HTML shell with the shared navbar + footer + futuristic CSS.
  * jsonLd may be a single object or an array (rendered as multiple JSON-LD scripts).
+ *
+ * options.noindex — emit `noindex, follow` (still crawlable / link-equity flows
+ * to hubs; used for recover scenario pages that dilute crawl budget).
  */
-export function staticShell(title, description, canonical, body, jsonLd, activePath) {
+export function staticShell(title, description, canonical, body, jsonLd, activePath, options = {}) {
+  const robots = options.noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1';
   const scripts = (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     .filter(Boolean)
     .map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
@@ -116,7 +122,7 @@ export function staticShell(title, description, canonical, body, jsonLd, activeP
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="${robots}" />
     <link rel="canonical" href="${canonical}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${canonical}" />

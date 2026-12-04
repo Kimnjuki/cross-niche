@@ -52,9 +52,9 @@ export default function Tech() {
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
-            <Link to="/topics?q=artificial+intelligence" className="text-primary hover:underline">AI & Machine Learning</Link>
+            <Link to="/ai-pulse" className="text-primary hover:underline">AI & Machine Learning</Link>
             <span className="text-muted-foreground">•</span>
-            <Link to="/topics?q=cloud+computing" className="text-primary hover:underline">Cloud Computing</Link>
+            <Link to="/tech" className="text-primary hover:underline">Cloud Computing</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/guides" className="text-primary hover:underline">Tech Guides</Link>
             <span className="text-muted-foreground">•</span>
