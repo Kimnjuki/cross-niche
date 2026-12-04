@@ -160,6 +160,14 @@ export const quickScanOptions: QuickScanOption[] = [
     color: 'from-cyan-500 to-teal-600',
   },
   {
+    id: 'readiness-cards',
+    label: 'Open Readiness Cards',
+    icon: 'Shield',
+    description: 'Day-one security cards: gates, error codes, and official sources per title',
+    toolSlug: '/readiness',
+    color: 'from-sky-500 to-cyan-600',
+  },
+  {
     id: 'ask-copilot',
     label: 'Ask the Gaming Copilot',
     icon: 'Bot',

@@ -11,6 +11,7 @@ import { loadPublishedContent, fetchGuidesAndTopics } from './lib/content-source
 import { authorProfiles } from './lib/author-source.mjs';
 import { INDEXABLE_ROUTES } from './lib/route-metadata.mjs';
 import { loadHowToGuides } from './lib/howto-guides-source.mjs';
+import { loadAntiCheatMatrixGames } from './lib/anti-cheat-matrix-source.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputPath = path.resolve(__dirname, '..', 'prerender-routes.json');
@@ -39,6 +40,16 @@ async function main() {
   // Static how-to guides always ship (shells + SPA route /guides/:slug).
   for (const g of loadHowToGuides()) {
     const route = `/guides/${g.id}`;
+    if (!seen.has(route)) {
+      seen.add(route);
+      routes.push(route);
+    }
+  }
+
+  // Security readiness cards derived from the anti-cheat matrix export.
+  for (const game of loadAntiCheatMatrixGames()) {
+    if (!game?.id) continue;
+    const route = `/readiness/${game.id}`;
     if (!seen.has(route)) {
       seen.add(route);
       routes.push(route);

@@ -61,7 +61,9 @@ coverage
 # Heavy / non-essential content not needed for a static frontend build.
 # Reduces the Docker build context (was ~118 MB) to avoid disk/memory pressure
 # in the build container, which was getting OOM-killed during npm ci (exit 255).
-data/
+# Only exclude a root-level data/ folder — never public/data or src/data
+# (public/data/anti-cheat-matrix.json must ship in the image).
+/data/
 # Include convex/_generated for Vite build (src imports ../../convex/_generated/api)
 # while excluding the rest of convex/ to keep build context small.
 convex/

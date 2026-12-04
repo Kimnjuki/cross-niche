@@ -77,7 +77,10 @@ RUN node scripts/generate-recovery-pages.mjs || true
 RUN node scripts/generate-platform-hubs.mjs || true
 RUN node scripts/generate-trust-pages.mjs || true
 RUN node scripts/generate-safety-pages.mjs || true
-RUN node scripts/generate-data-asset.mjs || true
+# Export matrix JSON from TypeScript source so /data/anti-cheat-matrix.json
+# exists even if public/data was missing from the build context.
+RUN npx tsx scripts/export-anti-cheat-matrix.ts
+RUN node scripts/generate-data-asset.mjs
 
 # Per-route static HTML shells (title/description/canonical/H1 per URL).
 # NOT wrapped in `|| true`: serving the homepage shell for 60+ content routes is

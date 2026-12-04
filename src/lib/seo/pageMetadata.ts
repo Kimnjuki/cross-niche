@@ -129,6 +129,11 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     description: 'Check if a game will run securely on your PC, Linux, or Steam Deck. TPM, Secure Boot, RICOCHET, EAC, BattlEye, and Vanguard readiness — no credentials.',
     h1: 'Anti-Cheat Compatibility Matrix',
   },
+  '/readiness': {
+    title: 'New-Game Security Readiness Cards | The Grid Nexus',
+    description: 'Pre-launch and day-one security readiness cards: anti-cheat gates, Secure Boot/TPM, known errors, and official sources. Document-based — not a live scan.',
+    h1: 'Security Readiness Cards',
+  },
   '/live-updates': {
     title: 'Live Tech & Security Updates | The Grid Nexus',        // 49 chars
     description: 'Real-time breaking news feed covering the latest technology releases, cybersecurity incidents, and gaming industry developments as they unfold.',

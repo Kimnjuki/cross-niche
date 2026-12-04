@@ -130,6 +130,8 @@ const BreachExplainer = lazy(() => import("./pages/tools/BreachExplainer"));
 const AIToolFinder = lazy(() => import("./pages/tools/AIToolFinder"));
 const PatchRiskTracker = lazy(() => import("./pages/tools/PatchRiskTracker"));
 const AntiCheatMatrix = lazy(() => import("./pages/tools/AntiCheatMatrix"));
+const ReadinessHub = lazy(() => import("./pages/ReadinessHub"));
+const ReadinessCard = lazy(() => import("./pages/ReadinessCard"));
 const ZeroTrustQuiz = lazy(() => import("./pages/tools/ZeroTrustQuiz"));
 const ExploitRiskMeter = lazy(() => import("./pages/tools/ExploitRiskMeter"));
 const PCBuilder = lazy(() => import("./pages/tools/PCBuilder"));
@@ -293,6 +295,8 @@ const App = () => (
                     <Route path="/tools/ai-tool-finder" element={<AIToolFinder />} />
                     <Route path="/tools/patch-risk-tracker" element={<PatchRiskTracker />} />
                     <Route path="/tools/anti-cheat-matrix" element={<AntiCheatMatrix />} />
+                    <Route path="/readiness" element={<ReadinessHub />} />
+                    <Route path="/readiness/:gameId" element={<ReadinessCard />} />
                     <Route path="/tools/zero-trust-quiz" element={<ZeroTrustQuiz />} />
                     <Route path="/tools/exploit-risk-meter" element={<ExploitRiskMeter />} />
                     <Route path="/tools/pc-builder" element={<PCBuilder />} />

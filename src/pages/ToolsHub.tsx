@@ -85,6 +85,17 @@ const tools = [
     iconColor: 'text-gaming',
   },
   {
+    href: '/readiness',
+    icon: Lock,
+    name: 'Security Readiness Cards',
+    tagline: 'Day-one launch checklists',
+    description:
+      'Pre-launch and day-one cards for major titles: anti-cheat gates, Secure Boot/TPM, known errors, account risks, and official sources — then jump into a personalized matrix scan.',
+    badge: 'New',
+    badgeVariant: 'default' as const,
+    iconColor: 'text-gaming',
+  },
+  {
     href: '/tools/breach-explainer',
     icon: LifeBuoy,
     name: 'Breach Explainer',

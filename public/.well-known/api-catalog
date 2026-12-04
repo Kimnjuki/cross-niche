@@ -27,6 +27,11 @@
       "format": "application/json"
     },
     {
+      "name": "Anti-Cheat Compatibility Matrix",
+      "url": "https://thegridnexus.com/data/anti-cheat-matrix.json",
+      "format": "application/json"
+    },
+    {
       "name": "Full Text Corpus",
       "url": "https://thegridnexus.com/llms-full.txt",
       "format": "text/plain"
@@ -73,6 +78,12 @@
       "anchor": "https://thegridnexus.com/data",
       "rel": "item",
       "href": "https://thegridnexus.com/data/recovery-playbooks.json",
+      "type": "application/json"
+    },
+    {
+      "anchor": "https://thegridnexus.com/data",
+      "rel": "item",
+      "href": "https://thegridnexus.com/data/anti-cheat-matrix.json",
       "type": "application/json"
     },
     {

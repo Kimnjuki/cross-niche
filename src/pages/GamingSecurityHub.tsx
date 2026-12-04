@@ -35,6 +35,7 @@ const KEY_STATISTICS = [
 
 const RECOMMENDED_TOOLS = [
   { icon: Shield, label: 'Anti-Cheat Compatibility Matrix', href: '/tools/anti-cheat-matrix', desc: 'TPM, Secure Boot, and anti-cheat readiness before you buy' },
+  { icon: AlertTriangle, label: 'Security Readiness Cards', href: '/readiness', desc: 'Day-one gates, error codes, and official sources per title' },
   { icon: Lock, label: 'Steam Security Scanner', href: '/tools/steam-scanner', desc: 'Scan your Steam account for compromise' },
   { icon: Smartphone, label: 'Gaming Security Checkup', href: '/tools/gaming-security-checkup', desc: 'Quick account readiness assessment' },
 ];

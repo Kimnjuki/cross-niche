@@ -27,6 +27,12 @@ const ENDPOINTS = [
 const DEFAULT_URLS = [
   `https://${HOST}/`,
   `https://${HOST}/tools/anti-cheat-matrix`,
+  `https://${HOST}/readiness`,
+  `https://${HOST}/readiness/cod-mw4`,
+  `https://${HOST}/readiness/valorant`,
+  `https://${HOST}/readiness/fortnite`,
+  `https://${HOST}/readiness/battlefield-6`,
+  `https://${HOST}/readiness/faceit`,
   `https://${HOST}/tools/gaming-security-checkup`,
   `https://${HOST}/tools/scam-check`,
   `https://${HOST}/data`,

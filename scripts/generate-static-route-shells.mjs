@@ -46,6 +46,7 @@ import {
 import { loadPublishedContent } from './lib/content-source.mjs';
 import { authorProfiles } from './lib/author-source.mjs';
 import { loadHowToGuides } from './lib/howto-guides-source.mjs';
+import { loadAntiCheatMatrixGames } from './lib/anti-cheat-matrix-source.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -491,6 +492,27 @@ function buildGuideRoutes() {
   });
 }
 
+function buildReadinessCardRoutes() {
+  return loadAntiCheatMatrixGames().map((game) => {
+    const ac = Array.isArray(game.antiCheat) ? game.antiCheat.join(', ') : 'anti-cheat';
+    const description = clampDescription(
+      `${game.title} security readiness: ${ac} gates, Secure Boot/TPM, known errors, and official sources. Document-based — not a live scan.`,
+    );
+    return {
+      path: `/readiness/${game.id}`,
+      title: `${game.title} Security Readiness Card | ${SITE_NAME}`.slice(0, 60),
+      description,
+      h1: `${game.title} security readiness`,
+      intro: description,
+      links: [
+        { href: '/readiness', label: 'All readiness cards' },
+        { href: `/tools/anti-cheat-matrix?game=${encodeURIComponent(game.id)}`, label: 'Matrix scan' },
+        { href: '/guides/enable-tpm-2-0-and-secure-boot-gaming-pc', label: 'TPM / Secure Boot guide' },
+      ],
+    };
+  });
+}
+
 async function main() {
   if (!fs.existsSync(indexPath)) {
     throw new Error('dist/index.html not found — run `vite build` first.');
@@ -506,6 +528,7 @@ async function main() {
     .slice(0, 8);
 
   const guideRoutes = buildGuideRoutes();
+  const readinessRoutes = buildReadinessCardRoutes();
   const authorRoutes = buildAuthorRoutes();
 
   const groups = [
@@ -513,6 +536,11 @@ async function main() {
     {
       label: 'how-to guide pages',
       routes: guideRoutes,
+      directive: INDEX_DIRECTIVE,
+    },
+    {
+      label: 'security readiness cards',
+      routes: readinessRoutes,
       directive: INDEX_DIRECTIVE,
     },
     {

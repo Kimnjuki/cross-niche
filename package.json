@@ -24,7 +24,7 @@
     "generate:platform-hubs": "node scripts/generate-platform-hubs.mjs",
     "generate:safety-pages": "node scripts/generate-safety-pages.mjs",
     "generate:trust-pages": "node scripts/generate-trust-pages.mjs",
-"generate:data-asset": "node scripts/generate-data-asset.mjs",
+"generate:data-asset": "npm run export:anti-cheat-matrix && node scripts/generate-data-asset.mjs",
     "lint": "eslint .",
     "type-check": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "preview": "vite preview",

@@ -744,6 +744,7 @@ const TOOL_ROUTES = [
   ['/tools/breach-explainer', 'Breach Explainer', 'Breach explainer', 'see what a data breach actually exposes', 'weekly', 0.8],
   ['/tools/ai-tool-finder', 'AI Security Tool Finder', 'AI security tool finder', 'match a security problem to the right AI tool', 'weekly', 0.7],
   ['/tools/patch-risk-tracker', 'Game Patch Risk Tracker', 'Game patch risk tracker', 'decide whether a game patch is safe to defer', 'daily', 0.8],
+  ['/tools/anti-cheat-matrix', 'Anti-Cheat Compatibility Matrix', 'Anti-cheat compatibility matrix', 'check Secure Boot, TPM, Linux and anti-cheat readiness before you buy', 'daily', 0.9],
   ['/tools/zero-trust-quiz', 'Zero-Trust Readiness Quiz', 'Zero-trust readiness quiz', 'benchmark zero-trust maturity honestly', 'monthly', 0.7],
   ['/tools/exploit-risk-meter', 'Exploit Risk Meter', 'Exploit risk meter', 'grade a CVE by real-world exploitability', 'daily', 0.8],
   ['/tools/pc-builder', 'AI PC Builder', 'AI PC builder', 'build a balanced, secure gaming PC', 'weekly', 0.8],
@@ -812,6 +813,24 @@ for (const [path, name, h1, benefit, changefreq, priority] of TOOL_ROUTES) {
 }
 
 ROUTE_METADATA.push(
+  {
+    path: '/readiness',
+    title: 'New-Game Security Readiness Cards | The Grid Nexus',
+    description: fitDescription(
+      'Pre-launch and day-one security readiness cards: anti-cheat gates, Secure Boot/TPM, known errors, and official sources. Document-based — not a live scan.',
+    ),
+    h1: 'Security readiness cards',
+    intro:
+      'Each card summarizes hardware gates, anti-cheat vendors, known error codes, account risks, and official sources for a major title. Use it before launch day, then run the interactive Anti-Cheat Matrix for a personalized readiness band.',
+    links: [
+      TOOL_HUB,
+      { href: '/tools/anti-cheat-matrix', label: 'Anti-cheat matrix' },
+      { href: '/guides/enable-tpm-2-0-and-secure-boot-gaming-pc', label: 'TPM / Secure Boot guide' },
+      { href: '/data', label: 'Open data' },
+    ],
+    changefreq: 'daily',
+    priority: 0.9,
+  },
   {
     path: '/security-score',
     title: 'Free Security Score Checker | The Grid Nexus',

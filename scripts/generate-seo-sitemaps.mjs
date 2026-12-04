@@ -27,6 +27,7 @@ import {
   isNonIndexable,
 } from './lib/route-metadata.mjs';
 import { loadHowToGuides } from './lib/howto-guides-source.mjs';
+import { loadAntiCheatMatrixGames } from './lib/anti-cheat-matrix-source.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -244,10 +245,18 @@ function getGuidePages() {
   }));
 }
 
+function getReadinessCardPages() {
+  return loadAntiCheatMatrixGames().map((game) => ({
+    loc: `${BASE_URL}/readiness/${game.id}`,
+    lastmod: game.lastUpdated || TODAY,
+  }));
+}
+
 function generateMainSitemap() {
   const urls = [
     ...getStaticPages(),
     ...getGuidePages(),
+    ...getReadinessCardPages(),
     ...getGamePages(),
     ...getRecoveryPages(),
     ...getPlatformHubPages(),

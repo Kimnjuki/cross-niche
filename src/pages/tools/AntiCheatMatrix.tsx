@@ -421,6 +421,10 @@ export default function AntiCheatMatrix() {
               <a href="/data/anti-cheat-matrix.json" className="text-gaming hover:underline">
                 download JSON
               </a>
+              {' · '}
+              <Link to="/readiness" className="text-gaming hover:underline">
+                readiness cards
+              </Link>
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {filtered.map((g) => (
@@ -468,6 +472,12 @@ export default function AntiCheatMatrix() {
                 <div>
                   <p className="text-xs text-muted-foreground">Selected game</p>
                   <p className="font-semibold">{game.title}</p>
+                  <Link
+                    to={`/readiness/${game.id}`}
+                    className="text-xs text-gaming hover:underline"
+                  >
+                    Open day-one readiness card
+                  </Link>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => setPhase('game')}>
                   Change

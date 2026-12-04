@@ -223,11 +223,15 @@ function main() {
     writeData(outDir, 'safety-verdicts.csv', buildSafetyCsv(verdicts));
     writeData(outDir, 'recovery-playbooks.json', JSON.stringify({ pages: cleanRecovery, _note: 'Recovery playbooks. CC BY 4.0.', _source: `${BASE_URL}/data` }, null, 2));
 
-    // Anti-cheat matrix is authored in src/lib/antiCheat and exported to public/data.
+    // Anti-cheat matrix is authored in src/lib/antiCheat and exported to public/data
+    // (npm run export:anti-cheat-matrix). Always publish it under /data/.
     const matrixSrc = path.join(projectRoot, 'public', 'data', 'anti-cheat-matrix.json');
-    if (fs.existsSync(matrixSrc) && dir === 'dist') {
-      fs.copyFileSync(matrixSrc, path.join(outDir, 'anti-cheat-matrix.json'));
+    if (!fs.existsSync(matrixSrc)) {
+      throw new Error(
+        'Missing public/data/anti-cheat-matrix.json — run: npm run export:anti-cheat-matrix',
+      );
     }
+    fs.copyFileSync(matrixSrc, path.join(outDir, 'anti-cheat-matrix.json'));
 
     // Documentation page (only in dist/, where nginx serves static HTML).
     if (dir === 'dist') {
