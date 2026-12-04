@@ -39,7 +39,13 @@ import {
   ChevronRight,
   Info,
   Lock,
+  Check,
+  Share2,
 } from 'lucide-react';
+import {
+  ERROR_GUIDE_LINKS,
+  MOTHERBOARD_REMEDIATION_LINKS,
+} from '@/lib/antiCheat/remediationLinks';
 
 type Phase = 'game' | 'device' | 'scan' | 'results';
 
@@ -152,6 +158,7 @@ export default function AntiCheatMatrix() {
   const [game, setGame] = useState<GameMatrixEntry | null>(null);
   const [answers, setAnswers] = useState<DeviceAnswers>(defaultAnswers('windows_pc'));
   const [result, setResult] = useState<ReadinessResult | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const filtered = useMemo(() => searchGames(query), [query]);
 
@@ -198,7 +205,29 @@ export default function AntiCheatMatrix() {
     setQuery('');
     setAnswers(defaultAnswers('windows_pc'));
     setResult(null);
+    setCopied(false);
     setSearchParams({}, { replace: true });
+  };
+
+  const shareResult = async () => {
+    if (!game || !result) return;
+    const url = new URL(window.location.href);
+    url.pathname = '/tools/anti-cheat-matrix';
+    url.search = `?game=${encodeURIComponent(game.id)}`;
+    const summary = [
+      `The Grid Nexus Anti-Cheat readiness: ${game.title}`,
+      `Result: ${result.label}${result.score !== null ? ` (score ${result.score})` : ''}`,
+      result.summary,
+      `Scan your setup: ${url.toString()}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback: still expose the URL in the address bar via search params
+      setSearchParams({ game: game.id }, { replace: true });
+    }
   };
 
   const band = result?.band;
@@ -729,6 +758,46 @@ export default function AntiCheatMatrix() {
               </Card>
             )}
 
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Motherboard & Windows remediation</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {MOTHERBOARD_REMEDIATION_LINKS.map((link) => (
+                  <a
+                    key={link.id}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2 text-sm text-gaming hover:underline"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                    <span>
+                      {link.label}
+                      <span className="block text-[10px] text-muted-foreground no-underline">
+                        {link.note}
+                      </span>
+                    </span>
+                  </a>
+                ))}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Related error-code guides</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-wrap gap-2">
+                {ERROR_GUIDE_LINKS.map((g) => (
+                  <Link key={g.href} to={g.href}>
+                    <Badge variant="outline" className="text-xs hover:border-gaming/50 cursor-pointer">
+                      {g.label}
+                    </Badge>
+                  </Link>
+                ))}
+              </CardContent>
+            </Card>
+
             {(result.officialSources.length > 0 || game.riskSignals.length > 0) && (
               <div className="grid gap-4 md:grid-cols-2">
                 {result.officialSources.length > 0 && (
@@ -789,6 +858,14 @@ export default function AntiCheatMatrix() {
             </div>
 
             <div className="flex flex-wrap gap-3">
+              <Button onClick={shareResult} variant="secondary">
+                {copied ? (
+                  <Check className="h-4 w-4 mr-1.5" />
+                ) : (
+                  <Share2 className="h-4 w-4 mr-1.5" />
+                )}
+                {copied ? 'Copied summary' : 'Copy shareable result'}
+              </Button>
               <Button
                 onClick={() => {
                   setPhase('scan');

@@ -119,6 +119,21 @@ export default function GuideDetail() {
               <span>Last updated:</span> {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
             </span>
           </div>
+          {guide.matrixGameId && (
+            <div className="mb-6 rounded-xl border border-gaming/30 bg-gaming/5 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <p className="font-semibold text-sm">Personalized readiness check</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  After the steps below, run the Anti-Cheat Compatibility Matrix on your exact setup — no credentials.
+                </p>
+              </div>
+              <Button asChild className="bg-gaming hover:bg-gaming/90 text-white shrink-0">
+                <Link to={`/tools/anti-cheat-matrix?game=${encodeURIComponent(guide.matrixGameId)}`}>
+                  {guide.matrixCtaLabel || 'Open Anti-Cheat Matrix'}
+                </Link>
+              </Button>
+            </div>
+          )}
         </div>
 
         {/* Unique Trick */}
@@ -262,6 +277,16 @@ export default function GuideDetail() {
                     ))}
                 </ul>
               </div>
+              {guide.matrixGameId && (
+                <div>
+                  <h3 className="font-semibold mb-2">Interactive tool</h3>
+                  <Button asChild className="w-full bg-gaming hover:bg-gaming/90 text-white">
+                    <Link to={`/tools/anti-cheat-matrix?game=${encodeURIComponent(guide.matrixGameId)}`}>
+                      {guide.matrixCtaLabel || 'Open Anti-Cheat Matrix'}
+                    </Link>
+                  </Button>
+                </div>
+              )}
               <div>
                 <Link to="/guides">
                   <Button variant="outline" className="w-full">

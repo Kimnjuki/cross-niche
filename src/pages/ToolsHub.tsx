@@ -79,7 +79,7 @@ const tools = [
     name: 'Anti-Cheat Compatibility Matrix',
     tagline: 'Hardware & anti-cheat readiness',
     description:
-      'Search a game and check Secure Boot, TPM, Linux/Steam Deck, VM, and overlay compatibility before you buy or install — source-linked, no credentials.',
+      'Search a game and check Secure Boot, TPM, Linux/Steam Deck, VM, and overlay compatibility before you buy or install — source-linked, no credentials. Pair with VAN 9001/9003 and COD attestation fix guides.',
     badge: 'New',
     badgeVariant: 'default' as const,
     iconColor: 'text-gaming',

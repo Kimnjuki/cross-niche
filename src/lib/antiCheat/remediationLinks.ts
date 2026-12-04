@@ -1,0 +1,70 @@
+/** Vendor remediation links for Secure Boot / TPM / UEFI changes. */
+
+export interface RemediationLink {
+  id: string;
+  label: string;
+  url: string;
+  note: string;
+}
+
+export const MOTHERBOARD_REMEDIATION_LINKS: RemediationLink[] = [
+  {
+    id: 'asus',
+    label: 'ASUS — enable TPM / Secure Boot',
+    url: 'https://www.asus.com/support/faq/1046233/',
+    note: 'PTT / fTPM and Secure Boot paths vary by board family.',
+  },
+  {
+    id: 'msi',
+    label: 'MSI — TPM 2.0 / Secure Boot guides',
+    url: 'https://www.msi.com/blog/TPM-2-0-and-Secure-Boot',
+    note: 'Use your exact motherboard support page if the blog link differs by region.',
+  },
+  {
+    id: 'gigabyte',
+    label: 'GIGABYTE — TPM / Secure Boot',
+    url: 'https://www.gigabyte.com/Support/Consumer/FAQ',
+    note: 'Search your board model + Secure Boot / TPM on GIGABYTE Support.',
+  },
+  {
+    id: 'asrock',
+    label: 'ASRock — UEFI security options',
+    url: 'https://www.asrock.com/support/',
+    note: 'Download your model manual for fTPM / Secure Boot menu names.',
+  },
+  {
+    id: 'microsoft-mbr2gpt',
+    label: 'Microsoft — MBR2GPT disk conversion',
+    url: 'https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt',
+    note: 'Convert MBR→GPT only after backup; required before Legacy→UEFI in many cases.',
+  },
+  {
+    id: 'microsoft-secure-boot',
+    label: 'Microsoft — Secure Boot overview',
+    url: 'https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot',
+    note: 'Background on why Secure Boot exists; prefer publisher game docs for enforcement.',
+  },
+];
+
+export const ERROR_GUIDE_LINKS: { code: string; href: string; label: string }[] = [
+  {
+    code: 'VAN 9001',
+    href: '/guides/valorant-van-9001-tpm-fix',
+    label: 'Fix VAN 9001 (TPM 2.0)',
+  },
+  {
+    code: 'VAN 9003',
+    href: '/guides/valorant-van-9003-secure-boot-fix',
+    label: 'Fix VAN 9003 (Secure Boot)',
+  },
+  {
+    code: 'VAN 9005',
+    href: '/guides/valorant-van-9005-fix',
+    label: 'Fix VAN 9005 (boot stack)',
+  },
+  {
+    code: 'Failed Attestation',
+    href: '/guides/call-of-duty-failed-attestation-fix',
+    label: 'Fix COD Failed Attestation',
+  },
+];

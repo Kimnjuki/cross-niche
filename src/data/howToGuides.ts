@@ -25,6 +25,9 @@ export interface HowToGuide {
   prerequisites: string[];
   tools: string[];
   tags: string[];
+  /** Deep-link into the Anti-Cheat Compatibility Matrix when relevant */
+  matrixGameId?: string;
+  matrixCtaLabel?: string;
 }
 
 export const howToGuides: HowToGuide[] = [
@@ -737,6 +740,356 @@ export const howToGuides: HowToGuide[] = [
     prerequisites: ['iOS or Android smartphone', 'Access to linked Google/Apple ID'],
     tools: ['Bitwarden', 'Mullvad VPN or ProtonVPN', 'iOS Screen Time / Android Digital Wellbeing'],
     tags: ['mobile gaming', 'ios', 'android', 'app security', 'in-app purchases', 'parental controls'],
+  },
+
+  // ── Anti-cheat / Secure Boot / TPM error guides (matrix acquisition) ─────
+  {
+    id: 'valorant-van-9001-tpm-fix',
+    title: 'Fix Valorant VAN 9001: Enable TPM 2.0 for Vanguard (2026)',
+    description:
+      'VAN 9001 means Vanguard cannot detect TPM 2.0. Learn how to check tpm.msc, enable Intel PTT or AMD fTPM in UEFI, and verify readiness before relaunching Valorant.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 7,
+    searchQuery: 'VAN 9001 Valorant TPM',
+    uniqueTrick:
+      'Confirm both tpm.msc (Specification Version 2.0) and Windows Security → Device security → Security processor (Attestation + Storage Ready) before touching BIOS — many “fixes” fail because attestation is not ready.',
+    comparison: {
+      traditional: 'Reinstall Valorant / Vanguard repeatedly',
+      modern: 'Verify TPM 2.0 readiness, then enable PTT/fTPM once in UEFI',
+      advantage: 'Stops the error at the hardware root instead of chasing client reinstalls',
+    },
+    steps: [
+      {
+        title: 'Confirm the error is TPM-related',
+        description:
+          'VAN 9001 specifically means TPM 2.0 is missing or disabled. VAN 9003 is Secure Boot; VAN 9005 is a broader UEFI/TPM/VBS stack failure.',
+        tip: 'Write down the exact code — the fix path differs.',
+      },
+      {
+        title: 'Check TPM in Windows',
+        description:
+          'Press Win+R, run tpm.msc. Status should say “The TPM is ready for use” and Specification Version should be 2.0.',
+      },
+      {
+        title: 'Check security processor details',
+        description:
+          'Open Windows Security → Device security → Security processor details. Attestation and Storage should both show Ready.',
+      },
+      {
+        title: 'Enable TPM in UEFI',
+        description:
+          'Restart into UEFI Firmware Settings. Enable Intel PTT, AMD fTPM, or discrete TPM 2.0. Save and reboot.',
+        tip: 'Have your BitLocker recovery key first if disk encryption is on.',
+      },
+      {
+        title: 'Relaunch and rescan',
+        description:
+          'Launch Valorant again. Then run The Grid Nexus Anti-Cheat Matrix for Valorant to confirm Secure Boot and account posture too.',
+      },
+    ],
+    prerequisites: ['Admin access to Windows', 'Ability to enter motherboard UEFI'],
+    tools: ['tpm.msc', 'msinfo32', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['valorant', 'VAN 9001', 'TPM 2.0', 'Vanguard', 'Secure Boot', 'anti-cheat'],
+    matrixGameId: 'valorant',
+    matrixCtaLabel: 'Run Valorant readiness scan',
+  },
+  {
+    id: 'valorant-van-9003-secure-boot-fix',
+    title: 'Fix Valorant VAN 9003: Enable Secure Boot for Vanguard (2026)',
+    description:
+      'VAN 9003 means Secure Boot is off or unsupported. Check msinfo32, convert MBR→GPT if needed, switch to UEFI, enable Secure Boot, then verify with a readiness scan.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 8,
+    searchQuery: 'VAN 9003 Valorant Secure Boot',
+    uniqueTrick:
+      'Convert MBR to GPT before flipping Legacy→UEFI. Switching boot mode first is the classic “Windows will not boot” failure Riot and Activision both warn about.',
+    comparison: {
+      traditional: 'Toggle Secure Boot immediately in BIOS',
+      modern: 'Validate UEFI + GPT order, then enable Secure Boot',
+      advantage: 'Avoids boot loops while satisfying Vanguard',
+    },
+    steps: [
+      {
+        title: 'Check Secure Boot State',
+        description:
+          'Run msinfo32. BIOS Mode should be UEFI. Secure Boot State should be On. Off means enable it; Unsupported often means Legacy/CSM boot.',
+      },
+      {
+        title: 'Fix Legacy / MBR first if needed',
+        description:
+          'If BIOS Mode is Legacy, validate and convert the system disk with mbr2gpt (backup first), then set firmware to UEFI and disable CSM.',
+        tip: 'Suspend BitLocker before partition or TPM changes.',
+      },
+      {
+        title: 'Enable Secure Boot',
+        description:
+          'In UEFI, enable Secure Boot (often under Boot or Security). If greyed out, set UEFI mode and restore factory Secure Boot keys first.',
+      },
+      {
+        title: 'Verify and launch',
+        description:
+          'Confirm Secure Boot State is On in msinfo32, then launch Valorant. Use the Anti-Cheat Matrix to catch TPM or overlay conflicts next.',
+      },
+    ],
+    prerequisites: ['Admin access', 'Backup of important data', 'BitLocker recovery key if encrypted'],
+    tools: ['msinfo32', 'mbr2gpt', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['valorant', 'VAN 9003', 'Secure Boot', 'UEFI', 'GPT', 'Vanguard'],
+    matrixGameId: 'valorant',
+    matrixCtaLabel: 'Run Valorant Secure Boot readiness scan',
+  },
+  {
+    id: 'valorant-van-9005-fix',
+    title: 'Fix Valorant VAN 9005: UEFI, TPM, and VBS Requirements (2026)',
+    description:
+      'VAN 9005 appears when Vanguard cannot verify UEFI mode, TPM 2.0, or related virtualization-based security. Walk through the full boot-security stack and confirm with a matrix scan.',
+    category: 'gaming',
+    difficulty: 'advanced',
+    readTime: 9,
+    searchQuery: 'VAN 9005 Valorant',
+    uniqueTrick:
+      'Treat VAN 9005 as a stack failure: fix UEFI + TPM 2.0 first, then revisit VBS/HVCI/IOMMU only if Riot still blocks launch.',
+    steps: [
+      {
+        title: 'Baseline checks',
+        description:
+          'Confirm msinfo32 shows UEFI and Secure Boot On, and tpm.msc shows TPM 2.0 ready.',
+      },
+      {
+        title: 'Resolve firmware gaps',
+        description:
+          'Update motherboard BIOS from the vendor site. Outdated AMD fTPM firmware is a common attestation failure class.',
+      },
+      {
+        title: 'Review VBS / Memory Integrity only if needed',
+        description:
+          'Some VAN:RESTRICTION / VAN 9005 paths involve virtualization-based security. Change one setting at a time and retest.',
+        tip: 'Do not disable security features casually to “gain FPS” if Vanguard requires them.',
+      },
+      {
+        title: 'Rescan with the matrix',
+        description:
+          'Run the Valorant profile in the Anti-Cheat Compatibility Matrix to see remaining blockers before another reinstall loop.',
+      },
+    ],
+    prerequisites: ['Admin access', 'Motherboard model known'],
+    tools: ['msinfo32', 'tpm.msc', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['valorant', 'VAN 9005', 'VBS', 'TPM', 'Secure Boot', 'Vanguard'],
+    matrixGameId: 'valorant',
+    matrixCtaLabel: 'Diagnose VAN 9005 with the matrix',
+  },
+  {
+    id: 'call-of-duty-failed-attestation-fix',
+    title: 'Fix Call of Duty Failed Attestation Status (TPM & Secure Boot)',
+    description:
+      'Failed Attestation Status means Activision could not verify TPM 2.0 and Secure Boot. Fix UEFI/GPT/TPM, update BIOS, accept attestation prompts, and confirm with a Warzone / MW4 readiness scan.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 8,
+    searchQuery: 'Call of Duty Failed Attestation Status',
+    uniqueTrick:
+      'Activision’s Secure Attestation Wizard names the failing check — use it before guessing BIOS toggles. Declining CODBrokerInstaller / enrollaik prompts also fails attestation.',
+    comparison: {
+      traditional: 'Reinstall Battle.net and hope',
+      modern: 'Attestation wizard → firmware fix → matrix rescan',
+      advantage: 'Targets the exact failing control instead of shotgun troubleshooting',
+    },
+    steps: [
+      {
+        title: 'Run Activision’s Secure Attestation Wizard',
+        description:
+          'Use the in-game or support wizard to see whether the failure is TPM, Secure Boot, Windows build, firmware, or declined permission prompts.',
+      },
+      {
+        title: 'Meet the hardware baseline',
+        description:
+          'Windows 10 22H2 or Windows 11, UEFI boot, GPT disk, TPM 2.0, Secure Boot On. Intel 8th Gen+ / Ryzen 2000+ with PTT/fTPM.',
+      },
+      {
+        title: 'Update BIOS if TPM firmware is stale',
+        description:
+          'Some AMD systems fail attestation on old fTPM firmware even when TPM appears enabled. Update from your motherboard vendor.',
+      },
+      {
+        title: 'Accept Windows permission prompts',
+        description:
+          'When CODBrokerInstaller.exe or enrollaik.exe prompts appear, allow them. Selecting No blocks play.',
+      },
+      {
+        title: 'Confirm with The Grid Nexus matrix',
+        description:
+          'Scan Warzone, Modern Warfare 4, or Black Ops 7 in the Anti-Cheat Matrix before spending on battle passes.',
+      },
+    ],
+    prerequisites: ['Admin access', 'Battle.net or Steam COD install'],
+    tools: ['msinfo32', 'tpm.msc', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['call of duty', 'warzone', 'ricochet', 'attestation', 'TPM 2.0', 'Secure Boot'],
+    matrixGameId: 'warzone',
+    matrixCtaLabel: 'Scan Warzone / RICOCHET readiness',
+  },
+  {
+    id: 'does-valorant-require-secure-boot',
+    title: 'Does Valorant Require Secure Boot and TPM 2.0? (2026)',
+    description:
+      'Yes on Windows 11: Riot requires TPM 2.0 and UEFI Secure Boot to launch Valorant. See what Windows 10 still allows, which VAN errors appear, and how to check your PC before purchase.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 5,
+    searchQuery: 'does Valorant require Secure Boot',
+    uniqueTrick:
+      'League of Legends also uses Vanguard but does not share Valorant’s universal Windows 11 Secure Boot launch gate — never merge the two.',
+    steps: [
+      {
+        title: 'Know the official rule',
+        description:
+          'Riot’s VALORANT specs state Windows 11 also requires TPM 2.0 and UEFI Secure Boot. Windows 10 is not normally gated the same way.',
+      },
+      {
+        title: 'Map errors to settings',
+        description: 'VAN 9001 = TPM. VAN 9003 = Secure Boot. VAN 9005 = broader stack.',
+      },
+      {
+        title: 'Check your PC in two minutes',
+        description: 'Use msinfo32 and tpm.msc, then run the Anti-Cheat Matrix Valorant profile.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix'],
+    tags: ['valorant', 'Secure Boot', 'TPM 2.0', 'Windows 11', 'Vanguard'],
+    matrixGameId: 'valorant',
+    matrixCtaLabel: 'Check if your PC can run Valorant',
+  },
+  {
+    id: 'does-battlefield-6-require-secure-boot',
+    title: 'Does Battlefield 6 Require Secure Boot and TPM 2.0?',
+    description:
+      'Yes. EA requires Secure Boot and TPM 2.0 to play Battlefield 6 on PC, plus HVCI/VBS-capable hardware. Learn the exact checks and how Apex differs.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 5,
+    searchQuery: 'does Battlefield 6 require Secure Boot',
+    uniqueTrick:
+      'EA asks for a PC capable of HVCI/VBS — that is not identical to “Memory Integrity must always be on.” Apex Legends uses Javelin but does not require Secure Boot.',
+    steps: [
+      {
+        title: 'Confirm EA’s PC gates',
+        description: 'Enable TPM 2.0 and Secure Boot. Boot UEFI on GPT. Verify with EA’s Secure Boot and TPM guides.',
+      },
+      {
+        title: 'Do not copy Apex assumptions',
+        description: 'Apex Legends does not inherit Battlefield 6’s Secure Boot requirement.',
+      },
+      {
+        title: 'Run a pre-purchase scan',
+        description: 'Use the Anti-Cheat Matrix Battlefield 6 profile before buying.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix', 'EA Secure Boot guide'],
+    tags: ['battlefield 6', 'Secure Boot', 'TPM 2.0', 'EA Javelin'],
+    matrixGameId: 'battlefield-6',
+    matrixCtaLabel: 'Scan Battlefield 6 readiness',
+  },
+  {
+    id: 'does-call-of-duty-require-secure-boot',
+    title: 'Does Call of Duty Require Secure Boot and TPM 2.0?',
+    description:
+      'Modern Warfare 4 and Warzone require TPM 2.0 and Secure Boot for online play. Black Ops 7 can lock Ranked and separate matchmaking if attestation fails.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 6,
+    searchQuery: 'does Call of Duty require Secure Boot',
+    uniqueTrick:
+      'Enforcement differs by title: MW4/Warzone block online play; Black Ops 7 can restrict Ranked and place failing PCs in separate pools.',
+    steps: [
+      {
+        title: 'Identify your COD title',
+        description: 'Warzone/MW4 = all online modes. Black Ops 7 = Ranked/playlist restrictions on attestation failure.',
+      },
+      {
+        title: 'Meet Activision’s baseline',
+        description: 'Windows 10 22H2+, UEFI, GPT, TPM 2.0, Secure Boot.',
+      },
+      {
+        title: 'Scan before you spend',
+        description: 'Run the matching profile in the Anti-Cheat Compatibility Matrix.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix'],
+    tags: ['call of duty', 'warzone', 'ricochet', 'Secure Boot', 'TPM 2.0'],
+    matrixGameId: 'warzone',
+    matrixCtaLabel: 'Scan Call of Duty / RICOCHET readiness',
+  },
+  {
+    id: 'fortnite-secure-boot-tpm-requirements',
+    title: 'Fortnite Secure Boot & TPM Requirements: Tournaments vs Linux vs Steam Deck',
+    description:
+      'Fortnite tournaments on PC require Secure Boot, TPM 2.0, and IOMMU. Linux uses EAC v2 with a strict integrity stack. Steam Deck remains unsupported — here is the accurate split.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 7,
+    searchQuery: 'Fortnite Secure Boot TPM Steam Deck',
+    uniqueTrick:
+      'Graphical success on desktop Linux is not anti-cheat success, and Steam Deck compatibility must not be inferred from Ubuntu/Bazzite results.',
+    steps: [
+      {
+        title: 'Windows casual vs tournaments',
+        description:
+          'Tournament play needs Secure Boot, TPM 2.0, and IOMMU. Do not assume the same gate for every casual match.',
+      },
+      {
+        title: 'Linux EAC v2',
+        description:
+          'Requires signed kernel, Secure Boot, TPM 2.0, measured boot, IOMMU, lockdown integrity, disabled kexec, BPF LSM. Epic has tested distros including Ubuntu, Fedora, Bazzite, and CachyOS.',
+      },
+      {
+        title: 'Steam Deck reality',
+        description:
+          'Epic states Deck/Steam Machine lack Secure Boot features EAC v2 needs. Mark not supported until Valve/Epic change that.',
+      },
+      {
+        title: 'Run the Fortnite matrix profile',
+        description: 'Pick Windows, Linux, or Deck in the Anti-Cheat Matrix for a banded result.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix'],
+    tags: ['fortnite', 'Secure Boot', 'TPM', 'EAC Linux v2', 'Steam Deck'],
+    matrixGameId: 'fortnite',
+    matrixCtaLabel: 'Check Fortnite anti-cheat readiness',
+  },
+  {
+    id: 'faceit-tpm-secure-boot-requirements',
+    title: 'FACEIT TPM 2.0 & Secure Boot Requirements (2026)',
+    description:
+      'FACEIT requires TPM 2.0 and Secure Boot for its anti-cheat from 25 Nov 2025, with IOMMU/VBS rolling out in waves. Check your PC before your next match.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 5,
+    searchQuery: 'FACEIT TPM Secure Boot',
+    uniqueTrick:
+      'High-Elo groups already saw IOMMU/VBS enforcement earlier — enabling IOMMU now avoids mid-season lockouts when waves expand.',
+    steps: [
+      {
+        title: 'Verify TPM 2.0 and Secure Boot',
+        description: 'tpm.msc for TPM 2.0 ready; msinfo32 for Secure Boot On and UEFI.',
+      },
+      {
+        title: 'Prepare for IOMMU / VBS waves',
+        description: 'Enable Intel VT-d / AMD-Vi (IOMMU) in firmware if FACEIT flags your account group.',
+      },
+      {
+        title: 'Scan the FACEIT profile',
+        description: 'Use the Anti-Cheat Matrix FACEIT entry for a readiness band before queueing.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix'],
+    tags: ['FACEIT', 'TPM 2.0', 'Secure Boot', 'IOMMU', 'esports'],
+    matrixGameId: 'faceit',
+    matrixCtaLabel: 'Scan FACEIT anti-cheat readiness',
   },
 ];
 
