@@ -16,6 +16,8 @@ export interface ToolPageMeta {
   slug: string;
   /** Optional free/premium offer */
   offerPrice?: string;
+  /** Query-param variants should stay noindex and canonicalize to slug */
+  noindex?: boolean;
 }
 
 /**
@@ -28,6 +30,7 @@ export function ToolPageSEO(meta: ToolPageMeta) {
       title={meta.title}
       description={meta.description}
       canonical={`https://thegridnexus.com${meta.slug}`}
+      noindex={Boolean(meta.noindex)}
       software={{
         name: meta.title.replace(/\s*\|.*$/, '').trim() || meta.title,
         description: meta.description,

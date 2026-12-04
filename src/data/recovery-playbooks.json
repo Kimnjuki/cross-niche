@@ -544,7 +544,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -618,7 +618,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -685,7 +685,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -751,7 +751,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -817,7 +817,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -882,7 +882,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -948,7 +948,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -1014,7 +1014,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://signin.ea.com/p/web2/login",
+          "url": "https://www.ea.com/login",
           "verifiedAt": 1792024407636
         },
         {
@@ -1080,7 +1080,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1154,7 +1154,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1221,7 +1221,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1287,7 +1287,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1353,7 +1353,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1418,7 +1418,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1484,7 +1484,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1550,7 +1550,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.epicgames.com/id/login",
+          "url": "https://dev.epicgames.com/",
           "verifiedAt": 1792023172443
         },
         {
@@ -1616,17 +1616,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -1690,17 +1690,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -1757,17 +1757,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -1823,17 +1823,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -1889,17 +1889,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -1954,17 +1954,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -2020,17 +2020,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -2086,17 +2086,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.playstation.com/sign-in/",
+          "url": "https://www.playstation.com/en-us/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "recovery",
-          "url": "https://www.playstation.com/support/account/recover-account/",
+          "url": "https://www.playstation.com/en-us/support/account/recover-account/",
           "verifiedAt": 1792089998019
         },
         {
           "purpose": "security",
-          "url": "https://www.playstation.com/support/account/2sv/",
+          "url": "https://www.playstation.com/en-us/support/account/",
           "verifiedAt": 1792089998019
         }
       ],
@@ -2157,7 +2157,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2231,7 +2231,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2298,7 +2298,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2364,7 +2364,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2430,7 +2430,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2495,7 +2495,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2561,7 +2561,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -2627,7 +2627,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account",
+          "url": "https://recovery.riotgames.com/",
           "verifiedAt": 1792024407636
         },
         {
@@ -3225,7 +3225,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3299,7 +3299,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3366,7 +3366,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3432,7 +3432,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3498,7 +3498,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3563,7 +3563,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3629,7 +3629,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {
@@ -3695,7 +3695,7 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://login.live.com/",
+          "url": "https://account.live.com/acsr",
           "verifiedAt": 1792089998019
         },
         {

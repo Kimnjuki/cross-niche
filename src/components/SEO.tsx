@@ -17,6 +17,8 @@ interface SEOProps {
   title: string;
   description: string;
   canonical?: string;
+  /** When true, emit noindex for filter/query variants. */
+  noindex?: boolean;
   ogType?: string;
   ogImage?: string;
   /** SoftwareApplication schema (tool pages). */
@@ -59,6 +61,7 @@ export function SEO({
   title,
   description,
   canonical,
+  noindex = false,
   ogType = 'website',
   ogImage,
   software,
@@ -71,6 +74,8 @@ export function SEO({
       title={title}
       description={description}
       url={canonical}
+      canonical={canonical}
+      noindex={noindex}
       type={ogType === 'article' ? 'article' : 'website'}
       image={ogImage}
       software={software}

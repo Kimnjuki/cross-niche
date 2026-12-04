@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Seed reviewed recovery playbooks + official links for the launch platforms
  * (blueprint: Steam, Discord, Epic, EA, Riot). Idempotent — safe to re-run.
  * Official URLs only, human-verified at seed time; no guessed support links.
@@ -89,7 +89,7 @@ const EPIC: Platform = {
   links: [
     { purpose: "recovery", url: "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity" },
     { purpose: "security", url: "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity" },
-    { purpose: "login", url: "https://www.epicgames.com/id/login" },
+    { purpose: "login", url: "https://dev.epicgames.com/" },
   ],
   playbooks: [
     {
@@ -114,7 +114,7 @@ const EA: Platform = {
   links: [
     { purpose: "recovery", url: "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/" },
     { purpose: "security", url: "https://help.ea.com/en/help/account/ea-login-verification/" },
-    { purpose: "login", url: "https://signin.ea.com/p/web2/login" },
+    { purpose: "login", url: "https://www.ea.com/login" },
   ],
   playbooks: [
     {
@@ -137,7 +137,7 @@ const RIOT: Platform = {
   slug: "riot-games",
   name: "Riot Games",
   links: [
-    { purpose: "recovery", url: "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account" },
+    { purpose: "recovery", url: "https://recovery.riotgames.com/" },
     { purpose: "security", url: "https://account.riotgames.com/" },
     { purpose: "login", url: "https://auth.riotgames.com/login" },
   ],
@@ -162,9 +162,9 @@ const PLAYSTATION: Platform = {
   slug: "playstation",
   name: "PlayStation",
   links: [
-    { purpose: "recovery", url: "https://www.playstation.com/support/account/recover-account/" },
-    { purpose: "security", url: "https://www.playstation.com/support/account/2sv/" },
-    { purpose: "login", url: "https://www.playstation.com/sign-in/" },
+    { purpose: "recovery", url: "https://www.playstation.com/en-us/support/account/recover-account/" },
+    { purpose: "security", url: "https://www.playstation.com/en-us/support/account/" },
+    { purpose: "login", url: "https://www.playstation.com/en-us/" },
   ],
   playbooks: [
     {
@@ -189,7 +189,7 @@ const XBOX: Platform = {
   links: [
     { purpose: "recovery", url: "https://account.live.com/acsr" },
     { purpose: "security", url: "https://account.microsoft.com/security" },
-    { purpose: "login", url: "https://login.live.com/" },
+    { purpose: "login", url: "https://account.live.com/acsr" },
   ],
   playbooks: [
     {

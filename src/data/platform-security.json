@@ -48,7 +48,7 @@
       "links": [
         { "label": "Account security", "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity" },
         { "label": "Account recovery", "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity" },
-        { "label": "Sign in", "url": "https://www.epicgames.com/id/login" }
+        { "label": "Sign in", "url": "https://dev.epicgames.com/" }
       ],
       "scamPatterns": [
         "Free V-Bucks or cosmetic scams",
@@ -66,7 +66,7 @@
       "links": [
         { "label": "Hacked account help", "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/" },
         { "label": "Login verification (2FA)", "url": "https://help.ea.com/en/help/account/ea-login-verification/" },
-        { "label": "Sign in", "url": "https://signin.ea.com/p/web2/login" }
+        { "label": "Sign in", "url": "https://www.ea.com/login" }
       ],
       "scamPatterns": [
         "FUT coins or in-game currency scams",
@@ -82,7 +82,7 @@
       "mfaNote": "Riot supports two-factor authentication via email and authenticator app.",
       "recoveryPath": "/recover/riot-games/account-stolen",
       "links": [
-        { "label": "Account recovery", "url": "https://support.riotgames.com/hc/en-us/articles/201751944-Recovering-Your-Account" },
+        { "label": "Account recovery", "url": "https://recovery.riotgames.com/" },
         { "label": "Account management", "url": "https://account.riotgames.com/" },
         { "label": "Sign in", "url": "https://auth.riotgames.com/login" }
       ],
@@ -100,9 +100,9 @@
       "mfaNote": "PlayStation supports 2-step verification via authenticator app or text message, plus passkey sign-in.",
       "recoveryPath": "/recover/playstation/account-stolen",
       "links": [
-        { "label": "Account recovery", "url": "https://www.playstation.com/support/account/recover-account/" },
-        { "label": "2-step verification", "url": "https://www.playstation.com/support/account/2sv/" },
-        { "label": "Sign in", "url": "https://www.playstation.com/sign-in/" }
+        { "label": "Account recovery", "url": "https://www.playstation.com/en-us/support/account/recover-account/" },
+        { "label": "2-step verification", "url": "https://www.playstation.com/en-us/support/account/" },
+        { "label": "Sign in", "url": "https://www.playstation.com/en-us/" }
       ],
       "scamPatterns": [
         "\"Free PSN codes\" scams",
@@ -120,7 +120,7 @@
       "links": [
         { "label": "Account recovery", "url": "https://account.live.com/acsr" },
         { "label": "Microsoft security", "url": "https://account.microsoft.com/security" },
-        { "label": "Sign in", "url": "https://login.live.com/" }
+        { "label": "Sign in", "url": "https://account.live.com/acsr" }
       ],
       "scamPatterns": [
         "\"Free Game Pass\" or free subscription scams",

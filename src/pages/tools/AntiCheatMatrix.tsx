@@ -299,6 +299,7 @@ export default function AntiCheatMatrix() {
         appCategory="SecurityApplication"
         slug="/tools/anti-cheat-matrix"
         offerPrice="0"
+        noindex={Boolean(searchParams.get('game'))}
       />
 
       <div className="container max-w-5xl py-8 md:py-12">

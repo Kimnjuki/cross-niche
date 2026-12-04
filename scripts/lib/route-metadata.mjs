@@ -47,7 +47,7 @@ export const BASE_URL = 'https://thegridnexus.com';
 /** Hub links reused by many routes so internal linking is never route-local. */
 const CORE_HUBS = [
   { href: '/gaming', label: 'Gaming Security' },
-  { href: '/security-grades', label: 'Security Grades' },
+  { href: '/games', label: 'Security Grades' },
   { href: '/gamer-threat-report', label: 'Gamer Threat Report' },
   { href: '/recovery', label: 'Recovery' },
   { href: '/platforms', label: 'Platform Security' },
@@ -142,24 +142,7 @@ export const ROUTE_METADATA = [
     changefreq: 'weekly',
     priority: 0.95,
   },
-  {
-    path: '/security-grades',
-    title: 'Game Security Grades Hub 2026 | The Grid Nexus',
-    description:
-      'Per-game security grades for Steam, Discord, Fortnite, Minecraft, Roblox and Valorant. Documented controls and breach history — not a safety certification.',
-    h1: 'Game security grades — is your game safe?',
-    intro:
-      'Check the security grade of any major game or platform. Our document-based grades assess two-factor authentication support, breach history and documented protections for Steam, Discord, Fortnite, Minecraft, Roblox, Valorant and 8 more games.',
-    links: [
-      { href: '/security-grades/steam', label: 'Steam security grade' },
-      { href: '/security-grades/discord', label: 'Discord security grade' },
-      { href: '/security-grades/fortnite', label: 'Fortnite security grade' },
-      { href: '/security-grades/valorant', label: 'Valorant security grade' },
-      { href: '/methodology', label: 'Grading methodology' },
-    ],
-    changefreq: 'weekly',
-    priority: 0.9,
-  },
+  // /security-grades → 301 /games (see nginx.conf). Do not emit a competing shell.
   {
     path: '/gamer-threat-report',
     title: 'Gamer Threat Report | Weekly Threats | The Grid Nexus',
@@ -467,7 +450,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/steam/security', label: 'Steam security hub' },
-      { href: '/security-grades/steam', label: 'Steam security grade' },
+      { href: '/games/steam', label: 'Steam security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -483,7 +466,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/discord/security', label: 'Discord security hub' },
-      { href: '/security-grades/discord', label: 'Discord security grade' },
+      { href: '/games/discord', label: 'Discord security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -499,7 +482,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/xbox/security', label: 'Xbox security hub' },
-      { href: '/security-grades/playstation-network', label: 'PlayStation security grade' },
+      { href: '/games/playstation-network', label: 'PlayStation security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -515,7 +498,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/playstation/security', label: 'PlayStation security hub' },
-      { href: '/security-grades/playstation-network', label: 'PlayStation security grade' },
+      { href: '/games/playstation-network', label: 'PlayStation security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -531,7 +514,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/epic-games/security', label: 'Epic Games security hub' },
-      { href: '/security-grades/fortnite', label: 'Fortnite security grade' },
+      { href: '/games/fortnite', label: 'Fortnite security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -547,7 +530,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/ea/security', label: 'EA security hub' },
-      { href: '/security-grades/apex-legends', label: 'Apex Legends security grade' },
+      { href: '/games/apex-legends', label: 'Apex Legends security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -563,7 +546,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recovery', label: 'All recovery guides' },
       { href: '/platforms/riot-games/security', label: 'Riot Games security hub' },
-      { href: '/security-grades/valorant', label: 'Valorant security grade' },
+      { href: '/games/valorant', label: 'Valorant security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -578,7 +561,7 @@ export const ROUTE_METADATA = [
       'If your Nintendo Account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official Nintendo support pages and never ask for your password.',
     links: [
       { href: '/recovery', label: 'All recovery guides' },
-      { href: '/security-grades/nintendo-switch-online', label: 'Nintendo security grade' },
+      { href: '/games/nintendo-switch-online', label: 'Nintendo security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
