@@ -35,6 +35,28 @@ export interface ToolUsageStats {
 
 export const threatAlerts: ThreatAlert[] = [
   {
+    id: 'alert-ac-1',
+    title: 'FACEIT TPM 2.0 + Secure Boot Gate — IOMMU/VBS Waves Expanding',
+    severity: 'high',
+    source: 'FACEIT Support',
+    affectedPlatform: 'FACEIT / Competitive PC',
+    timestamp: 'Ongoing',
+    description:
+      'FACEIT requires TPM 2.0 and Secure Boot for anti-cheat. IOMMU and VBS continue rolling out by player group — check readiness before your next match.',
+    toolSlug: '/tools/anti-cheat-matrix?game=faceit',
+  },
+  {
+    id: 'alert-ac-2',
+    title: 'Call of Duty Attestation — Ranked / Online Locks Without TPM + Secure Boot',
+    severity: 'critical',
+    source: 'Activision Support',
+    affectedPlatform: 'Warzone / MW4 / Black Ops 7',
+    timestamp: 'Ongoing',
+    description:
+      'Failed Attestation Status blocks online play or Ranked access when TPM 2.0 / Secure Boot attestation fails. Fix firmware before spending on battle passes.',
+    toolSlug: '/tools/anti-cheat-matrix?game=warzone',
+  },
+  {
     id: 'alert-1',
     title: 'Steam Phishing Campaign — Fake Trade Offers Spreading',
     severity: 'critical',

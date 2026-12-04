@@ -93,6 +93,20 @@ export default function SecurityGradesHub() {
           <p className="text-muted-foreground mb-4 text-sm max-w-2xl">
             Grades cover account protections. For Secure Boot, TPM, Linux, and anti-cheat launch gates, run the Anti-Cheat Compatibility Matrix.
           </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm mb-4">
+            <Link to="/guides/does-valorant-require-secure-boot" className="text-gaming hover:underline">
+              Valorant Secure Boot?
+            </Link>
+            <Link to="/guides/does-call-of-duty-require-secure-boot" className="text-gaming hover:underline">
+              COD Secure Boot?
+            </Link>
+            <Link to="/guides/does-battlefield-6-require-secure-boot" className="text-gaming hover:underline">
+              Battlefield 6?
+            </Link>
+            <Link to="/guides/faceit-tpm-secure-boot-requirements" className="text-gaming hover:underline">
+              FACEIT TPM?
+            </Link>
+          </div>
           <Link
             to="/tools/anti-cheat-matrix"
             className="inline-flex items-center text-sm font-semibold text-gaming hover:underline"

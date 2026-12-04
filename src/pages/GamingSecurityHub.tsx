@@ -101,6 +101,36 @@ export default function GamingSecurityHub() {
         </section>
 
         <section className="mb-12">
+          <h2 className="font-display font-bold text-2xl mb-6">Anti-cheat & Secure Boot guides</h2>
+          <p className="text-muted-foreground mb-6">
+            High-intent fixes that deep-link into the Anti-Cheat Compatibility Matrix.
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2 text-sm">
+            {[
+              { href: '/guides/valorant-van-9001-tpm-fix', label: 'Fix Valorant VAN 9001 (TPM)' },
+              { href: '/guides/valorant-van-9003-secure-boot-fix', label: 'Fix Valorant VAN 9003 (Secure Boot)' },
+              { href: '/guides/call-of-duty-failed-attestation-fix', label: 'Fix COD Failed Attestation' },
+              { href: '/guides/does-black-ops-7-require-secure-boot', label: 'Does Black Ops 7 require Secure Boot?' },
+              { href: '/guides/fortnite-secure-boot-tpm-requirements', label: 'Fortnite tournaments / Linux / Deck' },
+              { href: '/guides/faceit-tpm-secure-boot-requirements', label: 'FACEIT TPM & Secure Boot' },
+              { href: '/guides/does-battlefield-6-require-secure-boot', label: 'Does Battlefield 6 require Secure Boot?' },
+              { href: '/guides/does-rainbow-six-siege-require-secure-boot', label: 'Siege Legend Secure Boot / HVCI' },
+            ].map((g) => (
+              <li key={g.href}>
+                <Link to={g.href} className="text-security hover:underline">
+                  {g.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4">
+            <Button asChild variant="outline">
+              <Link to="/tools/anti-cheat-matrix">Open Anti-Cheat Matrix</Link>
+            </Button>
+          </div>
+        </section>
+
+        <section className="mb-12">
           <h2 className="font-display font-bold text-2xl mb-6">Security Tools</h2>
           <p className="text-muted-foreground mb-6">
             Run these free tools to check your exposure and harden your accounts.

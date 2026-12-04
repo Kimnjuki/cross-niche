@@ -41,11 +41,23 @@ import {
   Lock,
   Check,
   Share2,
+  BookmarkPlus,
+  BookmarkCheck,
+  Save,
 } from 'lucide-react';
 import {
   ERROR_GUIDE_LINKS,
   MOTHERBOARD_REMEDIATION_LINKS,
 } from '@/lib/antiCheat/remediationLinks';
+import {
+  isWatched,
+  loadDeviceProfile,
+  loadWatchlist,
+  removeWatchlistEntry,
+  saveDeviceProfile,
+  upsertWatchlistEntry,
+  type WatchlistEntry,
+} from '@/lib/antiCheat/profileStorage';
 import { GamingNewsletterSignup } from '@/components/gaming/GamingNewsletterSignup';
 
 type Phase = 'game' | 'device' | 'scan' | 'results';
@@ -160,8 +172,20 @@ export default function AntiCheatMatrix() {
   const [answers, setAnswers] = useState<DeviceAnswers>(defaultAnswers('windows_pc'));
   const [result, setResult] = useState<ReadinessResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const [profileSavedAt, setProfileSavedAt] = useState<string | null>(null);
+  const [watchlist, setWatchlist] = useState<WatchlistEntry[]>([]);
+  const [watching, setWatching] = useState(false);
 
   const filtered = useMemo(() => searchGames(query), [query]);
+
+  useEffect(() => {
+    const saved = loadDeviceProfile();
+    if (saved?.answers) {
+      setAnswers(saved.answers);
+      setProfileSavedAt(saved.savedAt);
+    }
+    setWatchlist(loadWatchlist());
+  }, []);
 
   useEffect(() => {
     const gameParam = searchParams.get('game');
@@ -174,6 +198,7 @@ export default function AntiCheatMatrix() {
       setGame(match);
       setPhase('device');
       setQuery(match.title);
+      setWatching(isWatched(match.id));
     }
   }, [searchParams]);
 
@@ -185,11 +210,18 @@ export default function AntiCheatMatrix() {
     setGame(g);
     setPhase('device');
     setResult(null);
+    setWatching(isWatched(g.id));
     setSearchParams({ game: g.id }, { replace: true });
   };
 
   const selectDevice = (d: DeviceProfile) => {
-    setAnswers(defaultAnswers(d));
+    const saved = loadDeviceProfile();
+    if (saved?.answers?.deviceProfile === d) {
+      setAnswers(saved.answers);
+      setProfileSavedAt(saved.savedAt);
+    } else {
+      setAnswers(defaultAnswers(d));
+    }
     setPhase('scan');
     setResult(null);
   };
@@ -200,13 +232,38 @@ export default function AntiCheatMatrix() {
     setPhase('results');
   };
 
+  const persistProfile = () => {
+    const saved = saveDeviceProfile(answers);
+    setProfileSavedAt(saved.savedAt);
+  };
+
+  const toggleWatch = () => {
+    if (!game) return;
+    if (watching) {
+      setWatchlist(removeWatchlistEntry(game.id));
+      setWatching(false);
+      return;
+    }
+    const next = upsertWatchlistEntry({
+      gameId: game.id,
+      title: game.title,
+      lastUpdated: game.lastUpdated,
+      lastBand: result?.band,
+      lastScore: result?.score ?? null,
+    });
+    setWatchlist(next);
+    setWatching(true);
+  };
+
   const reset = () => {
     setPhase('game');
     setGame(null);
     setQuery('');
-    setAnswers(defaultAnswers('windows_pc'));
+    const saved = loadDeviceProfile();
+    setAnswers(saved?.answers || defaultAnswers('windows_pc'));
     setResult(null);
     setCopied(false);
+    setWatching(false);
     setSearchParams({}, { replace: true });
   };
 
@@ -311,6 +368,32 @@ export default function AntiCheatMatrix() {
         {/* ── Phase: Game ─────────────────────────────────────────────── */}
         {phase === 'game' && (
           <div className="space-y-4">
+            {watchlist.length > 0 && (
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base">Your watchlist</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2">
+                  {watchlist.map((w) => (
+                    <button
+                      key={w.gameId}
+                      type="button"
+                      onClick={() => {
+                        const g = getGameById(w.gameId);
+                        if (g) selectGame(g);
+                      }}
+                      className="text-left rounded-lg border px-3 py-2 text-xs hover:border-gaming/50 hover:bg-gaming/5"
+                    >
+                      <span className="font-semibold block">{w.title}</span>
+                      <span className="text-muted-foreground">
+                        data {w.lastUpdated}
+                        {w.lastBand ? ` · last: ${w.lastBand}` : ''}
+                      </span>
+                    </button>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
@@ -625,13 +708,22 @@ export default function AntiCheatMatrix() {
               </CardContent>
             </Card>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 items-center">
               <Button onClick={runScan} className="bg-gaming hover:bg-gaming/90 text-white">
                 Run readiness scan
+              </Button>
+              <Button type="button" variant="secondary" onClick={persistProfile}>
+                <Save className="h-4 w-4 mr-1.5" />
+                Save device profile
               </Button>
               <Button variant="outline" onClick={reset}>
                 Start over
               </Button>
+              {profileSavedAt && (
+                <span className="text-xs text-muted-foreground">
+                  Profile saved {new Date(profileSavedAt).toLocaleString()} — stays on this device only.
+                </span>
+              )}
             </div>
           </div>
         )}
@@ -858,6 +950,23 @@ export default function AntiCheatMatrix() {
               </p>
             </div>
 
+            <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-sm space-y-1">
+              <p className="font-semibold">Watch for policy changes</p>
+              <p className="text-muted-foreground text-xs leading-relaxed">
+                Anti-cheat gates move fast (FACEIT IOMMU waves, CoD attestation, Fortnite tournament
+                rules). Add this title to your local watchlist and subscribe below — we never store
+                credentials; the watchlist stays in your browser.
+              </p>
+              {game.lastUpdated && (
+                <p className="text-xs text-muted-foreground">
+                  Matrix row last verified: <span className="font-mono">{game.lastUpdated}</span>
+                  {game.enforcementScope
+                    ? ` · enforcement: ${game.enforcementScope.replace(/_/g, ' ')}`
+                    : ''}
+                </p>
+              )}
+            </div>
+
             <div className="flex flex-wrap gap-3">
               <Button onClick={shareResult} variant="secondary">
                 {copied ? (
@@ -866,6 +975,17 @@ export default function AntiCheatMatrix() {
                   <Share2 className="h-4 w-4 mr-1.5" />
                 )}
                 {copied ? 'Copied summary' : 'Copy shareable result'}
+              </Button>
+              <Button type="button" variant="secondary" onClick={toggleWatch}>
+                {watching ? (
+                  <BookmarkCheck className="h-4 w-4 mr-1.5" />
+                ) : (
+                  <BookmarkPlus className="h-4 w-4 mr-1.5" />
+                )}
+                {watching ? 'Watching' : 'Watch this game'}
+              </Button>
+              <Button type="button" variant="outline" onClick={persistProfile}>
+                <Save className="h-4 w-4 mr-1.5" /> Save profile
               </Button>
               <Button
                 onClick={() => {
@@ -888,8 +1008,8 @@ export default function AntiCheatMatrix() {
             <div className="pt-2">
               <GamingNewsletterSignup source="tools" />
               <p className="text-[11px] text-muted-foreground mt-2">
-                Get alerts when anti-cheat policies change for games you care about — Secure Boot/TPM
-                gates, scam waves, and urgent patches.
+                Email alerts for Secure Boot/TPM policy changes, scam waves, and urgent patches.
+                Pair with your local watchlist for titles you actually play.
               </p>
             </div>
 
