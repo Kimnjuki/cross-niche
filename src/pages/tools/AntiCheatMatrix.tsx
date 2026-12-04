@@ -374,23 +374,34 @@ export default function AntiCheatMatrix() {
                   <CardTitle className="text-base">Your watchlist</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-2">
-                  {watchlist.map((w) => (
-                    <button
-                      key={w.gameId}
-                      type="button"
-                      onClick={() => {
-                        const g = getGameById(w.gameId);
-                        if (g) selectGame(g);
-                      }}
-                      className="text-left rounded-lg border px-3 py-2 text-xs hover:border-gaming/50 hover:bg-gaming/5"
-                    >
-                      <span className="font-semibold block">{w.title}</span>
-                      <span className="text-muted-foreground">
-                        data {w.lastUpdated}
-                        {w.lastBand ? ` · last: ${w.lastBand}` : ''}
-                      </span>
-                    </button>
-                  ))}
+                  {watchlist.map((w) => {
+                    const live = getGameById(w.gameId);
+                    const stale = Boolean(live && live.lastUpdated !== w.lastUpdated);
+                    return (
+                      <button
+                        key={w.gameId}
+                        type="button"
+                        onClick={() => {
+                          if (live) selectGame(live);
+                        }}
+                        className={cn(
+                          'text-left rounded-lg border px-3 py-2 text-xs hover:border-gaming/50 hover:bg-gaming/5',
+                          stale && 'border-amber-500/50 bg-amber-500/5'
+                        )}
+                      >
+                        <span className="font-semibold block">{w.title}</span>
+                        <span className="text-muted-foreground">
+                          data {w.lastUpdated}
+                          {w.lastBand ? ` · last: ${w.lastBand}` : ''}
+                        </span>
+                        {stale && (
+                          <span className="block text-amber-600 dark:text-amber-400 mt-0.5 font-medium">
+                            Matrix updated {live?.lastUpdated} — rescan
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </CardContent>
               </Card>
             )}
@@ -855,23 +866,49 @@ export default function AntiCheatMatrix() {
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">Motherboard & Windows remediation</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
+              <CardContent className="space-y-3">
                 {MOTHERBOARD_REMEDIATION_LINKS.map((link) => (
-                  <a
-                    key={link.id}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-2 text-sm text-gaming hover:underline"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                    <span>
-                      {link.label}
-                      <span className="block text-[10px] text-muted-foreground no-underline">
-                        {link.note}
-                      </span>
-                    </span>
-                  </a>
+                  <div key={link.id} className="space-y-1">
+                    {link.guideHref ? (
+                      <Link
+                        to={link.guideHref}
+                        className="flex items-start gap-2 text-sm text-gaming hover:underline"
+                      >
+                        <ChevronRight className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                        <span>
+                          {link.label}
+                          <span className="block text-[10px] text-muted-foreground no-underline">
+                            {link.note}
+                          </span>
+                        </span>
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-start gap-2 text-sm text-gaming hover:underline"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                        <span>
+                          {link.label}
+                          <span className="block text-[10px] text-muted-foreground no-underline">
+                            {link.note}
+                          </span>
+                        </span>
+                      </a>
+                    )}
+                    {link.guideHref && link.url.startsWith('http') && (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-5 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-gaming"
+                      >
+                        Vendor support page <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
                 ))}
               </CardContent>
             </Card>

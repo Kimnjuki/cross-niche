@@ -115,6 +115,10 @@ export default function GamingSecurityHub() {
               { href: '/guides/faceit-tpm-secure-boot-requirements', label: 'FACEIT TPM & Secure Boot' },
               { href: '/guides/does-battlefield-6-require-secure-boot', label: 'Does Battlefield 6 require Secure Boot?' },
               { href: '/guides/does-rainbow-six-siege-require-secure-boot', label: 'Siege Legend Secure Boot / HVCI' },
+              { href: '/guides/enable-tpm-2-0-and-secure-boot-gaming-pc', label: 'Enable TPM + Secure Boot (safe order)' },
+              { href: '/guides/asus-enable-tpm-secure-boot', label: 'ASUS TPM / Secure Boot' },
+              { href: '/guides/msi-enable-tpm-secure-boot', label: 'MSI TPM / Secure Boot' },
+              { href: '/guides/gigabyte-enable-tpm-secure-boot', label: 'GIGABYTE TPM / Secure Boot' },
             ].map((g) => (
               <li key={g.href}>
                 <Link to={g.href} className="text-security hover:underline">

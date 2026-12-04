@@ -1224,6 +1224,201 @@ export const howToGuides: HowToGuide[] = [
     matrixGameId: 'cod-bo7',
     matrixCtaLabel: 'Scan Black Ops 7 readiness',
   },
+  {
+    id: 'enable-tpm-2-0-and-secure-boot-gaming-pc',
+    title: 'Enable TPM 2.0 and Secure Boot on a Gaming PC (Safe Order)',
+    description:
+      'The safe order to enable TPM 2.0 and Secure Boot for Valorant, Call of Duty, Battlefield, and FACEIT: check Windows first, fix Legacy/MBR, then flip UEFI settings without bricking boot.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 9,
+    searchQuery: 'how to enable TPM 2.0 Secure Boot gaming',
+    uniqueTrick:
+      'Always convert MBR→GPT and confirm UEFI mode before enabling Secure Boot. Flipping Secure Boot on a Legacy/MBR install is the #1 self-inflicted no-boot case.',
+    comparison: {
+      traditional: 'Toggle Secure Boot immediately in BIOS',
+      modern: 'msinfo32/tpm.msc → MBR2GPT if needed → UEFI → TPM → Secure Boot → matrix rescan',
+      advantage: 'Satisfies anti-cheat gates without boot loops',
+    },
+    steps: [
+      {
+        title: 'Baseline in Windows',
+        description:
+          'Run msinfo32 (BIOS Mode + Secure Boot State) and tpm.msc (ready + version 2.0). Note BitLocker recovery key if encryption is on.',
+      },
+      {
+        title: 'Fix Legacy / MBR first',
+        description:
+          'If BIOS Mode is Legacy, validate then convert with mbr2gpt, reboot into UEFI, and disable CSM before Secure Boot.',
+        tip: 'Suspend BitLocker before partition or TPM changes.',
+      },
+      {
+        title: 'Enable TPM 2.0',
+        description:
+          'In UEFI enable Intel PTT, AMD fTPM, or discrete TPM 2.0. Save, reboot, re-check tpm.msc.',
+      },
+      {
+        title: 'Enable Secure Boot',
+        description:
+          'With UEFI + GPT confirmed, enable Secure Boot. If greyed out, load factory default Secure Boot keys first.',
+      },
+      {
+        title: 'Verify with the matrix',
+        description:
+          'Rescan your game in the Anti-Cheat Compatibility Matrix and save your device profile for future launches.',
+      },
+    ],
+    prerequisites: ['Admin access', 'Backup', 'BitLocker recovery key if used'],
+    tools: ['msinfo32', 'tpm.msc', 'mbr2gpt', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['TPM 2.0', 'Secure Boot', 'UEFI', 'GPT', 'gaming PC', 'anti-cheat'],
+    matrixGameId: 'valorant',
+    matrixCtaLabel: 'Verify with Anti-Cheat Matrix',
+  },
+  {
+    id: 'asus-enable-tpm-secure-boot',
+    title: 'ASUS: Enable TPM (PTT/fTPM) and Secure Boot for Anti-Cheat',
+    description:
+      'ASUS UEFI walkthrough for Intel PTT / AMD fTPM and Secure Boot so Valorant, Call of Duty, Battlefield, and FACEIT can pass hardware gates.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 7,
+    searchQuery: 'ASUS enable TPM Secure Boot',
+    uniqueTrick:
+      'On many ASUS boards Secure Boot stays greyed out until Boot Mode is UEFI and CSM is disabled — fix those two before hunting the Secure Boot toggle.',
+    steps: [
+      {
+        title: 'Enter ASUS UEFI',
+        description: 'Restart → Del or F2. Switch to Advanced Mode (F7) if you see EZ Mode.',
+      },
+      {
+        title: 'Enable PTT or fTPM',
+        description:
+          'Advanced → PCH-FW Configuration (Intel PTT) or AMD fTPM. Set to Enabled. Exact labels vary by board family.',
+      },
+      {
+        title: 'Set UEFI boot and Secure Boot',
+        description:
+          'Boot menu: UEFI mode, CSM Disabled, Secure Boot Enabled. Load factory keys if the option is locked.',
+      },
+      {
+        title: 'Confirm in Windows + matrix',
+        description: 'Check msinfo32/tpm.msc, then run the Anti-Cheat Matrix for your game.',
+      },
+    ],
+    prerequisites: ['ASUS motherboard', 'Admin access'],
+    tools: ['ASUS UEFI', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['ASUS', 'TPM', 'Secure Boot', 'PTT', 'fTPM'],
+    matrixGameId: 'warzone',
+    matrixCtaLabel: 'Rescan after ASUS UEFI changes',
+  },
+  {
+    id: 'msi-enable-tpm-secure-boot',
+    title: 'MSI: Enable TPM 2.0 and Secure Boot for Games',
+    description:
+      'MSI Click BIOS steps to enable TPM 2.0 / fTPM / PTT and Secure Boot for Vanguard, RICOCHET, EA Javelin, and FACEIT requirements.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 7,
+    searchQuery: 'MSI enable TPM Secure Boot',
+    uniqueTrick:
+      'MSI often lists Security Device Support / TPM Device Selection separately from Secure Boot — enable the device first or Secure Boot will not stick.',
+    steps: [
+      {
+        title: 'Open Click BIOS',
+        description: 'Restart → Del. Enter Advanced mode if prompted.',
+      },
+      {
+        title: 'Enable security device / TPM',
+        description:
+          'Settings → Security: enable Security Device Support and select firmware TPM (PTT/fTPM) or discrete TPM 2.0.',
+      },
+      {
+        title: 'Enable Secure Boot',
+        description:
+          'Set Boot mode to UEFI, disable CSM if present, enable Secure Boot, save (F10).',
+      },
+      {
+        title: 'Verify',
+        description: 'Confirm in Windows, then rescan in the Anti-Cheat Matrix.',
+      },
+    ],
+    prerequisites: ['MSI motherboard', 'Admin access'],
+    tools: ['MSI Click BIOS', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['MSI', 'TPM 2.0', 'Secure Boot', 'Click BIOS'],
+    matrixGameId: 'battlefield-6',
+    matrixCtaLabel: 'Rescan after MSI BIOS changes',
+  },
+  {
+    id: 'gigabyte-enable-tpm-secure-boot',
+    title: 'GIGABYTE: Enable TPM and Secure Boot for Anti-Cheat',
+    description:
+      'GIGABYTE BIOS guide for enabling TPM 2.0 and Secure Boot so competitive titles and FACEIT can attest your PC.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 7,
+    searchQuery: 'GIGABYTE enable TPM Secure Boot',
+    uniqueTrick:
+      'On GIGABYTE boards, update BIOS first if TPM shows present but attestation fails — stale AMD fTPM firmware is a common COD failure class.',
+    steps: [
+      {
+        title: 'Enter GIGABYTE BIOS',
+        description: 'Restart → Del. Use Classic mode if the toggle is easier to find.',
+      },
+      {
+        title: 'Enable TPM',
+        description:
+          'Settings → Miscellaneous or Peripherals: enable Trusted Computing / AMD CPU fTPM / Intel PTT.',
+      },
+      {
+        title: 'UEFI + Secure Boot',
+        description: 'Boot → CSM Support Disabled, Secure Boot Enabled, save and exit.',
+      },
+      {
+        title: 'Confirm with tools',
+        description: 'msinfo32 + tpm.msc, then Anti-Cheat Matrix for your title.',
+      },
+    ],
+    prerequisites: ['GIGABYTE motherboard', 'Admin access'],
+    tools: ['GIGABYTE BIOS', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['GIGABYTE', 'TPM', 'Secure Boot', 'fTPM'],
+    matrixGameId: 'faceit',
+    matrixCtaLabel: 'Rescan FACEIT readiness',
+  },
+  {
+    id: 'asrock-enable-tpm-secure-boot',
+    title: 'ASRock: Enable fTPM/PTT and Secure Boot',
+    description:
+      'ASRock UEFI steps to turn on firmware TPM and Secure Boot for modern anti-cheat hardware gates.',
+    category: 'gaming',
+    difficulty: 'intermediate',
+    readTime: 6,
+    searchQuery: 'ASRock enable TPM Secure Boot',
+    uniqueTrick:
+      'Download your exact ASRock model manual — menu names differ more across ASRock families than on MSI/ASUS.',
+    steps: [
+      {
+        title: 'Open ASRock UEFI',
+        description: 'Restart → F2 or Del.',
+      },
+      {
+        title: 'Enable firmware TPM',
+        description: 'Advanced → CPU Configuration or Security: enable AMD fTPM switch or Intel PTT.',
+      },
+      {
+        title: 'Enable Secure Boot',
+        description: 'Boot: UEFI only, Secure Boot Enabled. Save.',
+      },
+      {
+        title: 'Verify',
+        description: 'Check Windows tools, then run the Anti-Cheat Matrix.',
+      },
+    ],
+    prerequisites: ['ASRock motherboard', 'Admin access'],
+    tools: ['ASRock UEFI', 'Anti-Cheat Compatibility Matrix'],
+    tags: ['ASRock', 'TPM', 'Secure Boot', 'fTPM'],
+    matrixGameId: 'valorant',
+    matrixCtaLabel: 'Rescan after ASRock UEFI changes',
+  },
 ];
 
 // Helper function to get guides by category

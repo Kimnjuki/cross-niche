@@ -5,32 +5,44 @@ export interface RemediationLink {
   label: string;
   url: string;
   note: string;
+  guideHref?: string;
 }
 
 export const MOTHERBOARD_REMEDIATION_LINKS: RemediationLink[] = [
+  {
+    id: 'generic-order',
+    label: 'Safe order — TPM 2.0 + Secure Boot',
+    url: '/guides/enable-tpm-2-0-and-secure-boot-gaming-pc',
+    note: 'Check Windows → fix Legacy/MBR → UEFI → TPM → Secure Boot → rescan.',
+    guideHref: '/guides/enable-tpm-2-0-and-secure-boot-gaming-pc',
+  },
   {
     id: 'asus',
     label: 'ASUS — enable TPM / Secure Boot',
     url: 'https://www.asus.com/support/faq/1046233/',
     note: 'PTT / fTPM and Secure Boot paths vary by board family.',
+    guideHref: '/guides/asus-enable-tpm-secure-boot',
   },
   {
     id: 'msi',
     label: 'MSI — TPM 2.0 / Secure Boot guides',
     url: 'https://www.msi.com/blog/TPM-2-0-and-Secure-Boot',
     note: 'Use your exact motherboard support page if the blog link differs by region.',
+    guideHref: '/guides/msi-enable-tpm-secure-boot',
   },
   {
     id: 'gigabyte',
     label: 'GIGABYTE — TPM / Secure Boot',
     url: 'https://www.gigabyte.com/Support/Consumer/FAQ',
     note: 'Search your board model + Secure Boot / TPM on GIGABYTE Support.',
+    guideHref: '/guides/gigabyte-enable-tpm-secure-boot',
   },
   {
     id: 'asrock',
     label: 'ASRock — UEFI security options',
     url: 'https://www.asrock.com/support/',
     note: 'Download your model manual for fTPM / Secure Boot menu names.',
+    guideHref: '/guides/asrock-enable-tpm-secure-boot',
   },
   {
     id: 'microsoft-mbr2gpt',

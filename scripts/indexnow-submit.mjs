@@ -48,6 +48,11 @@ const DEFAULT_URLS = [
   `https://${HOST}/guides/does-the-finals-require-secure-boot`,
   `https://${HOST}/guides/does-delta-force-require-secure-boot`,
   `https://${HOST}/guides/does-black-ops-7-require-secure-boot`,
+  `https://${HOST}/guides/enable-tpm-2-0-and-secure-boot-gaming-pc`,
+  `https://${HOST}/guides/asus-enable-tpm-secure-boot`,
+  `https://${HOST}/guides/msi-enable-tpm-secure-boot`,
+  `https://${HOST}/guides/gigabyte-enable-tpm-secure-boot`,
+  `https://${HOST}/guides/asrock-enable-tpm-secure-boot`,
   `https://${HOST}/research/state-of-gaming-security-2026`,
 ];
 

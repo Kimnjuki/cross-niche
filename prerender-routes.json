@@ -203,5 +203,10 @@
   "/guides/does-the-finals-require-secure-boot",
   "/guides/does-delta-force-require-secure-boot",
   "/guides/does-black-ops-7-require-secure-boot",
+  "/guides/enable-tpm-2-0-and-secure-boot-gaming-pc",
+  "/guides/asus-enable-tpm-secure-boot",
+  "/guides/msi-enable-tpm-secure-boot",
+  "/guides/gigabyte-enable-tpm-secure-boot",
+  "/guides/asrock-enable-tpm-secure-boot",
   "/author/kim-njuki"
 ]
