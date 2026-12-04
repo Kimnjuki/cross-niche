@@ -43,7 +43,7 @@ const articles = [
     excerpt: 'Player data and scouting documents compromised in sophisticated attack.',
     slug: 'esports-ransomware-attack',
     category: 'gaming' as const,
-    coverImage: '/assets/unsplash.jpg',
+    coverImage: '/assets/tech.jpg',
     author: 'Gaming Intel',
     publishedAt: '6 hours ago',
     readingTimeMinutes: 6,

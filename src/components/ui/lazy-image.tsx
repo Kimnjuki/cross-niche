@@ -43,7 +43,14 @@ export function LazyImage({
 
   const handleLoad = () => onLoad?.();
   const handleError = () => {
-    if (fallbackSrc && currentSrc !== fallbackSrc) {
+    const normalize = (u: string) => {
+      try {
+        return new URL(u, typeof window !== 'undefined' ? window.location.origin : 'https://thegridnexus.com').pathname;
+      } catch {
+        return u;
+      }
+    };
+    if (fallbackSrc && normalize(currentSrc) !== normalize(fallbackSrc)) {
       setCurrentSrc(fallbackSrc);
       setHasError(false);
     } else {

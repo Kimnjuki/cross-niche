@@ -11,10 +11,15 @@ FROM node:22-alpine AS build-stage
 # metadata and `docker history`. Production values are hardcoded in source
 # (see auth0Config.ts pattern) or injected at runtime.
 ARG VITE_GA4_MEASUREMENT_ID=G-XMGRJBSN5Y
+# Clerk publishable key (pk_live_…) — safe to bake; never put the secret key here.
+ARG VITE_CLERK_PUBLISHABLE_KEY=
 ARG COOLIFY_URL=https://thegridnexus.com
 ARG COOLIFY_FQDN=thegridnexus.com
 ARG COOLIFY_BRANCH=main
 ARG COOLIFY_RESOURCE_UUID=x2njvj4owio2rehys3l97m81
+
+ENV VITE_GA4_MEASUREMENT_ID=$VITE_GA4_MEASUREMENT_ID \
+    VITE_CLERK_PUBLISHABLE_KEY=$VITE_CLERK_PUBLISHABLE_KEY
 
 WORKDIR /app
 

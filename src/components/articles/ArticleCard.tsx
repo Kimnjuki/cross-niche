@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { cn, authorSlug } from '@/lib/utils';
 import { formatSecurityScore, normalizeSecurityScore } from '@/lib/securityScore';
 import { formatRelativeTime, isFreshContent, isNewContent, isJustPublished } from '@/lib/timeUtils';
-import { getPlaceholderByNiche, secureImageUrl } from '@/lib/placeholderImages';
+import { getPlaceholderByNiche, secureImageUrl, SAFE_IMAGE_FALLBACK } from '@/lib/placeholderImages';
 
 interface ArticleCardProps {
   article: Article | null | undefined;
@@ -84,7 +84,25 @@ export function ArticleCard({ article, variant = 'default', onArticleClick }: Ar
   const imageUrl = secureImageUrl(article.imageUrl, placeholderFallback);
   const onImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const el = e.currentTarget;
-    if (el.src !== placeholderFallback) el.src = placeholderFallback;
+    // el.src is absolute; compare pathnames so relative fallbacks do not loop.
+    const path = (() => {
+      try {
+        return new URL(el.src, window.location.origin).pathname;
+      } catch {
+        return el.getAttribute('src') || '';
+      }
+    })();
+    if (path === SAFE_IMAGE_FALLBACK || el.dataset.imgFallback === 'safe') {
+      el.onerror = null;
+      return;
+    }
+    if (path === placeholderFallback || el.dataset.imgFallback === 'placeholder') {
+      el.dataset.imgFallback = 'safe';
+      el.src = SAFE_IMAGE_FALLBACK;
+      return;
+    }
+    el.dataset.imgFallback = 'placeholder';
+    el.src = placeholderFallback;
   };
   const isBookmarked = user?.bookmarks?.includes(articleId);
   const difficulty = getDifficultyLevel(article);

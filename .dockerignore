@@ -83,8 +83,5 @@ view_*.csv
 *_rows.csv
 internal_all.csv
 
-# Large non-essential assets that can be served from CDN or regenerated
-assets/unsplash.jpg
-assets/circuit.jpg
-public/assets/unsplash.jpg
-public/assets/circuit.jpg
+# Do NOT exclude public/assets/circuit.jpg or unsplash.jpg — placeholders
+# reference them site-wide; excluding them caused production 404 storms.

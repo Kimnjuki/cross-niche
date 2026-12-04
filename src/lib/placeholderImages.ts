@@ -6,9 +6,12 @@
 
 const ASSETS_BASE = '/assets';
 
+/** Always-shipped last-resort image (must stay in the Docker image). */
+export const SAFE_IMAGE_FALLBACK = `${ASSETS_BASE}/tech.jpg`;
+
 export type ImageTheme = 'tech' | 'security' | 'gaming' | 'ai' | 'cyber' | 'default';
 
-// Local assets: aai.jpg, abstract.jpg, Ai.jpg, box.jpg, circuit.jpg, cyber.jpg, globe.jpg, motherboard.jpg, network.jpg, networking.jpg, tech.jpg, unsplash.jpg
+// Local assets under public/assets — keep every path here present in Docker builds.
 const THEME_IMAGES: Record<ImageTheme, string[]> = {
   tech: [
     `${ASSETS_BASE}/tech.jpg`,
@@ -22,6 +25,7 @@ const THEME_IMAGES: Record<ImageTheme, string[]> = {
     `${ASSETS_BASE}/cyber.jpg`,
     `${ASSETS_BASE}/network.jpg`,
     `${ASSETS_BASE}/circuit.jpg`,
+    `${ASSETS_BASE}/tech.jpg`,
   ],
   gaming: [
     `${ASSETS_BASE}/tech.jpg`,
@@ -38,6 +42,7 @@ const THEME_IMAGES: Record<ImageTheme, string[]> = {
     `${ASSETS_BASE}/cyber.jpg`,
     `${ASSETS_BASE}/network.jpg`,
     `${ASSETS_BASE}/circuit.jpg`,
+    `${ASSETS_BASE}/tech.jpg`,
   ],
   default: [
     `${ASSETS_BASE}/globe.jpg`,
@@ -123,11 +128,11 @@ export function getPlaceholderByNiche(niche: string, articleId?: string): string
 export function getLivePlaceholderImage(theme: ImageTheme = 'default', articleId?: string): string {
   const liveImages: Record<ImageTheme, string[]> = {
     tech: [`${ASSETS_BASE}/tech.jpg`, `${ASSETS_BASE}/circuit.jpg`, `${ASSETS_BASE}/motherboard.jpg`, `${ASSETS_BASE}/network.jpg`],
-    security: [`${ASSETS_BASE}/cyber.jpg`, `${ASSETS_BASE}/network.jpg`, `${ASSETS_BASE}/circuit.jpg`],
+    security: [`${ASSETS_BASE}/cyber.jpg`, `${ASSETS_BASE}/network.jpg`, `${ASSETS_BASE}/circuit.jpg`, `${ASSETS_BASE}/tech.jpg`],
     gaming: [`${ASSETS_BASE}/tech.jpg`, `${ASSETS_BASE}/abstract.jpg`, `${ASSETS_BASE}/box.jpg`],
     ai: [`${ASSETS_BASE}/Ai.jpg`, `${ASSETS_BASE}/aai.jpg`, `${ASSETS_BASE}/tech.jpg`],
-    cyber: [`${ASSETS_BASE}/cyber.jpg`, `${ASSETS_BASE}/network.jpg`, `${ASSETS_BASE}/circuit.jpg`],
-    default: [`${ASSETS_BASE}/globe.jpg`, `${ASSETS_BASE}/abstract.jpg`, `${ASSETS_BASE}/unsplash.jpg`],
+    cyber: [`${ASSETS_BASE}/cyber.jpg`, `${ASSETS_BASE}/network.jpg`, `${ASSETS_BASE}/circuit.jpg`, `${ASSETS_BASE}/tech.jpg`],
+    default: [`${ASSETS_BASE}/globe.jpg`, `${ASSETS_BASE}/abstract.jpg`, `${ASSETS_BASE}/unsplash.jpg`, `${ASSETS_BASE}/tech.jpg`],
   };
   const images = liveImages[theme] || liveImages.default;
   if (!articleId) {
