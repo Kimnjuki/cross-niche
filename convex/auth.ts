@@ -16,7 +16,7 @@ export interface AuthedUser {
   userId: Id<"users">;
   /** Clerk subject (user id) */
   identitySubject: string;
-  /** JWT issuer, e.g. https://innocent-mammoth-9790.clerk.accounts.dev */
+  /** JWT issuer, e.g. https://mature-bison-725.clerk.accounts.dev */
   issuer: string;
   email?: string;
   name?: string;

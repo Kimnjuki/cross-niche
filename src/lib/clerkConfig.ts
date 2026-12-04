@@ -1,31 +1,35 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Clerk authentication configuration
 // ─────────────────────────────────────────────────────────────────────────────
-// Prefer a production publishable key from the build env. Never ship pk_test_
-// to production — Clerk enforces strict usage limits on development instances.
-// Set VITE_CLERK_PUBLISHABLE_KEY=pk_live_… in Coolify build-time variables.
+// Publishable key only (safe in the browser). Never put CLERK_SECRET_KEY here.
+//
+// Coolify / Vite: set build-time VITE_CLERK_PUBLISHABLE_KEY (preferred).
+// NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is accepted as an alias and mapped in Docker.
+//
+// Development instance (pk_test_) works but Clerk will warn in production and
+// enforce usage limits. Prefer pk_live_ from a Clerk Production instance for
+// thegridnexus.com: https://clerk.com/docs/deployments/overview
 // ─────────────────────────────────────────────────────────────────────────────
 
-const ENV_KEY = (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
-const DEV_FALLBACK_KEY =
-  'pk_test_aW5ub2NlbnQtbWFtbW90aC05NzkwLmNsZXJrLmFjY291bnRzLmRldiQ';
+const fromVite = (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
+// Alias some hosts still set with the Next.js name.
+const fromNextPublic =
+  (import.meta.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
 
-/** Publishable key used by ClerkProvider (empty when production would get a test key). */
-export const CLERK_PUBLISHABLE_KEY = (() => {
-  if (ENV_KEY.startsWith('pk_live_') || ENV_KEY.startsWith('pk_test_')) {
-    return ENV_KEY;
+/** Current Clerk frontend API instance: mature-bison-725 (publishable only). */
+const EMBEDDED_PUBLISHABLE_KEY =
+  'pk_test_bWF0dXJlLWJpc29uLTcyNS5jbGVyay5hY2NvdW50cy5kZXYk';
+
+function pickPublishableKey(): string {
+  for (const candidate of [fromVite, fromNextPublic, EMBEDDED_PUBLISHABLE_KEY]) {
+    if (candidate.startsWith('pk_live_') || candidate.startsWith('pk_test_')) {
+      return candidate;
+    }
   }
-  // Local/dev only — production builds must supply pk_live_ via env.
-  if (import.meta.env.DEV) return DEV_FALLBACK_KEY;
   return '';
-})();
+}
 
+export const CLERK_PUBLISHABLE_KEY = pickPublishableKey();
 export const clerkPublishableKey = CLERK_PUBLISHABLE_KEY;
-
-/** True only when a usable key is present and safe for this environment. */
-export const isClerkEnabled = (() => {
-  if (!CLERK_PUBLISHABLE_KEY) return false;
-  if (CLERK_PUBLISHABLE_KEY.startsWith('pk_live_')) return true;
-  // Allow test keys in Vite dev only — never in production builds.
-  return import.meta.env.DEV && CLERK_PUBLISHABLE_KEY.startsWith('pk_test_');
-})();
+export const isClerkEnabled = Boolean(CLERK_PUBLISHABLE_KEY);
+export const isClerkDevelopmentInstance = CLERK_PUBLISHABLE_KEY.startsWith('pk_test_');

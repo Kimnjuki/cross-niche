@@ -109,7 +109,7 @@ export default defineSchema({
   // Resolve the signed-in user via ctx.auth, never a client-supplied userId.
   authIdentities: defineTable({
     userId: v.id("users"),
-    issuer: v.string(),   // e.g. "https://innocent-mammoth-9790.clerk.accounts.dev"
+    issuer: v.string(),   // e.g. "https://mature-bison-725.clerk.accounts.dev"
     subject: v.string(),  // Clerk user id
     createdAt: v.number(),
   })

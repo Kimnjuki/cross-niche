@@ -11,15 +11,16 @@ FROM node:22-alpine AS build-stage
 # metadata and `docker history`. Production values are hardcoded in source
 # (see auth0Config.ts pattern) or injected at runtime.
 ARG VITE_GA4_MEASUREMENT_ID=G-XMGRJBSN5Y
-# Clerk publishable key (pk_live_…) — safe to bake; never put the secret key here.
+# Clerk publishable key only — never bake CLERK_SECRET_KEY into the image.
 ARG VITE_CLERK_PUBLISHABLE_KEY=
+# Alias if Coolify / dashboard still uses the Next.js env name.
+ARG NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
 ARG COOLIFY_URL=https://thegridnexus.com
 ARG COOLIFY_FQDN=thegridnexus.com
 ARG COOLIFY_BRANCH=main
 ARG COOLIFY_RESOURCE_UUID=x2njvj4owio2rehys3l97m81
 
-ENV VITE_GA4_MEASUREMENT_ID=$VITE_GA4_MEASUREMENT_ID \
-    VITE_CLERK_PUBLISHABLE_KEY=$VITE_CLERK_PUBLISHABLE_KEY
+ENV VITE_GA4_MEASUREMENT_ID=$VITE_GA4_MEASUREMENT_ID
 
 WORKDIR /app
 
@@ -66,7 +67,12 @@ COPY . .
 
 # Build frontend and generate SEO assets; generators are non-fatal so the
 # image still builds even if static generation hits an unexpected error.
-RUN VITE_CONVEX_URL=https://canny-mule-83.convex.cloud PRERENDER=0 npm run build:frontend
+# Prefer VITE_CLERK_*; fall back to NEXT_PUBLIC_* alias from Coolify.
+RUN CLERK_PK="${VITE_CLERK_PUBLISHABLE_KEY:-$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}" \
+    && VITE_CLERK_PUBLISHABLE_KEY="$CLERK_PK" \
+       VITE_CONVEX_URL=https://canny-mule-83.convex.cloud \
+       PRERENDER=0 \
+       npm run build:frontend
 RUN node scripts/generate-seo-sitemaps.mjs || true
 RUN node scripts/generate-static-articles.mjs || true
 RUN node scripts/generate-llms-full.mjs || true

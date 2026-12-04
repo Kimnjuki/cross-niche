@@ -10,7 +10,9 @@
 export default {
   providers: [
     {
-      domain: "https://innocent-mammoth-9790.clerk.accounts.dev",
+      // Must match the Clerk Frontend API host for the publishable key in use
+      // (pk_test_… / pk_live_… decode to <slug>.clerk.accounts.dev).
+      domain: "https://mature-bison-725.clerk.accounts.dev",
       applicationID: "convex",
     },
   ],
