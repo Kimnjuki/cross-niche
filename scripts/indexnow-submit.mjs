@@ -26,16 +26,29 @@ const ENDPOINTS = [
 
 const DEFAULT_URLS = [
   `https://${HOST}/`,
+  `https://${HOST}/tools/anti-cheat-matrix`,
   `https://${HOST}/tools/gaming-security-checkup`,
   `https://${HOST}/tools/scam-check`,
+  `https://${HOST}/data`,
+  `https://${HOST}/data/anti-cheat-matrix.json`,
   `https://${HOST}/games`,
   `https://${HOST}/safety`,
   `https://${HOST}/recover`,
   `https://${HOST}/threats`,
-  `https://${HOST}/data`,
+  `https://${HOST}/guides/valorant-van-9001-tpm-fix`,
+  `https://${HOST}/guides/valorant-van-9003-secure-boot-fix`,
+  `https://${HOST}/guides/valorant-van-9005-fix`,
+  `https://${HOST}/guides/call-of-duty-failed-attestation-fix`,
+  `https://${HOST}/guides/does-valorant-require-secure-boot`,
+  `https://${HOST}/guides/does-battlefield-6-require-secure-boot`,
+  `https://${HOST}/guides/does-call-of-duty-require-secure-boot`,
+  `https://${HOST}/guides/fortnite-secure-boot-tpm-requirements`,
+  `https://${HOST}/guides/faceit-tpm-secure-boot-requirements`,
+  `https://${HOST}/guides/does-rainbow-six-siege-require-secure-boot`,
+  `https://${HOST}/guides/does-the-finals-require-secure-boot`,
+  `https://${HOST}/guides/does-delta-force-require-secure-boot`,
+  `https://${HOST}/guides/does-black-ops-7-require-secure-boot`,
   `https://${HOST}/research/state-of-gaming-security-2026`,
-  `https://${HOST}/article/gaming-pc-antivirus-best-2026`,
-  `https://${HOST}/article/vpn-gaming-security-latency-test-2026`,
 ];
 
 function collectUrls(argv) {

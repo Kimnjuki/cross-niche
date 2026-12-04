@@ -67,4 +67,14 @@ export const ERROR_GUIDE_LINKS: { code: string; href: string; label: string }[] 
     href: '/guides/call-of-duty-failed-attestation-fix',
     label: 'Fix COD Failed Attestation',
   },
+  {
+    code: 'Siege Legend',
+    href: '/guides/does-rainbow-six-siege-require-secure-boot',
+    label: 'Siege Legend Secure Boot',
+  },
+  {
+    code: 'Black Ops 7',
+    href: '/guides/does-black-ops-7-require-secure-boot',
+    label: 'Black Ops 7 Secure Boot',
+  },
 ];

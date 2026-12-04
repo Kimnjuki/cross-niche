@@ -1091,6 +1091,139 @@ export const howToGuides: HowToGuide[] = [
     matrixGameId: 'faceit',
     matrixCtaLabel: 'Scan FACEIT anti-cheat readiness',
   },
+  {
+    id: 'does-rainbow-six-siege-require-secure-boot',
+    title: 'Does Rainbow Six Siege Require Secure Boot and TPM 2.0?',
+    description:
+      'Siege X applies Secure Boot, TPM 2.0, and Memory Integrity (HVCI) to Ranked Legend Division on PC — not every playlist. Learn the ranked-only gate and how to prepare.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 5,
+    searchQuery: 'does Rainbow Six Siege require Secure Boot',
+    uniqueTrick:
+      'Treat Legend Division as a separate security profile from casual/unranked — enabling the stack early avoids a ranked lock mid-climb.',
+    steps: [
+      {
+        title: 'Know the scope',
+        description:
+          'Secure Boot, TPM 2.0, and Memory Integrity are documented for Ranked Legend Division on PC, not as a blanket launch ban for all modes.',
+      },
+      {
+        title: 'Enable the stack before you need it',
+        description:
+          'Turn on Secure Boot and TPM 2.0, then enable Memory Integrity in Windows Security → Device security → Core isolation.',
+        tip: 'Some older drivers break under HVCI — update GPU/chipset drivers first.',
+      },
+      {
+        title: 'Scan Siege in the matrix',
+        description:
+          'Run the Rainbow Six Siege profile in the Anti-Cheat Compatibility Matrix to see remaining blockers.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix', 'Windows Security'],
+    tags: ['rainbow six siege', 'Secure Boot', 'TPM 2.0', 'HVCI', 'Legend Division'],
+    matrixGameId: 'rainbow-six-siege',
+    matrixCtaLabel: 'Scan Siege Legend readiness',
+  },
+  {
+    id: 'does-the-finals-require-secure-boot',
+    title: 'Does THE FINALS Require Secure Boot?',
+    description:
+      'THE FINALS has required Secure Boot for some players since Update 2.6.0. Here is how the wave rollout works and how to check your PC before queueing.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 4,
+    searchQuery: 'does THE FINALS require Secure Boot',
+    uniqueTrick:
+      'Wave rollouts mean your friend can play without Secure Boot while you cannot — treat client prompts as authoritative for your account cohort.',
+    steps: [
+      {
+        title: 'Expect a possible gate',
+        description:
+          'Since Update 2.6.0 (May 2024), Secure Boot is required for some players. It is not safe to assume “never required.”',
+      },
+      {
+        title: 'Enable Secure Boot proactively',
+        description: 'Confirm UEFI + GPT, then enable Secure Boot so a cohort wave does not strand you mid-season.',
+      },
+      {
+        title: 'Run the matrix profile',
+        description: 'Use the Anti-Cheat Matrix THE FINALS entry for a readiness band.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix'],
+    tags: ['THE FINALS', 'Secure Boot', 'Easy Anti-Cheat'],
+    matrixGameId: 'the-finals',
+    matrixCtaLabel: 'Scan THE FINALS readiness',
+  },
+  {
+    id: 'does-delta-force-require-secure-boot',
+    title: 'Does Delta Force Require Secure Boot and TPM 2.0?',
+    description:
+      'Delta Force checks Secure Boot and TPM 2.0 once when you enter the lobby. Enable them before first login to avoid a blocked lobby check.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 4,
+    searchQuery: 'does Delta Force require Secure Boot',
+    uniqueTrick:
+      'A one-time lobby check still blocks spend and queue if you fail it — fix firmware before buying cosmetics or battle passes.',
+    steps: [
+      {
+        title: 'Understand lobby-once enforcement',
+        description:
+          'Unlike always-on Ranked gates, Delta Force validates Secure Boot/TPM at lobby entry. Failing still stops play.',
+      },
+      {
+        title: 'Enable TPM 2.0 and Secure Boot',
+        description: 'Use tpm.msc and msinfo32, then UEFI settings for PTT/fTPM and Secure Boot.',
+      },
+      {
+        title: 'Confirm with the matrix',
+        description: 'Run the Delta Force profile before your first lobby.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix'],
+    tags: ['Delta Force', 'Secure Boot', 'TPM 2.0', 'lobby check'],
+    matrixGameId: 'delta-force',
+    matrixCtaLabel: 'Scan Delta Force lobby readiness',
+  },
+  {
+    id: 'does-black-ops-7-require-secure-boot',
+    title: 'Does Black Ops 7 Require Secure Boot and TPM 2.0?',
+    description:
+      'Yes. Black Ops 7 requires TPM 2.0 and Secure Boot. Players who fail attestation can lose Ranked access and land in separate matchmaking pools.',
+    category: 'gaming',
+    difficulty: 'beginner',
+    readTime: 5,
+    searchQuery: 'does Black Ops 7 require Secure Boot',
+    uniqueTrick:
+      'Failed attestation is not only “can’t play” — on BO7 it can mean Ranked lock plus segregated pools, including impacts on party and cross-play matching.',
+    steps: [
+      {
+        title: 'Meet Activision’s baseline',
+        description:
+          'Windows 10 22H2 or Windows 11, UEFI, GPT, TPM 2.0, Secure Boot On.',
+      },
+      {
+        title: 'Fix Failed Attestation early',
+        description:
+          'Use Activision’s Secure Attestation Wizard, update BIOS if fTPM is stale, and accept enrollaik/CODBroker prompts.',
+      },
+      {
+        title: 'Scan BO7 in the matrix',
+        description:
+          'Run the Black Ops 7 profile, or start from the Failed Attestation fix guide if you already see the error.',
+      },
+    ],
+    prerequisites: [],
+    tools: ['Anti-Cheat Compatibility Matrix', 'Activision Secure Attestation Wizard'],
+    tags: ['Black Ops 7', 'Call of Duty', 'RICOCHET', 'Secure Boot', 'TPM 2.0', 'Ranked'],
+    matrixGameId: 'cod-bo7',
+    matrixCtaLabel: 'Scan Black Ops 7 readiness',
+  },
 ];
 
 // Helper function to get guides by category

@@ -46,6 +46,7 @@ import {
   ERROR_GUIDE_LINKS,
   MOTHERBOARD_REMEDIATION_LINKS,
 } from '@/lib/antiCheat/remediationLinks';
+import { GamingNewsletterSignup } from '@/components/gaming/GamingNewsletterSignup';
 
 type Phase = 'game' | 'device' | 'scan' | 'results';
 
@@ -882,6 +883,14 @@ export default function AntiCheatMatrix() {
                   <Gamepad2 className="h-4 w-4 mr-1.5" /> Account checkup
                 </Link>
               </Button>
+            </div>
+
+            <div className="pt-2">
+              <GamingNewsletterSignup source="tools" />
+              <p className="text-[11px] text-muted-foreground mt-2">
+                Get alerts when anti-cheat policies change for games you care about — Secure Boot/TPM
+                gates, scam waves, and urgent patches.
+              </p>
             </div>
 
             <ToolCrossLinks
