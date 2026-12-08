@@ -6,10 +6,9 @@
 FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
-ARG COOLIFY_BUILD_BUST=2026-12-08-force-201609
+ARG COOLIFY_BUILD_BUST=2026-12-08-location-alias-301
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
-# Visible proof a real image build ran (copied from public/ via Vite → dist/).
-# After Force Rebuild: curl https://thegridnexus.com/build-id.txt
+# After Force Rebuild: curl.exe -s https://thegridnexus.com/build-id.txt
 
 # Explicit ARG declarations for Coolify-injected build-time variables.
 # Only safe, non-sensitive vars are declared here. Sensitive API keys must NOT
@@ -104,6 +103,14 @@ RUN node scripts/generate-data-asset.mjs
 # what collapsed the site's index coverage in Sept 2026, so this step must fail
 # loudly rather than silently ship a duplicate-content site.
 RUN node scripts/generate-static-route-shells.mjs
+
+# Proof the image is this build (written after all dist generators).
+RUN printf '%s\n' \
+      "bust=${COOLIFY_BUILD_BUST}" \
+      "purpose=coolify-force-rebuild-marker" \
+      "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      > /app/dist/build-id.txt \
+    && test -f /app/dist/build-id.txt
 
 # Stage 2: Production (Serve with Nginx)
 FROM nginx:stable-alpine AS production-stage

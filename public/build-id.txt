@@ -1,2 +1,2 @@
-﻿bust=2026-12-08-force-201609
+﻿bust=2026-12-08-location-alias-301
 purpose=coolify-force-rebuild-marker
