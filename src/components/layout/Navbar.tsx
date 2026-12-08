@@ -65,30 +65,23 @@ function NotificationsDropdown() {
   );
 }
 
-/** Primary navigation — reconciles live IA with spec's pillar model. */
+/**
+ * Single primary IA for desktop + mobile (Option A: trust layer for gamers).
+ * Order mirrors the job funnel: safe? → check → recover → grades → threats → harden → learn.
+ */
 const navLinks: { href: string; label: string; color: string; external?: boolean }[] = [
   { href: '/safety', label: 'Is it safe?', color: 'text-emerald' },
   { href: '/tools/scam-check', label: 'Scam Checker', color: 'text-primary' },
   { href: '/recover', label: 'Recovery', color: 'text-primary' },
   { href: '/games', label: 'Security Grades', color: 'text-cyan' },
   { href: '/threats', label: 'Threat Report', color: 'text-violet' },
-  { href: '/platforms', label: 'Platforms', color: 'text-primary' },
   { href: '/tools/gaming-security-checkup', label: 'Checkup', color: 'text-primary' },
-  { href: '/guides', label: 'Guides', color: 'text-primary' },
+  { href: '/tools', label: 'Tools', color: 'text-primary' },
+  { href: '/gaming/security', label: 'Guides', color: 'text-primary' },
 ];
 
-/** Primary CTAs for mobile: gaming-security-first. */
-const mobilePrimaryLinks: { href: string; label: string; color: string; external?: boolean }[] = [
-  { href: '/gaming', label: 'Gaming Security', color: 'text-amber' },
-  { href: '/games', label: 'Grades', color: 'text-cyan' },
-  { href: '/safety', label: 'Is it safe?', color: 'text-emerald' },
-  { href: '/threats', label: 'Threat Report', color: 'text-violet' },
-  { href: '/recover', label: 'Recovery', color: 'text-primary' },
-  { href: '/tools/anti-cheat-matrix', label: 'Anti-Cheat', color: 'text-primary' },
-  { href: '/tools/gaming-security-checkup', label: 'Checkup', color: 'text-primary' },
-  { href: '/tools/scam-check', label: 'Scam Checker', color: 'text-primary' },
-  { href: '/guides', label: 'Guides', color: 'text-primary' },
-];
+/** Same model as desktop — do not diverge IA by viewport. */
+const mobilePrimaryLinks = navLinks;
 
 const roleFilters = [
   { id: 'all', label: 'All Roles' },

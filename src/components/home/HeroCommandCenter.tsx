@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, Shield, Users, Globe, Gamepad2 } from 'lucide-react';
+import { Zap, Shield, Users, Gamepad2 } from 'lucide-react';
 
 export function HeroCommandCenter() {
   return (
@@ -48,7 +48,7 @@ export function HeroCommandCenter() {
               {[
                 { icon: Gamepad2, label: 'Documented security grades' },
                 { icon: Users,    label: 'Built for players' },
-                { icon: Globe,    label: 'Africa-first perspective' },
+                { icon: Shield,   label: 'Verified recovery steps' },
               ].map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-2 text-zinc-500 text-sm">
                   <Icon className="h-4 w-4 text-[#00F0FF]" />

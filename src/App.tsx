@@ -3,7 +3,20 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+
+/** Preserve path params when collapsing legacy aliases to canonical routes. */
+function RedirectWithParam({
+  toPrefix,
+  param = 'platform',
+}: {
+  toPrefix: string;
+  param?: string;
+}) {
+  const params = useParams();
+  const value = params[param];
+  return <Navigate to={value ? `${toPrefix}/${value}` : toPrefix} replace />;
+}
 import { AuthProvider } from "@/contexts/AuthContext";
 import { EnhancedErrorBoundary } from "@/components/error/EnhancedErrorBoundary";
 import { GA4PageTracker } from "./components/analytics/GA4PageTracker";
@@ -56,13 +69,9 @@ class ChunkErrorBoundary extends Component<
 }
 
 // Lazy-loaded routes for better initial load and smaller bundles
-const HomepageCommandCenter = lazy(() => import("./pages/HomepageCommandCenter"));
 const Index = lazy(() => import("./pages/Index"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ArticlePage = lazy(() => import("./pages/Article"));
-const IndexSimple = lazy(() => import("./pages/IndexSimple"));
-const EnhancedIndex = lazy(() => import("./pages/EnhancedIndex"));
-const EnhancedIndexSimple = lazy(() => import("./pages/EnhancedIndexSimple"));
 const Tech = lazy(() => import("./pages/Tech"));
 const Security = lazy(() => import("./pages/Security"));
 const Gaming = lazy(() => import("./pages/Gaming"));
@@ -146,18 +155,15 @@ const ReleasePredictor = lazy(() => import("./pages/tools/ReleasePredictor"));
 const NexusSecurityProfilePage = lazy(() => import("./pages/NexusSecurityProfile"));
 const CommunityThreats = lazy(() => import("./pages/CommunityThreats"));
 const NexusStudio = lazy(() => import("./pages/NexusStudio"));
-const GamingSecurityGuides = lazy(() => import("./pages/GamingSecurityGuides"));
 const GamingSecurityHub = lazy(() => import("./pages/GamingSecurityHub"));
 
-// Recovery hub routes
+// Recovery hub routes (canonical /recover)
 const RecoveryHub = lazy(() => import("./pages/RecoveryHub"));
 const RecoveryPlatform = lazy(() => import("./pages/RecoveryPlatform"));
 
-// Security grade routes (canonical /games; legacy /security-grades redirects)
+// Security grade routes (canonical /games)
 const GamesHub = lazy(() => import("./pages/GamesHub"));
 const GameGradeDetail = lazy(() => import("./pages/GameGradeDetail"));
-const SecurityGradesHub = lazy(() => import("./pages/SecurityGradesHub"));
-const SecurityGradeGame = lazy(() => import("./pages/SecurityGradeGame"));
 
 // Static hub SPAs (navbar Links hit these; nginx still serves crawlable shells on full load)
 const PlatformsHub = lazy(() => import("./pages/PlatformsHub"));
@@ -202,16 +208,17 @@ const App = () => (
               <Suspense fallback={<LoadingState />}>
                 <Routes>
                     <Route path="/" element={<Index />} />
-                    <Route path="/original-index" element={<HomepageCommandCenter />} />
-                    <Route path="/simple" element={<IndexSimple />} />
-                    <Route path="/enhanced" element={<EnhancedIndex />} />
-                    <Route path="/enhanced-simple" element={<EnhancedIndexSimple />} />
+                    {/* Legacy homepage prototypes — collapse to canonical home */}
+                    <Route path="/original-index" element={<Navigate to="/" replace />} />
+                    <Route path="/simple" element={<Navigate to="/" replace />} />
+                    <Route path="/enhanced" element={<Navigate to="/" replace />} />
+                    <Route path="/enhanced-simple" element={<Navigate to="/" replace />} />
                     <Route path="/tech" element={<Tech />} />
                     <Route path="/tech/:slug" element={<ArticlePage />} />
                      <Route path="/security" element={<Security />} />
                      <Route path="/security/:slug" element={<ArticlePage />} />
                      <Route path="/gaming" element={<Gaming />} />
-                    <Route path="/gaming/security-guides" element={<GamingSecurityGuides />} />
+                    <Route path="/gaming/security-guides" element={<Navigate to="/gaming/security" replace />} />
                     <Route path="/gaming/security" element={<GamingSecurityHub />} />
                      <Route path="/gaming/:slug" element={<ArticlePage />} />
                      <Route path="/article/:slug" element={<ArticlePage />} />
@@ -233,8 +240,10 @@ const App = () => (
                      <Route path="/subscription/management" element={<SubscriptionManagement />} />
                      <Route path="/forums" element={<CommunityForums />} />
                     <Route path="/tools/security-scanner" element={<SecurityScanner />} />
-                    <Route path="/tools" element={<SecurityHub />} />
-                    <Route path="/tools-old" element={<ToolsHub />} />
+                    {/* /tools is the tool catalog; threat dashboard lives at /tools/security-hub */}
+                    <Route path="/tools" element={<ToolsHub />} />
+                    <Route path="/tools/security-hub" element={<SecurityHub />} />
+                    <Route path="/tools-old" element={<Navigate to="/tools" replace />} />
                     <Route path="/api" element={<APIAccess />} />
                     <Route path="/mobile" element={<MobileApp />} />
                     <Route path="/podcasts" element={<PodcastPlatform />} />
@@ -316,17 +325,17 @@ const App = () => (
                     <Route path="/community-threats" element={<CommunityThreats />} />
                     <Route path="/nexus-studio" element={<NexusStudio />} />
 
-                    {/* Recovery Hub Routes (canonical /recover; /recovery kept as alias) */}
+                    {/* Recovery Hub Routes (canonical /recover) */}
                     <Route path="/recover" element={<RecoveryHub />} />
                     <Route path="/recover/:platform" element={<RecoveryPlatform />} />
-                    <Route path="/recovery" element={<RecoveryHub />} />
-                    <Route path="/recovery/:platform" element={<RecoveryPlatform />} />
+                    <Route path="/recovery" element={<Navigate to="/recover" replace />} />
+                    <Route path="/recovery/:platform" element={<RedirectWithParam toPrefix="/recover" param="platform" />} />
 
-                    {/* Games / security grades */}
+                    {/* Games / security grades (canonical /games) */}
                     <Route path="/games" element={<GamesHub />} />
                     <Route path="/games/:game" element={<GameGradeDetail />} />
-                    <Route path="/security-grades" element={<SecurityGradesHub />} />
-                    <Route path="/security-grades/:game" element={<SecurityGradeGame />} />
+                    <Route path="/security-grades" element={<Navigate to="/games" replace />} />
+                    <Route path="/security-grades/:game" element={<RedirectWithParam toPrefix="/games" param="game" />} />
 
                     {/* Platform + safety hubs (fixes GA4 SPA 404s from navbar Links) */}
                     <Route path="/platforms" element={<PlatformsHub />} />

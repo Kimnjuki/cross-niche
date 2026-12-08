@@ -41,9 +41,9 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Cybersecurity & Threat Intelligence',
   },
   '/gaming': {
-    title: 'Gaming News, Reviews & Releases 2026 | The Grid Nexus', // 56 chars
-    description: 'Gaming news, reviews, and release dates for 2026. PS5, PC, Xbox, and esports coverage — including hardware, indie titles, and industry business news.',
-    h1: 'Gaming News, Reviews & Esports',
+    title: 'Gaming Security for Players 2026 | The Grid Nexus',     // 53 chars
+    description: 'Gaming security intelligence for players: account protection, platform security grades, scam alerts, and step-by-step guides for Steam, PlayStation, Xbox, and Epic.',
+    h1: 'Gaming Security for Players',
   },
   '/news': {
     title: 'Breaking Tech & Gaming News | The Grid Nexus',         // 48 chars
@@ -120,9 +120,9 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Nexus Intersection',
   },
   '/tools': {
-    title: 'Security Tools Suite | The Grid Nexus',                // 43 chars
-    description: 'Free security tools for gamers and IT pros: threat scanners, breach simulators, AI PC builder, gaming copilot. Run security audits in your browser.',
-    h1: 'Security Tools & Utilities',
+    title: 'Free Gaming Security Tools Catalog | The Grid Nexus',  // 53 chars
+    description: 'Free gaming security tools: Anti-Cheat Compatibility Matrix, Scam Checker, Gaming Security Checkup, Steam Scanner, and more. Protect your accounts in minutes.',
+    h1: 'Gaming Security Tools Catalog',
   },
   '/tools/anti-cheat-matrix': {
     title: 'Anti-Cheat Compatibility Matrix | The Grid Nexus',    // 52 chars
@@ -166,10 +166,10 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     description: 'Nexus Studio: AI-powered content creation for tech, security, and gaming. Generate articles, visuals, and intelligence reports with AI assistance.',
     h1: 'Nexus Studio',
   },
-  '/gaming/security-guides': {
+  '/gaming/security': {
     title: 'Gaming Security Guides & Tutorials | The Grid Nexus',   // 51 chars
     description: 'Comprehensive security guides for gamers: account protection, anti-cheat, network security, and privacy best practices for PC, console, and mobile.',
-    h1: 'Gaming Security Guides',
+    h1: 'Gaming Security Guides and Essentials',
   },
 
   // ── Community & platform ─────────────────────────────────────────────

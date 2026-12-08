@@ -195,7 +195,7 @@ function isKnownRoute(loc) {
   if (/^\/guides\/[a-z0-9-]+$/i.test(clean)) return true;
   // Nested hubs also emitted by generate-* page builders / getNewSEOPages().
   if (/^\/security-grades\/[a-z0-9-]+$/i.test(clean)) return true;
-  if (/^\/recovery\/[a-z0-9-]+$/i.test(clean)) return true;
+  if (/^\/recover\/[a-z0-9-]+$/i.test(clean)) return true;
   if (/^\/threat\/[a-z0-9-]+$/i.test(clean)) return true;
   if (/^\/best\/[a-z0-9-]+$/i.test(clean)) return true;
   if (/^\/compare\/[a-z0-9-]+$/i.test(clean)) return true;

@@ -186,6 +186,56 @@
       "source": "/ai-pulse/",
       "destination": "/ai-pulse",
       "permanent": true
+    },
+    {
+      "source": "/original-index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/simple",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/enhanced",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/enhanced-simple",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/recovery",
+      "destination": "/recover",
+      "permanent": true
+    },
+    {
+      "source": "/recovery/:platform",
+      "destination": "/recover/:platform",
+      "permanent": true
+    },
+    {
+      "source": "/security-grades",
+      "destination": "/games",
+      "permanent": true
+    },
+    {
+      "source": "/security-grades/:game",
+      "destination": "/games/:game",
+      "permanent": true
+    },
+    {
+      "source": "/tools-old",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/gaming/security-guides",
+      "destination": "/gaming/security",
+      "permanent": true
     }
   ],
   "rewrites": [

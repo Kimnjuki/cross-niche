@@ -35,7 +35,7 @@ const resourcesLinks = [
   { label: 'Newsletter', href: '/newsletter', external: false },
   { label: 'RSS feed', href: '/feed.xml', external: true },
   { label: 'Sitemap', href: '/sitemap', external: false },
-  { label: 'Guides', href: '/guides', external: false },
+  { label: 'Guides', href: '/gaming/security', external: false },
 ];
 
 const socialLinks = [
@@ -114,7 +114,7 @@ export function Footer() {
               Stay ahead of the next digital threat
             </h2>
             <p className="text-slate-300 mb-6 leading-relaxed">
-              Get practical technology, security and gaming intelligence in your inbox. No noise—only useful updates and actions.
+              Get weekly gaming security alerts, scam warnings, and account-protection guides in your inbox — plain language, player-first. No noise, only actions.
             </p>
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3">
               <Input

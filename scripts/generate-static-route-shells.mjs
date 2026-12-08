@@ -507,7 +507,7 @@ function buildGuideRoutes() {
       intro,
       links: [
         { href: '/guides', label: 'All guides' },
-        { href: '/gaming/security-guides', label: 'Gaming security guides' },
+        { href: '/gaming/security', label: 'Gaming security guides' },
         { href: '/tools', label: 'Free tools' },
       ],
     };

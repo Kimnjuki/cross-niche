@@ -8,22 +8,17 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from 'convex/react';
 import { api } from '../../convex/_generated/api';
-import { ChevronRight, Search, TrendingUp, Shield, Users, Gamepad2, Cpu, BookOpen, Activity, Swords, Target, Zap } from 'lucide-react';
+import { ChevronRight, Search, TrendingUp, Shield, Users, Activity, Target, Zap } from 'lucide-react';
 
 import { Layout } from '@/components/layout/Layout';
-import { SEO } from '@/components/SEO';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { LandingPageTracker } from '@/components/analytics/LandingPageTracker';
 import { AdsterraNative } from '@/components/ads/AdsterraNative';
 
-// New v2 components
+// Homepage sections
 import { HeroCommandCenter } from '@/components/home/HeroCommandCenter';
 import { CommandDashboard } from '@/components/home/CommandDashboard';
 import { BreakingNewsTicker } from '@/components/home/BreakingNewsTicker';
-import { BriefingsGrid } from '@/components/home/BriefingsGrid';
-import { SpotlightStrip } from '@/components/home/SpotlightStrip';
-import { GamingStrip } from '@/components/home/GamingStrip';
-import { AIMiniStrip } from '@/components/home/AIMiniStrip';
 import { SecurityRankWidget } from '@/components/home/SecurityRankWidget';
 import { NexusTerminal } from '@/components/home/NexusTerminal';
 import { NexusGuardWidget } from '@/components/home/NexusGuardWidget';
@@ -31,8 +26,6 @@ import { ThreatIntelWidget } from '@/components/home/ThreatIntelWidget';
 import { SecurityAuditWidget } from '@/components/home/SecurityAuditWidget';
 import { DenseListFeed } from '@/components/home/FeedLayouts';
 
-// Existing components kept
-import { ArticleCard } from '@/components/articles/ArticleCard';
 import { EnhancedSearch } from '@/components/search/EnhancedSearch';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -169,7 +162,6 @@ export default function Index() {
   const { data: feeds }     = useFeeds();
   const { data: techFeed }     = useContentByFeed('innovate', 4);
   const { data: securityFeed } = useContentByFeed('secured', 4);
-  const { data: gamingFeed }   = useContentByFeed('play', 6);
 
   const hasPublishedData = Array.isArray(allContent) && allContent.length > 0;
   const articles: Article[] = hasPublishedData
@@ -193,14 +185,6 @@ export default function Index() {
   const securityArticles: Article[] = Array.isArray(securityFeed) && securityFeed.length
     ? mapContentToArticles(securityFeed as ContentItem[])
     : sortedArticles.filter((a) => a.niche === 'security').slice(0, 4);
-
-  const gamingArticles: Article[] = Array.isArray(gamingFeed) && gamingFeed.length
-    ? mapContentToArticles(gamingFeed as ContentItem[])
-    : sortedArticles.filter((a) => a.niche === 'gaming').slice(0, 6);
-
-  const aiArticles: Article[] = sortedArticles.filter(
-    (a) => a.niche === 'tech' || (a.tags ?? []).some((t) => /ai|machine|llm|gpt|ml/i.test(t))
-  ).slice(0, 3);
 
   const breakingArticles = sortedArticles.filter((a) => a.impactLevel === 'high' || a.isBreaking);
   const isLoading = loadingPublished;
@@ -284,8 +268,8 @@ export default function Index() {
               <h2 className="text-sm font-bold text-white tracking-wide section-heading-cyan">
                 Featured Gaming-Security Intel
               </h2>
-              <Link to="/security" className="flex items-center gap-1 text-xs font-mono text-[#00F0FF]/70 hover:text-[#00F0FF]">
-                All security <ChevronRight className="h-3 w-3" />
+              <Link to="/gaming" className="flex items-center gap-1 text-xs font-mono text-[#00F0FF]/70 hover:text-[#00F0FF]">
+                All gaming security <ChevronRight className="h-3 w-3" />
               </Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -316,59 +300,14 @@ export default function Index() {
         </section>
       )}
 
-      {/* P5: Pillar Navigation — SEO engine for category authority */}
-      <section className="bg-[#0A0A0B] border-b border-[#27272A]">
-        <div className="container mx-auto px-4 max-w-7xl py-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-white tracking-wide section-heading-green">
-              Explore by Topic
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Link to="/security" className="group p-4 rounded-lg border border-[#00F0FF]/20 bg-gradient-to-br from-[#00F0FF]/5 to-black hover:border-[#00F0FF]/50 transition-all">
-              <Shield className="w-5 h-5 text-[#00F0FF] mb-2" />
-              <h3 className="text-sm font-bold text-white mb-1">Security</h3>
-              <p className="text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors">Breaches, vulnerabilities, and gaming defense playbooks</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#00F0FF] opacity-0 group-hover:opacity-100 transition-all">
-                Explore threats <ChevronRight className="w-3 h-3" />
-              </span>
-            </Link>
-            <Link to="/gaming" className="group p-4 rounded-lg border border-[#FF007A]/20 bg-gradient-to-br from-[#FF007A]/5 to-black hover:border-[#FF007A]/50 transition-all">
-              <Gamepad2 className="w-5 h-5 text-[#FF007A] mb-2" />
-              <h3 className="text-sm font-bold text-white mb-1">Gaming</h3>
-              <p className="text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors">Reviews, security guides, and anti-cheat analysis</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#FF007A] opacity-0 group-hover:opacity-100 transition-all">
-                Browse games <ChevronRight className="w-3 h-3" />
-              </span>
-            </Link>
-            <Link to="/tech" className="group p-4 rounded-lg border border-[#39FF14]/20 bg-gradient-to-br from-[#39FF14]/5 to-black hover:border-[#39FF14]/50 transition-all">
-              <Cpu className="w-5 h-5 text-[#39FF14] mb-2" />
-              <h3 className="text-sm font-bold text-white mb-1">Tech</h3>
-              <p className="text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors">Hardware, software, and emerging technology trends</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#39FF14] opacity-0 group-hover:opacity-100 transition-all">
-                Discover tech <ChevronRight className="w-3 h-3" />
-              </span>
-            </Link>
-            <Link to="/guides" className="group p-4 rounded-lg border border-[#A855F7]/20 bg-gradient-to-br from-[#A855F7]/5 to-black hover:border-[#A855F7]/50 transition-all">
-              <BookOpen className="w-5 h-5 text-[#A855F7] mb-2" />
-              <h3 className="text-sm font-bold text-white mb-1">Guides</h3>
-              <p className="text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors">Step-by-step tutorials and security how-tos</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#A855F7] opacity-0 group-hover:opacity-100 transition-all">
-                Learn now <ChevronRight className="w-3 h-3" />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* P6: Live Tools & Dashboards — drives engagement with interactive features */}
+      {/* Core player tools — single routing strip (persona routers removed) */}
       <section className="bg-[#0A0A0B] border-b border-[#27272A]">
         <div className="container mx-auto px-4 max-w-7xl py-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-bold text-white tracking-wide section-heading-pink">
-              Live Tools &amp; Dashboards
+              Protect your accounts
             </h2>
-            <Link to="/tools/security-scanner" className="flex items-center gap-1 text-xs font-mono text-[#FF007A]/70 hover:text-[#FF007A]">
+            <Link to="/tools" className="flex items-center gap-1 text-xs font-mono text-[#FF007A]/70 hover:text-[#FF007A]">
               All tools <ChevronRight className="h-3 w-3" />
             </Link>
           </div>
@@ -397,56 +336,13 @@ export default function Index() {
         </div>
       </section>
 
-      {/* P7: Choose Your Path — persona-based journeys */}
-      <section className="bg-[#0A0A0B] border-b border-[#27272A]">
-        <div className="container mx-auto px-4 max-w-7xl py-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-white tracking-wide section-heading-purple">
-              Choose Your Path
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <Link to="/security" className="group p-5 rounded-xl border border-[#00F0FF]/20 bg-gradient-to-br from-[#00F0FF]/[0.03] to-black hover:from-[#00F0FF]/[0.08] hover:border-[#00F0FF]/40 transition-all">
-              <Swords className="w-6 h-6 text-[#00F0FF] mb-3" />
-              <h3 className="font-bold text-white mb-1 group-hover:text-[#00F0FF] transition-colors text-sm">I'm a Security Lead</h3>
-              <p className="text-xs text-zinc-500 mb-3">Threat intel, breach analysis, and security playbooks</p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/20">Threat Intel</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/20">Security Score</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/20">Breach Sim</span>
-              </div>
-            </Link>
-            <Link to="/tools/gaming-security-checkup" className="group p-5 rounded-xl border border-[#FF007A]/20 bg-gradient-to-br from-[#FF007A]/[0.03] to-black hover:from-[#FF007A]/[0.08] hover:border-[#FF007A]/40 transition-all">
-              <Gamepad2 className="w-6 h-6 text-[#FF007A] mb-3" />
-              <h3 className="font-bold text-white mb-1 group-hover:text-[#FF007A] transition-colors text-sm">I'm a Gamer</h3>
-              <p className="text-xs text-zinc-500 mb-3">Account security, scam checks, recovery, and anti-cheat gates</p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Checkup</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Scam Checker</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/20">Recovery</span>
-              </div>
-            </Link>
-            <Link to="/tech" className="group p-5 rounded-xl border border-[#39FF14]/20 bg-gradient-to-br from-[#39FF14]/[0.03] to-black hover:from-[#39FF14]/[0.08] hover:border-[#39FF14]/40 transition-all">
-              <Cpu className="w-6 h-6 text-[#39FF14] mb-3" />
-              <h3 className="font-bold text-white mb-1 group-hover:text-[#39FF14] transition-colors text-sm">I Track AI &amp; Tech</h3>
-              <p className="text-xs text-zinc-500 mb-3">AI Pulse, tech news, and emerging threat analysis</p>
-              <div className="flex flex-wrap gap-2">
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#39FF14]/10 text-[#39FF14] border border-[#39FF14]/20">AI Pulse</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#39FF14]/10 text-[#39FF14] border border-[#39FF14]/20">Tech News</span>
-                <span className="text-[10px] px-2 py-1 rounded-full bg-[#39FF14]/10 text-[#39FF14] border border-[#39FF14]/20">AI Security</span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* P8: Must-Read This Week — evergreen high-value articles */}
+      {/* Recent reading — one article strip (duplicate Must-Read / Briefings / All Articles collapsed) */}
       {sortedArticles.length > 0 && (
         <section className="bg-[#0A0A0B] border-b border-[#27272A]">
           <div className="container mx-auto px-4 max-w-7xl py-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-bold text-white tracking-wide section-heading-green">
-                Must-Read This Week
+                Latest for players
               </h2>
               <Link to="/explore" className="flex items-center gap-1 text-xs font-mono text-[#39FF14]/70 hover:text-[#39FF14]">
                 All articles <ChevronRight className="h-3 w-3" />
@@ -482,18 +378,6 @@ export default function Index() {
           </div>
         </section>
       )}
-
-      {/* P9: Latest Briefings (6-card grid) */}
-      <BriefingsGrid articles={sortedArticles} title="Latest Briefings" />
-
-      {/* P10: Security Spotlight */}
-      {securityArticles.length > 0 && <SpotlightStrip articles={securityArticles} />}
-
-      {/* P11: Gaming Strip */}
-      {gamingArticles.length > 0 && <GamingStrip articles={gamingArticles} />}
-
-      {/* P12: AI & Emerging Tech */}
-      {aiArticles.length > 0 && <AIMiniStrip articles={aiArticles} />}
 
       {/* Intelligence sidebar layout: main feed + sidebar widgets */}
       <section className="bg-[#0A0A0B] border-b border-[#27272A] py-10">
@@ -576,7 +460,7 @@ export default function Index() {
               {/* Newsletter */}
               <div className="bg-[#16161A] border border-[#27272A] p-4 space-y-2">
                 <h3 className="font-mono text-xs text-[#00F0FF] uppercase tracking-wider">Stay ahead</h3>
-                <p className="text-xs text-zinc-600">Tech, security, and gaming intel — once a week.</p>
+                <p className="text-xs text-zinc-600">Player threat alerts and recovery tips — once a week.</p>
                 <NewsletterForm variant="default" />
               </div>
             </aside>
@@ -635,34 +519,16 @@ export default function Index() {
         </div>
       </section>
 
-      {/* All articles (Explore parity) */}
-      {sortedArticles.length > 0 && (
-        <section className="bg-[#0A0A0B] border-b border-[#27272A] py-10">
-          <div className="container mx-auto px-4 max-w-7xl">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-display font-bold text-xl text-white">All Articles</h2>
-              <Link to="/explore" className="flex items-center gap-1 text-xs font-mono text-[#00F0FF] hover:text-[#00D4E6]">
-                Explore all <ChevronRight className="h-3 w-3" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {sortedArticles.slice(0, 9).map((article, i) => (
-                <ArticleCard key={safeArticleId(article) || i} article={article} variant="default" />
-              ))}
-            </div>
-            {/* Adsterra Native #2 — in-feed after the 9-card grid (native feel,
-                separates feed from the Explore CTA = peak CTR zone). */}
-            <div className="mt-8">
-              <AdsterraNative slot="homepageFeed" label="Sponsored — homepage feed" />
-            </div>
-            <div className="mt-6 text-center">
-              <Link to="/explore" className="font-mono text-xs text-[#00F0FF] hover:text-[#00D4E6]">
-                View full archive on Explore →
-              </Link>
-            </div>
+      <div className="bg-[#0A0A0B] border-b border-[#27272A]">
+        <div className="container mx-auto px-4 max-w-7xl py-6">
+          <AdsterraNative slot="homepageFeed" label="Sponsored — homepage feed" />
+          <div className="mt-4 text-center">
+            <Link to="/explore" className="font-mono text-xs text-[#00F0FF] hover:text-[#00D4E6]">
+              View full archive on Explore →
+            </Link>
           </div>
-        </section>
-      )}
+        </div>
+      </div>
     </Layout>
   );
 }

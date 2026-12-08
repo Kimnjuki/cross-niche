@@ -44,7 +44,7 @@ export default function Security() {
               <Shield className="h-8 w-8 text-white" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl text-security">Threat Intel</h1>
+              <h1 className="font-display font-bold text-4xl text-security">Security</h1>
               <p className="text-muted-foreground">Gaming Security Intelligence</p>
             </div>
           </div>
@@ -56,6 +56,9 @@ export default function Security() {
               From zero-day exploits targeting gaming clients to phishing campaigns hitting Steam and PlayStation users, our coverage bridges the gap between mainstream cybersecurity and the threats gamers actually face. Use our interactive tools to assess your own exposure and stay ahead of attackers. For official guidance, see <a href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">CISA</a>.
             </p>
           </div>
+          <p className="mt-4 text-sm text-muted-foreground border-l-2 border-security/40 pl-3">
+            The Grid Nexus primary focus is <Link to="/gaming" className="text-primary hover:underline font-medium">gaming security for players</Link>. This feed covers the security intelligence that underpins that mission.
+          </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
             <Link to="/live-threat-dashboard" className="text-primary hover:underline">Threat Intelligence</Link>
             <span className="text-muted-foreground">•</span>

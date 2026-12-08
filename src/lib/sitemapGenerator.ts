@@ -117,7 +117,7 @@ export function getBaseUrls(baseUrl: string = 'https://thegridnexus.com'): Sitem
     { loc: `${baseUrl}/learn/nexus-path`, lastmod: today, changefreq: 'weekly',  priority: 0.7 },
     { loc: `${baseUrl}/pulse/nexus-pulse`,lastmod: today, changefreq: 'daily',   priority: 0.8 },
     { loc: `${baseUrl}/nexus-studio`,     lastmod: today, changefreq: 'weekly',  priority: 0.7 },
-    { loc: `${baseUrl}/gaming/security-guides`, lastmod: today, changefreq: 'weekly', priority: 0.7 },
+    { loc: `${baseUrl}/gaming/security`, lastmod: today, changefreq: 'weekly', priority: 0.85 },
   ];
 }
 

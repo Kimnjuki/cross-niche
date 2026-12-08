@@ -200,15 +200,15 @@ function getTrustPages() {
 // search demand. Those are now filtered out via the shared route registry.
 function getNewSEOPages() {
   return [
-    { loc: `${BASE_URL}/recovery`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/steam`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/discord`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/xbox`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/playstation`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/epic-games`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/ea`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/riot-games`, lastmod: '' },
-    { loc: `${BASE_URL}/recovery/nintendo`, lastmod: '' },
+    { loc: `${BASE_URL}/recover`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/steam`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/discord`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/xbox`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/playstation`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/epic-games`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/ea`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/riot-games`, lastmod: '' },
+    { loc: `${BASE_URL}/recover/nintendo`, lastmod: '' },
     // /security-grades/* and placeholder /threat/cve-2026-000* 301 to /games/* and /threats
     { loc: `${BASE_URL}/gamer-threat-report`, lastmod: '' },
     { loc: `${BASE_URL}/best/password-managers`, lastmod: '' },

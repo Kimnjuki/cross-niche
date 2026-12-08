@@ -50,15 +50,15 @@ function AuthShell({
                 <Shield className="w-10 h-10 text-nexus-cyan" />
                 <div className="text-white">
                   <div className="text-2xl font-bold">The Grid Nexus</div>
-                  <div className="text-sm text-gray-400">Tech • Security • Gaming intelligence</div>
+                  <div className="text-sm text-gray-400">The trust layer for gamers</div>
                 </div>
               </div>
 
               <div className="text-gray-200 text-3xl font-semibold leading-tight">
-                Stay ahead of breaches, CVEs, and emerging tech.
+                Know what's safe. Recover fast. Stay ahead of the next player threat.
               </div>
               <div className="mt-4 text-gray-400">
-                Sign in to bookmark stories, follow threat alerts, and personalize your feed.
+                Sign in to bookmark guides, track account-safety alerts, and get your personalised gaming security feed.
               </div>
 
               <div className="mt-10 space-y-3">
@@ -66,19 +66,19 @@ function AuthShell({
                   <div className="w-9 h-9 bg-tech-green/20 rounded-lg flex items-center justify-center">
                     <Shield className="w-4 h-4 text-tech-green" />
                   </div>
-                  <div className="text-gray-200">Advanced security tools and insights</div>
+                  <div className="text-gray-200">Account protection tools &amp; security checkups</div>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 bg-blue-500/20 rounded-lg flex items-center justify-center">
                     <User className="w-4 h-4 text-blue-400" />
                   </div>
-                  <div className="text-gray-200">Personalized content recommendations</div>
+                  <div className="text-gray-200">Saved guides and personalised threat alerts</div>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 bg-gaming-purple/20 rounded-lg flex items-center justify-center">
                     <Mail className="w-4 h-4 text-gaming-purple" />
                   </div>
-                  <div className="text-gray-200">Real-time updates and alerts</div>
+                  <div className="text-gray-200">Weekly player threat digest &amp; scam alerts</div>
                 </div>
               </div>
             </div>

@@ -39,7 +39,7 @@ export default function Tech() {
               <Cpu className="h-8 w-8 text-white" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl text-tech">Innovate</h1>
+              <h1 className="font-display font-bold text-4xl text-tech">Technology</h1>
               <p className="text-muted-foreground">Technology, Hardware & Innovation</p>
             </div>
           </div>
@@ -51,7 +51,10 @@ export default function Tech() {
               Our technology coverage spans artificial intelligence, machine learning, cloud infrastructure, cybersecurity tools, and the evolving landscape of digital transformation. Whether you're tracking the latest GPU releases, understanding quantum computing advances, or exploring the future of software development, you'll find authoritative coverage here.
             </p>
           </div>
-          <div className="mt-6 flex flex-wrap gap-4 text-sm">
+          <p className="mt-4 text-sm text-muted-foreground border-l-2 border-tech/40 pl-3">
+            The Grid Nexus primary focus is <Link to="/gaming" className="text-primary hover:underline font-medium">gaming security for players</Link>. Technology coverage supports that mission.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
             <Link to="/ai-pulse" className="text-primary hover:underline">AI & Machine Learning</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/tech" className="text-primary hover:underline">Cloud Computing</Link>

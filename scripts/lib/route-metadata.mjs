@@ -49,7 +49,7 @@ const CORE_HUBS = [
   { href: '/gaming', label: 'Gaming Security' },
   { href: '/games', label: 'Security Grades' },
   { href: '/gamer-threat-report', label: 'Gamer Threat Report' },
-  { href: '/recovery', label: 'Recovery' },
+  { href: '/recover', label: 'Recovery' },
   { href: '/platforms', label: 'Platform Security' },
   { href: '/tools/gaming-security-checkup', label: 'Security Checkup' },
 ];
@@ -114,7 +114,7 @@ export const ROUTE_METADATA = [
     intro:
       'Everything that threatens a games library — account takeover, cheat malware, phishing, SIM swap and console hijacking — with per-game grades, a weekly threat report and step-by-step guides. Start with the checkup, then harden platform by platform.',
     links: [
-      { href: '/gaming/security-guides', label: 'Gaming security guides' },
+      { href: '/gaming/security', label: 'Gaming security guides' },
       { href: '/pillar/gaming-security', label: 'Gaming security hub' },
       { href: '/reviews', label: 'Game and hardware reviews' },
       { href: '/tools/gaming-security-checkup', label: 'Gaming security checkup' },
@@ -124,7 +124,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery',
+    path: '/recover',
     title: 'Hacked Account Recovery Guides | The Grid Nexus',
     description:
       'Step-by-step recovery guides for hacked Steam, Discord, Xbox, PlayStation, Epic, EA and Riot accounts. Official links only — we never ask for your password.',
@@ -132,12 +132,12 @@ export const ROUTE_METADATA = [
     intro:
       'If your gaming account has been stolen, hacked or compromised, follow our verified step-by-step recovery guides. We route you to each platform\'s official free recovery process — Steam, Discord, Xbox, PlayStation, Epic Games, EA, Riot Games and more. Never pay a third party to recover your account.',
     links: [
-      { href: '/recovery/steam', label: 'Steam recovery' },
-      { href: '/recovery/discord', label: 'Discord recovery' },
-      { href: '/recovery/xbox', label: 'Xbox recovery' },
-      { href: '/recovery/playstation', label: 'PlayStation recovery' },
-      { href: '/recovery/epic-games', label: 'Epic Games recovery' },
-      { href: '/recovery/ea', label: 'EA recovery' },
+      { href: '/recover/steam', label: 'Steam recovery' },
+      { href: '/recover/discord', label: 'Discord recovery' },
+      { href: '/recover/xbox', label: 'Xbox recovery' },
+      { href: '/recover/playstation', label: 'PlayStation recovery' },
+      { href: '/recover/epic-games', label: 'Epic Games recovery' },
+      { href: '/recover/ea', label: 'EA recovery' },
     ],
     changefreq: 'weekly',
     priority: 0.95,
@@ -209,7 +209,7 @@ export const ROUTE_METADATA = [
     intro:
       'Practical instructions for the security and technology problems people actually hit: account recovery, two-factor rollouts, router hardening, backup verification and safe device resale. New guides are added weekly, and older ones are re-dated once we re-test the steps ourselves.',
     links: [
-      { href: '/gaming/security-guides', label: 'Gaming security guides' },
+      { href: '/gaming/security', label: 'Gaming security guides' },
       { href: '/tutorials', label: 'Tutorials' },
       { href: '/learn/nexus-path', label: 'Nexus Path learning track' },
     ],
@@ -349,7 +349,7 @@ export const ROUTE_METADATA = [
       'One place for everything that threatens a games library: phishing, session theft, cheat malware, SIM swapping and console account hijacking. Start with the checkup, then harden platform by platform.',
     links: [
       { href: '/gaming', label: 'Gaming desk' },
-      { href: '/gaming/security-guides', label: 'Gaming security guides' },
+      { href: '/gaming/security', label: 'Gaming security guides' },
       { href: '/tools/gaming-security-checkup', label: 'Gaming security checkup' },
     ],
     changefreq: 'weekly',
@@ -365,7 +365,7 @@ export const ROUTE_METADATA = [
       'Two datasets: a security-grade assessment of 14 major games and platforms (based on documented two-factor-authentication support and breach history), and a gamer-impact triage of actively-exploited vulnerabilities from the CISA Known Exploited Vulnerabilities catalog. Methodology notes and a CSV download are included.',
     links: [
       { href: '/pillar/gaming-security', label: 'Gaming security hub' },
-      { href: '/gaming/security-guides', label: 'Gaming security guides' },
+      { href: '/gaming/security', label: 'Gaming security guides' },
       { href: '/tools/gaming-security-checkup', label: 'Gaming security checkup' },
     ],
     changefreq: 'monthly',
@@ -388,36 +388,21 @@ export const ROUTE_METADATA = [
     priority: 0.7,
   },
   {
-    path: '/gaming/security-guides',
+    path: '/gaming/security',
     title: 'Gaming Security Guides for Players | The Grid Nexus',
     description:
-      'Practical gaming security guides for Steam, PlayStation, Xbox, Nintendo and Discord — lock your accounts down in minutes with clear instructions.',
-    h1: 'Gaming security guides',
+      'Practical gaming security guides for Steam, PlayStation, Xbox, Nintendo and Discord — lock accounts down, spot scams, and recover safely with clear checklists.',
+    h1: 'Gaming security guides and essentials',
     intro:
-      'Platform-by-platform hardening: authenticator apps over SMS, recovery codes stored offline, session revocation, and the privacy settings that stop strangers finding you. Each guide states which platform version it was written against and what changed most recently.',
+      'Platform-by-platform hardening and essentials in one hub: authenticator apps over SMS, recovery codes stored offline, session revocation, phishing warnings, and the four changes that stop most account thefts. Each guide states which platform version it was written against.',
     links: [
-      { href: '/pillar/gaming-security', label: 'Gaming security hub' },
-      { href: '/gaming/security', label: 'Gaming security essentials' },
-      { href: '/guides', label: 'All guides' },
+      { href: '/safety', label: 'Is it safe?' },
+      { href: '/recover', label: 'Account recovery' },
+      { href: '/games', label: 'Security grades' },
+      { href: '/tools/gaming-security-checkup', label: 'Protection checkup' },
     ],
     changefreq: 'weekly',
-    priority: 0.7,
-  },
-  {
-    path: '/gaming/security',
-    title: 'Gaming Security Essentials | The Grid Nexus',
-    description:
-      'Gaming security essentials: protect accounts, hardware and identity from phishing, cheat malware and SIM swapping with our checklists and free tools.',
-    h1: 'Gaming security essentials',
-    intro:
-      'The short version: four changes that stop the majority of account thefts, plus the warning signs that your account is already in someone else\'s sights.',
-    links: [
-      { href: '/pillar/gaming-security', label: 'Gaming security hub' },
-      { href: '/gaming/security-guides', label: 'Gaming security guides' },
-      { href: '/tools/steam-scanner', label: 'Steam security scanner' },
-    ],
-    changefreq: 'weekly',
-    priority: 0.7,
+    priority: 0.85,
   },
   {
     path: '/tools',
@@ -438,9 +423,9 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
 
-  // ── Recovery platform hubs (canonical /recovery/[platform]) ──
+  // ── Recovery platform hubs (canonical /recover/[platform]) ──
   {
-    path: '/recovery/steam',
+    path: '/recover/steam',
     title: 'Steam Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Steam account with official Steam Guard and Steam Support links. Step-by-step guide for stolen, locked or compromised Steam accounts.',
@@ -448,7 +433,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your Steam account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Steam Support and Steam Guard pages only — recovery is always free through Valve.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/steam/security', label: 'Steam security hub' },
       { href: '/games/steam', label: 'Steam security grade' },
     ],
@@ -456,7 +441,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/discord',
+    path: '/recover/discord',
     title: 'Discord Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Discord account with official Discord support links. Step-by-step guide for stolen, locked or compromised Discord accounts.',
@@ -464,7 +449,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your Discord account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Discord support pages only — recovery is always free.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/discord/security', label: 'Discord security hub' },
       { href: '/games/discord', label: 'Discord security grade' },
     ],
@@ -472,7 +457,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/xbox',
+    path: '/recover/xbox',
     title: 'Xbox Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Xbox/Microsoft account with official account recovery links. Step-by-step guide for stolen, locked or compromised Xbox accounts.',
@@ -480,7 +465,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your Xbox or Microsoft account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Microsoft account recovery pages only.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/xbox/security', label: 'Xbox security hub' },
       { href: '/games/playstation-network', label: 'PlayStation security grade' },
     ],
@@ -488,7 +473,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/playstation',
+    path: '/recover/playstation',
     title: 'PlayStation Account Recovery | Hacked PSN | The Grid Nexus',
     description:
       'Recover a hacked PlayStation Network account with official PlayStation support links. Step-by-step guide for stolen, locked or compromised PSN accounts.',
@@ -496,7 +481,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your PlayStation Network account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official PlayStation support pages and never ask for your password or payment details.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/playstation/security', label: 'PlayStation security hub' },
       { href: '/games/playstation-network', label: 'PlayStation security grade' },
     ],
@@ -504,7 +489,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/epic-games',
+    path: '/recover/epic-games',
     title: 'Epic Games Account Recovery | The Grid Nexus',
     description:
       'Recover a hacked Epic Games account with official Epic support links. Step-by-step guide for stolen, locked or compromised Epic accounts.',
@@ -512,7 +497,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your Epic Games account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Epic Games support pages only.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/epic-games/security', label: 'Epic Games security hub' },
       { href: '/games/fortnite', label: 'Fortnite security grade' },
     ],
@@ -520,7 +505,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/ea',
+    path: '/recover/ea',
     title: 'EA Account Recovery Guide 2026 | The Grid Nexus',
     description:
       'Recover a hacked EA account with official EA Help links. Step-by-step guide for stolen, locked or compromised EA accounts.',
@@ -528,7 +513,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your EA account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official EA Help pages and never ask for your password or payment details.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/ea/security', label: 'EA security hub' },
       { href: '/games/apex-legends', label: 'Apex Legends security grade' },
     ],
@@ -536,7 +521,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/riot-games',
+    path: '/recover/riot-games',
     title: 'Riot Games Account Recovery | The Grid Nexus',
     description:
       'Recover a hacked Riot Games account with official Riot support links. Step-by-step guide for stolen, locked or compromised Riot accounts.',
@@ -544,7 +529,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your Riot Games account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Riot Games support pages only.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/riot-games/security', label: 'Riot Games security hub' },
       { href: '/games/valorant', label: 'Valorant security grade' },
     ],
@@ -552,7 +537,7 @@ export const ROUTE_METADATA = [
     priority: 0.9,
   },
   {
-    path: '/recovery/nintendo',
+    path: '/recover/nintendo',
     title: 'Nintendo Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Nintendo Account with official Nintendo support links. Step-by-step guide for stolen, locked or compromised Nintendo accounts.',
@@ -560,7 +545,7 @@ export const ROUTE_METADATA = [
     intro:
       'If your Nintendo Account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official Nintendo support pages and never ask for your password.',
     links: [
-      { href: '/recovery', label: 'All recovery guides' },
+      { href: '/recover', label: 'All recovery guides' },
       { href: '/games/nintendo-switch-online', label: 'Nintendo security grade' },
     ],
     changefreq: 'weekly',
@@ -688,7 +673,7 @@ export const ROUTE_METADATA = [
       'Steam Guard vs authenticator app compared for Steam account security: mobile authenticator vs TOTP apps vs hardware keys. See which 2FA method offers the best protection against account theft.',
     links: [
       { href: '/best/authenticator-apps', label: 'Authenticator apps' },
-      { href: '/recovery/steam', label: 'Steam recovery' },
+      { href: '/recover/steam', label: 'Steam recovery' },
     ],
     changefreq: 'monthly',
     priority: 0.8,

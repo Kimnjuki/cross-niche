@@ -75,20 +75,20 @@ export default function Gaming() {
           </div>
           <div className="prose prose-lg max-w-2xl">
             <p className="text-lg text-muted-foreground mb-4">
-              Gaming news and security intelligence in one place. We cover account takeovers, in-game scams, platform vulnerabilities, and data-privacy practices of the games you play — alongside reviews, esports coverage, and industry analysis.
+              Gaming security intelligence for players. We cover account takeovers, in-game scams, platform vulnerabilities, and the data-privacy practices of the games you play — with plain-language verdicts and step-by-step guidance you can act on today.
             </p>
             <p className="text-base text-muted-foreground">
               Every game we cover gets a <strong>Nexus Security Score</strong> — a rating of its data encryption, MFA support, and data-sharing practices. Know which platforms protect you before you hand over your personal data. For industry data, see the <a href="https://www.theesa.com/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Entertainment Software Association</a>.
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <Link to="/gaming/security-guides" className="text-primary hover:underline">Gaming Security</Link>
+            <Link to="/gaming/security" className="text-primary hover:underline">Gaming Security Hub</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/security-score" className="text-primary hover:underline">Check Your Score</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/breach-sim" className="text-primary hover:underline">Breach Simulator</Link>
             <span className="text-muted-foreground">•</span>
-            <Link to="/gaming/security-guides" className="text-primary hover:underline font-medium">Security Guides</Link>
+            <Link to="/gaming/security" className="text-primary hover:underline font-medium">Security Guides</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/blog" className="text-primary hover:underline">All Articles</Link>
           </div>
@@ -106,7 +106,7 @@ export default function Gaming() {
             </p>
           </div>
           <Link
-            to="/gaming/security-guides"
+            to="/gaming/security"
             className="shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-security hover:underline"
           >
             View all guides →

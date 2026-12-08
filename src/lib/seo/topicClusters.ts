@@ -105,7 +105,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicCluster[]> = {
     {
       hub: {
         title: 'Gaming Security',
-        url: '/gaming/security-guides',
+        url: '/gaming/security',
         description: 'Protect your gaming accounts and data',
         keywords: ['gaming security', 'account protection', 'gaming privacy']
       },

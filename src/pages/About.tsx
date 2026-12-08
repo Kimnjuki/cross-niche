@@ -38,33 +38,33 @@ export default function About() {
             <h2 className="text-3xl font-bold mb-6">Our Story</h2>
             <div className="prose prose-lg max-w-none space-y-4 text-muted-foreground">
               <p className="text-lg leading-relaxed">
-                The Grid Nexus was founded in 2024 with a clear mandate: the worlds of technology, cybersecurity,
-                and gaming are converging faster than any single-domain publication can track. A vulnerability
-                discovered in a gaming platform can become a nation-state threat vector overnight. An AI chip
-                architecture developed for data centres reshapes the GPU market that powers both enterprise
-                workloads and consumer gaming. The Grid Nexus exists to map those intersections — and to explain
-                why they matter.
+                The Grid Nexus was founded in 2024 with a simple mandate: give players plain-language answers
+                to the security questions that keep them up at night. Account takeovers, in-game scams, phishing
+                campaigns, platform data-sharing practices — these are real risks that affect tens of millions
+                of gamers every year, yet most of the coverage buried them inside enterprise-focused security
+                blogs or generalised tech journalism. The Grid Nexus was built to fix that.
               </p>
               <p className="text-lg leading-relaxed">
-                We are managed by <strong>Kim Njuki</strong>, a technology journalist and digital media strategist
-                who spent years watching readers struggle to connect dots across fragmented specialist publications.
-                The Grid Nexus was built to solve that problem: a single, authoritative destination where a
-                security professional can read about the gaming industry's data practices, where a hardware
-                enthusiast can understand the geopolitical supply-chain story behind their next GPU, and where
-                a game developer can stay current on the threat landscape targeting their platform.
+                The publication is managed by <strong>Kim Njuki</strong>, a technology journalist and digital
+                media strategist who spent years watching players lose accounts, get scammed, and have no
+                clear resource to turn to. The Grid Nexus is his answer: a single, authoritative destination
+                where any gamer can find out whether a platform is safe, how to recover a compromised account,
+                and which threats are actively targeting people like them — right now.
               </p>
               <p className="text-lg leading-relaxed">
-                Our coverage is written and edited by the founder, <strong>Kim Njuki</strong>. Every article is held to a
-                simple standard: factual security claims must cite an official vendor source or published security
-                research, and carry the date they were verified. We do not publish press releases as news, we do not
-                accept payment for editorial coverage, and we do not fabricate surveys, telemetry, or testing that was
-                not actually performed. Where we do not know something, we say so rather than inventing a number.
+                Our coverage is written and edited by the founder, <strong>Kim Njuki</strong>. Every article
+                is held to a strict standard: factual security claims must cite an official vendor advisory,
+                platform changelog, or published security research, and carry the date they were verified.
+                We do not publish press releases as news, we do not accept payment for editorial coverage,
+                and we do not fabricate tests, survey data, or telemetry that was not actually performed.
+                Where we do not know something, we say so.
               </p>
               <p className="text-lg leading-relaxed">
-                Since launch, The Grid Nexus has published in-depth analysis of major data breaches, exclusive
-                hardware benchmarks, investigative reporting on AI policy, and comprehensive gaming industry
-                coverage. Our readers include security operations teams, product managers at technology companies,
-                game developers, investors, and engaged enthusiasts who demand more than surface-level summaries.
+                Since launch, The Grid Nexus has published player-focused guides on securing Steam, PlayStation,
+                Xbox, Epic Games, and Discord accounts; in-depth security-grade reviews of popular titles;
+                threat reports on active scam campaigns; and step-by-step account-recovery walkthroughs.
+                Our readers are everyday gamers, parents of young players, and competitive teams who need
+                accurate, actionable guidance — not headlines.
               </p>
             </div>
           </section>
@@ -78,9 +78,9 @@ export default function About() {
                   <Target className="h-8 w-8 text-primary mb-4" />
                   <h3 className="text-xl font-semibold mb-3">Our Mission</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    To bridge the gap between technology, cybersecurity, and gaming by delivering accurate,
-                    deeply reported intelligence that helps professionals and enthusiasts make better decisions
-                    in a rapidly evolving digital landscape.
+                    To be the trust layer for gamers — giving every player clear, accurate answers on account
+                    safety, platform security grades, scam awareness, and recovery — so they can game with
+                    confidence and act fast when something goes wrong.
                   </p>
                 </CardContent>
               </Card>
@@ -90,9 +90,9 @@ export default function About() {
                   <Users className="h-8 w-8 text-primary mb-4" />
                   <h3 className="text-xl font-semibold mb-3">Who We Serve</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Security professionals, software engineers, game developers, technology investors,
-                    IT decision-makers, and engaged enthusiasts who need accurate, timely, and contextual
-                    coverage across all three domains — not just headlines.
+                    PC and console players who want to protect their accounts and libraries, parents keeping
+                    younger gamers safe, competitive players defending against targeted threats, and anyone
+                    who needs a straight answer on whether a platform, tool, or offer is trustworthy.
                   </p>
                 </CardContent>
               </Card>
@@ -102,9 +102,10 @@ export default function About() {
                   <Zap className="h-8 w-8 text-primary mb-4" />
                   <h3 className="text-xl font-semibold mb-3">What Makes Us Different</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    Our cross-niche intelligence model identifies connections between domains that
-                    single-vertical publications miss. We combine practitioner expertise with journalistic
-                    rigour to deliver analysis that is both technically accurate and accessible.
+                    We write for players, not security engineers. Every guide is tested and graded for
+                    real-world usefulness. Security claims link to primary sources. Game security grades
+                    are based on published data-privacy policies and verifiable account-protection features
+                    — not vendor marketing.
                   </p>
                 </CardContent>
               </Card>
@@ -192,51 +193,70 @@ export default function About() {
           {/* ── Coverage Areas ───────────────────────────────────────────── */}
           <section className="mb-14">
             <h2 className="text-3xl font-bold mb-6">What We Cover</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="border-tech/30 bg-tech/5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="border-gaming/30 bg-gaming/5">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-tech mb-3">Technology &amp; AI</h3>
+                  <h3 className="text-xl font-bold text-gaming mb-3">Account Recovery</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                    In-depth coverage of artificial intelligence, hardware innovation, cloud infrastructure,
-                    semiconductor developments, and the startups and incumbents shaping the future of computing.
+                    Step-by-step recovery guides for hacked or locked gaming accounts across Steam,
+                    PlayStation, Xbox, Epic Games, and Discord — written in plain language and kept
+                    current with each platform's latest process.
                   </p>
                   <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• AI &amp; Machine Learning</li>
-                    <li>• Hardware &amp; Semiconductors</li>
-                    <li>• Cloud &amp; Infrastructure</li>
-                    <li>• Startup &amp; Industry News</li>
+                    <li>• Steam account recovery</li>
+                    <li>• PlayStation &amp; Xbox account lockouts</li>
+                    <li>• Epic Games &amp; Discord recovery</li>
+                    <li>• What to do first if you're hacked</li>
                   </ul>
                 </CardContent>
               </Card>
 
               <Card className="border-security/30 bg-security/5">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-security mb-3">Cybersecurity</h3>
+                  <h3 className="text-xl font-bold text-security mb-3">Safety Verdicts</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                    Threat intelligence, vulnerability disclosures, breach analysis, and enterprise security
-                    guidance — written by practitioners with direct incident response and research experience.
+                    Clear yes/no verdicts on whether a platform, tool, offer, or giveaway is safe —
+                    with the evidence cited so you can verify it yourself. No hedging, no vague disclaimers.
                   </p>
                   <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Threat Intelligence</li>
-                    <li>• Vulnerability Research</li>
-                    <li>• Data Breach Analysis</li>
-                    <li>• Security Policy &amp; Compliance</li>
+                    <li>• Scam &amp; phishing alerts</li>
+                    <li>• Fake giveaway investigations</li>
+                    <li>• Third-party key reseller risks</li>
+                    <li>• Social-engineering tactics</li>
                   </ul>
                 </CardContent>
               </Card>
 
               <Card className="border-gaming/30 bg-gaming/5">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-gaming mb-3">Gaming</h3>
+                  <h3 className="text-xl font-bold text-gaming mb-3">Game Security Grades</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                    News, reviews, and industry analysis covering AAA releases, indie games, esports,
-                    gaming hardware, and the business of interactive entertainment.
+                    Every game we review gets a Nexus Security Score — a letter grade based on its
+                    data-encryption practices, MFA support, and published data-sharing policy. Know
+                    the risks before you create an account.
                   </p>
                   <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Game Reviews &amp; Previews</li>
-                    <li>• Hardware &amp; Peripherals</li>
-                    <li>• Industry &amp; Business News</li>
-                    <li>• Esports &amp; Competitive Gaming</li>
+                    <li>• Data encryption &amp; MFA coverage</li>
+                    <li>• Privacy policy plain-language summary</li>
+                    <li>• Anti-cheat security posture</li>
+                    <li>• Breach history &amp; response record</li>
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-security/30 bg-security/5">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-security mb-3">Player Threat Intel</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                    Active threat campaigns targeting gamers — credential-stuffing attacks, gaming-client
+                    malware, fake mod sites, and account-takeover waves — tracked and explained in
+                    language players can act on.
+                  </p>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Active scam &amp; phishing campaigns</li>
+                    <li>• Gaming malware &amp; fake cheats</li>
+                    <li>• Platform breach notifications</li>
+                    <li>• Weekly threat digest</li>
                   </ul>
                 </CardContent>
               </Card>
