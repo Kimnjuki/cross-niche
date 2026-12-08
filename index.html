@@ -47,12 +47,15 @@
 
     <!-- ── Homepage defaults ───────────────────────────────────────────── -->
     <!-- These tags describe the homepage. Every other route gets its own
-         <title>/description/canonical/H1 written as STATIC HTML at build time by
+         title / description / canonical / H1 written as STATIC HTML at build time by
          scripts/generate-static-route-shells.mjs (registry: scripts/lib/route-metadata.mjs).
          Never re-introduce a runtime meta injector: the previous one rewrote the
          canonical after DOMContentLoaded and fell back to the homepage for any
          route missing from its map, which gave dozens of URLs a homepage
-         canonical and collapsed the whole site in Google's index. -->
+         canonical and collapsed the whole site in Google's index.
+         IMPORTANT: never put a literal title tag marker inside this comment.
+         generate-static-route-shells.mjs rewrites the real title with a regex;
+         a commented marker would swallow title + description into an unclosed comment. -->
     <title>Tech, Security &amp; Gaming Intelligence | The Grid Nexus</title>
     <meta name="description" content="Independent intelligence on technology, cybersecurity and gaming: zero-day analysis, AI developments, hardware reviews and practical security guides." />
     <link rel="canonical" href="https://thegridnexus.com/" />

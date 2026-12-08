@@ -101,6 +101,31 @@ test('index.html has no runtime DOMContentLoaded meta injector', () => {
   );
 });
 
+test('index.html comments never contain a literal <title> marker', () => {
+  // A commented-out "<title>" makes generate-static-route-shells.mjs's title
+  // regex match inside the comment, swallow the real title+description into
+  // an unclosed comment, and ship empty SERP tags on every route shell.
+  const comments = [...indexHtml.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1]);
+  for (const body of comments) {
+    assert.doesNotMatch(
+      body,
+      /<title\b/i,
+      'HTML comment contains a literal <title> marker — that breaks static route-shell title rewrites'
+    );
+  }
+});
+
+test('index.html <title> is outside comments and non-empty', () => {
+  const head = indexHtml.split('</head>')[0];
+  const match = head.match(/<title>([\s\S]*?)<\/title>/);
+  assert.ok(match, 'Missing <title> in index.html');
+  const before = head.slice(0, match.index);
+  const opens = (before.match(/<!--/g) || []).length;
+  const closes = (before.match(/-->/g) || []).length;
+  assert.equal(opens, closes, '<title> is trapped inside an HTML comment');
+  assert.ok(match[1].trim().length >= 20, `<title> is too short: "${match[1].trim()}"`);
+});
+
 test('index.html ships exactly one static canonical, pointing at the apex homepage', () => {
   const head = indexHtml.split('</head>')[0].replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   const canonicals = [...head.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/gi)];

@@ -85,19 +85,33 @@ function canonicalFor(routePath) {
 }
 
 /**
- * Replace the first match of `pattern` exactly once and fail loudly when the
- * template no longer contains it — silent no-ops are how a homepage canonical
- * ended up shipping on sixty URLs in the first place.
+ * Length-preserving comment blanking. A comment that contains a literal
+ * `<title>` marker would otherwise let `/<title>[\s\S]*?<\/title>/` start
+ * inside the comment and swallow the real title + description + canonical
+ * into an unclosed comment — SiteOne/Google then saw empty SERP tags while
+ * og:* (later in `<head>`) still looked fine. Blanking keeps indices aligned
+ * with the original string so replacements apply to the real tags only.
+ */
+function blankHtmlComments(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, (block) => ' '.repeat(block.length));
+}
+
+/**
+ * Replace the first match of `pattern` outside HTML comments. Fail loudly
+ * when nothing matches — silent no-ops are how a homepage canonical ended
+ * up shipping on sixty URLs in the first place.
  */
 function replaceOnce(html, pattern, replacement, label) {
-  const match = html.match(pattern);
+  const blanked = blankHtmlComments(html);
+  const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+  const match = new RegExp(pattern.source, flags).exec(blanked);
   if (!match) {
     throw new Error(
       `[route-shells] template marker "${label}" not found in dist/index.html. ` +
         'The index.html <head> changed — update the pattern in scripts/generate-static-route-shells.mjs.'
     );
   }
-  return html.replace(pattern, () => replacement);
+  return `${html.slice(0, match.index)}${replacement}${html.slice(match.index + match[0].length)}`;
 }
 
 /** Build the JSON-LD @graph for a non-article route. */
@@ -281,12 +295,20 @@ function buildUtilityMain(routePath) {
  * that the previous hand-written shell only added at runtime via JavaScript.
  */
 function replaceOrInsert(html, ownPattern, anchorPattern, replacement, label) {
-  if (ownPattern.test(html)) return html.replace(ownPattern, () => replacement);
-  const anchor = html.match(anchorPattern);
-  if (!anchor) {
+  const blanked = blankHtmlComments(html);
+  const ownFlags = ownPattern.flags.includes('g') ? ownPattern.flags : `${ownPattern.flags}g`;
+  const ownMatch = new RegExp(ownPattern.source, ownFlags).exec(blanked);
+  if (ownMatch) {
+    return `${html.slice(0, ownMatch.index)}${replacement}${html.slice(ownMatch.index + ownMatch[0].length)}`;
+  }
+
+  const anchorFlags = anchorPattern.flags.includes('g') ? anchorPattern.flags : `${anchorPattern.flags}g`;
+  const anchorMatch = new RegExp(anchorPattern.source, anchorFlags).exec(blanked);
+  if (!anchorMatch) {
     throw new Error(`[route-shells] anchor marker "${label}" not found in dist/index.html`);
   }
-  return html.replace(anchorPattern, () => `${anchor[0]}\n    ${replacement}`);
+  const insertAt = anchorMatch.index + anchorMatch[0].length;
+  return `${html.slice(0, insertAt)}\n    ${replacement}${html.slice(insertAt)}`;
 }
 
 /** Rewrite <head> metadata + <main> for one route. */
