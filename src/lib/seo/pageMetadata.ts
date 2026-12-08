@@ -115,8 +115,8 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Platform Roadmap',
   },
   '/nexus-intersection': {
-    title: 'Nexus Intersection – Cross-Niche Intelligence | The Grid Nexus', // 62 — trim
-    description: 'Where technology, cybersecurity, and gaming intersect. Cross-vertical trend analysis and strategic intelligence from The Grid Nexus.',
+    title: 'Nexus Intersection – Gaming Security Trends | The Grid Nexus',
+    description: 'Where player threats, platform security, and game tech meet. Trend analysis for gamers from The Grid Nexus.',
     h1: 'Nexus Intersection',
   },
   '/tools': {

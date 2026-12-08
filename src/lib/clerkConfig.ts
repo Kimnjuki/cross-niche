@@ -6,9 +6,12 @@
 // Coolify / Vite: set build-time VITE_CLERK_PUBLISHABLE_KEY (preferred).
 // NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is accepted as an alias and mapped in Docker.
 //
-// Development instance (pk_test_) works but Clerk will warn in production and
-// enforce usage limits. Prefer pk_live_ from a Clerk Production instance for
-// thegridnexus.com: https://clerk.com/docs/deployments/overview
+// Prefer pk_live_ from a Clerk Production instance for thegridnexus.com.
+// Development instances (pk_test_) warn in production and enforce usage limits:
+// https://clerk.com/docs/deployments/overview
+//
+// No hardcoded fallback — missing env disables Clerk UI instead of silently
+// shipping a development key to production.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const fromVite = (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
@@ -16,12 +19,8 @@ const fromVite = (import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefin
 const fromNextPublic =
   (import.meta.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY as string | undefined)?.trim() || '';
 
-/** Current Clerk frontend API instance: mature-bison-725 (publishable only). */
-const EMBEDDED_PUBLISHABLE_KEY =
-  'pk_test_bWF0dXJlLWJpc29uLTcyNS5jbGVyay5hY2NvdW50cy5kZXYk';
-
 function pickPublishableKey(): string {
-  for (const candidate of [fromVite, fromNextPublic, EMBEDDED_PUBLISHABLE_KEY]) {
+  for (const candidate of [fromVite, fromNextPublic]) {
     if (candidate.startsWith('pk_live_') || candidate.startsWith('pk_test_')) {
       return candidate;
     }

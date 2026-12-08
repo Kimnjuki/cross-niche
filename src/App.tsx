@@ -23,11 +23,12 @@ import { GA4PageTracker } from "./components/analytics/GA4PageTracker";
 import { ThemeProvider } from "./components/theme/ThemeProvider";
 
 import { LoadingState } from "./components/LoadingState";
+import { isChunkLoadErrorMessage, shouldReloadForChunkError } from "@/lib/chunkReload";
 
 /**
  * Catches dynamic import (chunk) 404 errors that occur when the browser has
  * cached the old index.html but a new deploy replaced the asset filenames.
- * Triggers a single hard-reload to fetch fresh assets.
+ * Triggers a hard-reload (TTL-gated) to fetch fresh assets.
  */
 class ChunkErrorBoundary extends Component<
   { children: ReactNode },
@@ -39,24 +40,12 @@ class ChunkErrorBoundary extends Component<
   }
 
   static getDerivedStateFromError(error: Error) {
-    const isChunk =
-      error.message?.includes('Failed to fetch dynamically imported module') ||
-      error.message?.includes('Importing a module script failed') ||
-      error.message?.includes('error loading dynamically imported module');
-    return { hasError: isChunk };
+    return { hasError: isChunkLoadErrorMessage(error.message) };
   }
 
   componentDidCatch(error: Error) {
-    const isChunk =
-      error.message?.includes('Failed to fetch dynamically imported module') ||
-      error.message?.includes('Importing a module script failed') ||
-      error.message?.includes('error loading dynamically imported module');
-    if (isChunk) {
-      const RELOAD_KEY = '__gnx_chunk_reload__';
-      if (!sessionStorage.getItem(RELOAD_KEY)) {
-        sessionStorage.setItem(RELOAD_KEY, '1');
-        window.location.reload();
-      }
+    if (isChunkLoadErrorMessage(error.message) && shouldReloadForChunkError()) {
+      window.location.reload();
     }
   }
 

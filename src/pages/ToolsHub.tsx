@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -178,6 +179,7 @@ export default function ToolsHub() {
       />
 
       <div className="container mx-auto px-4 py-12">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools' }]} />
         {/* Header */}
         <div className="max-w-2xl mb-12">
           <div className="flex items-center gap-3 mb-4">

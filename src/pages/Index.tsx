@@ -1,13 +1,10 @@
 /**
- * Homepage v2 – Nexus Command Center layout.
- * Groups: Hero → Breaking ticker → Command Dashboard → Content sections
- *         → Intelligence sidebar layout → Feed → All articles
+ * Homepage – trust-layer layout for gamers.
+ * Hero → Lead story → Ticker → Featured → Protect tools → Feed + sidebar → CTAs
  */
 
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useQuery } from 'convex/react';
-import { api } from '../../convex/_generated/api';
 import { ChevronRight, Search, TrendingUp, Shield, Users, Activity, Target, Zap } from 'lucide-react';
 
 import { Layout } from '@/components/layout/Layout';
@@ -17,13 +14,9 @@ import { AdsterraNative } from '@/components/ads/AdsterraNative';
 
 // Homepage sections
 import { HeroCommandCenter } from '@/components/home/HeroCommandCenter';
-import { CommandDashboard } from '@/components/home/CommandDashboard';
 import { BreakingNewsTicker } from '@/components/home/BreakingNewsTicker';
-import { SecurityRankWidget } from '@/components/home/SecurityRankWidget';
-import { NexusTerminal } from '@/components/home/NexusTerminal';
 import { NexusGuardWidget } from '@/components/home/NexusGuardWidget';
 import { ThreatIntelWidget } from '@/components/home/ThreatIntelWidget';
-import { SecurityAuditWidget } from '@/components/home/SecurityAuditWidget';
 import { DenseListFeed } from '@/components/home/FeedLayouts';
 
 import { EnhancedSearch } from '@/components/search/EnhancedSearch';
@@ -31,20 +24,13 @@ import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NewsFeed } from '@/components/news/NewsFeed';
 import { SecurityToolsStrip } from '@/components/security/SecurityToolsStrip';
-import { Button } from '@/components/ui/button';
 
-import { formatRelativeTime } from '@/lib/timeUtils';
 import { mapContentToArticles } from '@/lib/contentMapper';
 import { getPlaceholderByNiche, secureImageUrl } from '@/lib/placeholderImages';
-import {
-  mobileGamingSecurityArticle,
-  MOBILE_GAMING_SECURITY_SLUG,
-} from '@/data/mobileGamingSecurityArticle';
 import { gamingPCSecurityHardeningArticle, GAMING_PC_SECURITY_HARDENING_SLUG } from '@/data/gamingPCSecurityHardeningArticle';
 import { getPageMetadata } from '@/lib/seo/pageMetadata';
 import {
   useAllPublishedContent,
-  useLatestContent,
   useTrendingContent,
   useFeeds,
   useContentByFeed,
@@ -157,10 +143,8 @@ export default function Index() {
   const navigate = useNavigate();
 
   const { data: allContent, isLoading: loadingPublished } = useAllPublishedContent(150);
-  const { data: latest }    = useLatestContent(10);
   const { data: trending }  = useTrendingContent(6);
   const { data: feeds }     = useFeeds();
-  const { data: techFeed }     = useContentByFeed('innovate', 4);
   const { data: securityFeed } = useContentByFeed('secured', 4);
 
   const hasPublishedData = Array.isArray(allContent) && allContent.length > 0;
@@ -177,10 +161,6 @@ export default function Index() {
   const trendingArticles: Article[] = Array.isArray(trending) && trending.length > 0
     ? mapContentToArticles(trending as ContentItem[])
     : sortedArticles.slice(0, 5);
-
-  const techArticles: Article[] = Array.isArray(techFeed) && techFeed.length
-    ? mapContentToArticles(techFeed as ContentItem[])
-    : sortedArticles.filter((a) => a.niche === 'tech').slice(0, 4);
 
   const securityArticles: Article[] = Array.isArray(securityFeed) && securityFeed.length
     ? mapContentToArticles(securityFeed as ContentItem[])
@@ -215,13 +195,12 @@ export default function Index() {
         />
         <HeroCommandCenter />
         <LeadStorySection article={leadStory} />
-        <CommandDashboard />
         <section className="container mx-auto px-4 py-16 max-w-7xl text-center">
           <p className="text-zinc-500 mb-8 font-mono text-sm">Content loading — check back shortly or explore below.</p>
           <div className="flex flex-wrap justify-center gap-3 mb-10">
-            <Link to="/security" className="px-4 py-2 border border-[#00F0FF] text-[#00F0FF] font-mono text-sm hover:bg-[rgba(0,240,255,0.08)]">Threat Intel</Link>
-            <Link to="/gaming"   className="px-4 py-2 border border-[#FF007A] text-[#FF007A] font-mono text-sm hover:bg-[rgba(255,0,122,0.08)]">Game Security</Link>
-            <Link to="/tech"     className="px-4 py-2 border border-[#39FF14] text-[#39FF14] font-mono text-sm hover:bg-[rgba(57,255,20,0.08)]">Tech</Link>
+            <Link to="/threats" className="px-4 py-2 border border-[#00F0FF] text-[#00F0FF] font-mono text-sm hover:bg-[rgba(0,240,255,0.08)]">Threat Report</Link>
+            <Link to="/gaming" className="px-4 py-2 border border-[#FF007A] text-[#FF007A] font-mono text-sm hover:bg-[rgba(255,0,122,0.08)]">Gaming Security</Link>
+            <Link to="/recover" className="px-4 py-2 border border-[#39FF14] text-[#39FF14] font-mono text-sm hover:bg-[rgba(57,255,20,0.08)]">Recovery</Link>
           </div>
           <SecurityToolsStrip className="max-w-2xl mx-auto text-left" />
         </section>
@@ -246,21 +225,17 @@ export default function Index() {
       {/* Lead story — pinned newest guide (mobile gaming security) */}
       <LeadStorySection article={leadStory} />
 
-      {/* P4: Breaking news ticker */}
+      {/* Breaking news ticker */}
       <BreakingNewsTicker articles={breakingArticles.slice(0, 8)} />
 
-      {/* P2: Command Dashboard */}
-      <CommandDashboard />
-
-      {/* Adsterra Native #1 — homepage below-the-fold anchor (below lead story,
-          above Featured strip = highest homepage viewability, zero CLS). */}
+      {/* Adsterra Native #1 — below lead story / ticker */}
       <div className="bg-[#0A0A0B] border-b border-[#27272A]">
         <div className="container mx-auto px-4 max-w-7xl py-6">
           <AdsterraNative slot="homepageTop" label="Sponsored — homepage top" />
         </div>
       </div>
 
-      {/* P3: Featured Articles Strip — helps users discover articles from homepage */}
+      {/* Featured articles — one discovery strip */}
       {sortedArticles.length > 0 && (
         <section className="bg-[#0A0A0B] border-b border-[#27272A]">
           <div className="container mx-auto px-4 max-w-7xl py-6">
@@ -300,7 +275,7 @@ export default function Index() {
         </section>
       )}
 
-      {/* Core player tools — single routing strip (persona routers removed) */}
+      {/* Core player tools — single routing strip */}
       <section className="bg-[#0A0A0B] border-b border-[#27272A]">
         <div className="container mx-auto px-4 max-w-7xl py-6">
           <div className="flex items-center justify-between mb-4">
@@ -336,55 +311,10 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Recent reading — one article strip (duplicate Must-Read / Briefings / All Articles collapsed) */}
-      {sortedArticles.length > 0 && (
-        <section className="bg-[#0A0A0B] border-b border-[#27272A]">
-          <div className="container mx-auto px-4 max-w-7xl py-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-bold text-white tracking-wide section-heading-green">
-                Latest for players
-              </h2>
-              <Link to="/explore" className="flex items-center gap-1 text-xs font-mono text-[#39FF14]/70 hover:text-[#39FF14]">
-                All articles <ChevronRight className="h-3 w-3" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {sortedArticles.slice(0, 4).map((article, i) => (
-                <Link
-                  key={safeArticleId(article) || i}
-                  to={articleLink(article)}
-                  className="group flex items-start gap-3 p-4 rounded-lg border border-zinc-800 hover:border-zinc-700 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center shrink-0 text-xs text-zinc-500 group-hover:text-[#00F0FF] group-hover:bg-[#00F0FF]/10 transition-all">
-                    {i + 1}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors line-clamp-1">
-                      {article.title}
-                    </h3>
-                    <p className="text-xs text-zinc-600 line-clamp-1 mt-0.5">{article.excerpt}</p>
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-500 uppercase">
-                        {article.niche || 'Article'}
-                      </span>
-                      {article.author && (
-                        <span className="text-[10px] text-zinc-600">{article.author}</span>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Intelligence sidebar layout: main feed + sidebar widgets */}
+      {/* Feed + lean sidebar (one story list + essentials) */}
       <section className="bg-[#0A0A0B] border-b border-[#27272A] py-10">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-            {/* Main: P10 dense list feed */}
             <div className="lg:col-span-2 space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="font-display font-bold text-xl text-white">More Stories</h2>
@@ -398,24 +328,18 @@ export default function Index() {
                   {[1,2,3,4,5].map((i) => <Skeleton key={i} className="h-20 w-full" />)}
                 </div>
               ) : (
-                <DenseListFeed articles={sortedArticles.slice(6, 16)} />
+                <DenseListFeed articles={sortedArticles.slice(4, 14)} />
               )}
 
-              {/* P9 Live Wire */}
               <div className="pt-6 border-t border-[#27272A]">
                 <NewsFeed limit={6} title="Live Wire" showTitle />
               </div>
             </div>
 
-            {/* Sidebar: P14, P15, P16, P12, P13, search, trending, newsletter */}
             <aside className="space-y-5">
               <NexusGuardWidget />
               <ThreatIntelWidget articles={securityArticles} />
-              <SecurityAuditWidget />
-              <SecurityRankWidget />
-              <NexusTerminal />
 
-              {/* Search */}
               <div className="bg-[#16161A] border border-[#27272A] p-4 space-y-3">
                 <h3 className="font-mono text-xs text-zinc-600 uppercase tracking-wider flex items-center gap-2">
                   <Search className="h-3.5 w-3.5" /> Search
@@ -440,7 +364,6 @@ export default function Index() {
                 </nav>
               </div>
 
-              {/* Trending */}
               <div className="bg-[#16161A] border border-[#27272A] p-4 space-y-3">
                 <h3 className="font-mono text-xs text-zinc-600 uppercase tracking-wider flex items-center gap-2">
                   <TrendingUp className="h-3.5 w-3.5" /> Trending
@@ -457,7 +380,6 @@ export default function Index() {
                 </ul>
               </div>
 
-              {/* Newsletter */}
               <div className="bg-[#16161A] border border-[#27272A] p-4 space-y-2">
                 <h3 className="font-mono text-xs text-[#00F0FF] uppercase tracking-wider">Stay ahead</h3>
                 <p className="text-xs text-zinc-600">Player threat alerts and recovery tips — once a week.</p>

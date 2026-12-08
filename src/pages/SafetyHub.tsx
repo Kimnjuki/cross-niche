@@ -1,5 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import safetyData from '@/data/safety-verdicts.json';
@@ -26,6 +27,7 @@ export default function SafetyHub() {
       />
 
       <div className="container mx-auto px-4 py-12 max-w-5xl">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Is it safe?', href: '/safety' }]} />
         <div className="text-center mb-12">
           <h1 className="font-display font-bold text-4xl md:text-5xl mb-4 text-slate-900 dark:text-white">
             Is it safe?

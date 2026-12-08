@@ -31,8 +31,8 @@ const competitiveAdvantages: Feature[] = [
   // TIER 1: Competitive Moats
   {
     id: 'intelligence-graph',
-    title: 'Cross-Niche Intelligence Graph',
-    description: 'Interactive knowledge graph showing relationships between tech, security, and gaming domains with AI-powered connection discovery',
+    title: 'Player Threat Intelligence Graph',
+    description: 'Interactive knowledge graph linking player threats, platforms, and game security topics with AI-powered connection discovery',
     status: 'planned',
     priority: 'high',
     phase: 1,

@@ -1,5 +1,6 @@
 ﻿import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -53,6 +54,13 @@ export default function GamingSecurityHub() {
       />
 
       <article className="container mx-auto px-4 py-12 max-w-5xl">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Gaming Security', href: '/gaming' },
+            { label: 'Guides Hub', href: '/gaming/security' },
+          ]}
+        />
         <header className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-security/10 border border-security/20 text-sm mb-6">
             <Shield className="h-4 w-4 text-security" />
@@ -64,6 +72,11 @@ export default function GamingSecurityHub() {
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Protect your gaming accounts, privacy, and devices from hackers, scams, and malware.
             Covers Steam, PlayStation, Xbox, Epic Games, Discord, and more.
+          </p>
+          <p className="mt-4 text-sm">
+            <Link to="/pillar/gaming-security" className="text-security font-medium hover:underline">
+              Deep dive: gaming security pillar →
+            </Link>
           </p>
         </header>
 

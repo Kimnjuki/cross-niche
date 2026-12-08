@@ -13,6 +13,7 @@ import { SecurityToolsStrip } from '@/components/security/SecurityToolsStrip';
 import { GamingNewsletterSignup } from '@/components/gaming/GamingNewsletterSignup';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { getPageMetadata } from '@/lib/seo/pageMetadata';
 import { LandingPageTracker } from '@/components/analytics/LandingPageTracker';
 
@@ -62,6 +63,7 @@ export default function Gaming() {
         url={typeof window !== 'undefined' ? `${window.location.origin}/gaming` : '/gaming'}
       />
       <div className="container mx-auto px-4 py-12">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Gaming Security', href: '/gaming' }]} />
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
@@ -69,7 +71,7 @@ export default function Gaming() {
               <Gamepad2 className="h-8 w-8 text-white" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl text-gaming">Game Security</h1>
+              <h1 className="font-display font-bold text-4xl text-gaming">Gaming Security</h1>
               <p className="text-muted-foreground">Protect your game, your account, your data.</p>
             </div>
           </div>

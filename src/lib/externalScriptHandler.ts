@@ -3,6 +3,8 @@
  * Handles broken external JavaScript files gracefully
  */
 
+import { shouldReloadForChunkError } from '@/lib/chunkReload';
+
 /**
  * Load external script with error handling
  */
@@ -70,7 +72,7 @@ export function initExternalScriptErrorHandling() {
   // Handle promise rejections — specifically catch stale Vite chunk 404s
   // (e.g. "Failed to fetch dynamically imported module: .../assets/Article-XYZ.js")
   // This happens when the browser has cached the old index.html but assets were
-  // replaced by a new deploy. A single hard-reload fixes it.
+  // replaced by a new deploy. TTL-gated hard-reload fixes mid-rollout races.
   window.addEventListener('unhandledrejection', (event) => {
     const reason = event.reason;
     const isChunkLoadError =
@@ -81,13 +83,8 @@ export function initExternalScriptErrorHandling() {
         reason.message.includes('error loading dynamically imported module'));
 
     if (isChunkLoadError) {
-      // Prevent the error from surfacing in the console / error boundary
       event.preventDefault();
-      // Only reload once per session to avoid infinite loops
-      const RELOAD_KEY = '__gnx_chunk_reload__';
-      if (!sessionStorage.getItem(RELOAD_KEY)) {
-        sessionStorage.setItem(RELOAD_KEY, '1');
-        // Hard reload bypasses cache and fetches fresh index.html + assets
+      if (shouldReloadForChunkError()) {
         window.location.reload();
       }
       return;

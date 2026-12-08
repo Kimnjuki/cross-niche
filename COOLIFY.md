@@ -74,6 +74,14 @@ During Docker builds, `npm ci` may fail with `ECONNRESET` due to network issues.
 
 **Workaround**: None needed - fallback handles it automatically.
 
+## Clerk publishable key (build-time)
+
+Set **Build Time** `VITE_CLERK_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`)
+to a Clerk publishable key. Prefer **`pk_live_…`** for thegridnexus.com. There is
+no hardcoded key fallback in the image — missing env disables Clerk sign-in.
+
+After changing the key, deploy with **Force Rebuild**.
+
 ## Force Rebuild (required when nginx / shells do not update)
 
 Coolify tags production images by **Git commit SHA**. If an image for that SHA

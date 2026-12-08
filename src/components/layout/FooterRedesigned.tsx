@@ -37,6 +37,7 @@ const resourcesLinks = [
   { label: 'Guides', href: '/gaming/security', external: false },
   { label: 'Gaming security pillar', href: '/pillar/gaming-security', external: false },
   { label: 'AI threat pillar', href: '/pillar/ai-threat-intelligence', external: false },
+  { label: 'Zero Trust pillar', href: '/pillar/zero-trust-architecture', external: false },
   { label: 'Newsletter', href: '/newsletter', external: false },
   { label: 'RSS feed', href: '/feed.xml', external: true },
   { label: 'Sitemap', href: '/sitemap', external: false },

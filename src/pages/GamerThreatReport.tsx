@@ -1,5 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import threatData from '@/data/gamer-threats.json';
@@ -31,6 +32,7 @@ export default function GamerThreatReport() {
       />
 
       <div className="container mx-auto px-4 py-12 max-w-5xl">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Gamer Threat Report', href: '/threats' }]} />
         <div className="text-center mb-12">
           <h1 className="font-display font-bold text-4xl md:text-5xl mb-4 text-slate-900 dark:text-white">
             Gamer threat report — threats that affect players
