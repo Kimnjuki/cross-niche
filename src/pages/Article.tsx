@@ -607,7 +607,7 @@ export default function Article() {
                 Related Intelligence
               </h2>
               <p className="text-muted-foreground mb-8">
-                Discover connected coverage across tech, security, and gaming. Every article links to related content for deeper exploration.
+                Discover connected player-security coverage — grades, threats, recovery, and guides that help you act next.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 {relatedIntelligence

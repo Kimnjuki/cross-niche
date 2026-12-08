@@ -1,47 +1,78 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link, useParams } from 'react-router-dom';
 
-const PLATFORM_INFO: Record<string, { name: string; description: string; scenarios: string[] }> = {
+const SCENARIO_SLUGS = [
+  { slug: 'account-stolen', label: 'Account stolen' },
+  { slug: 'unauthorized-purchase', label: 'Unauthorized purchase' },
+  { slug: 'suspicious-session', label: 'Suspicious session' },
+  { slug: 'suspected-malware', label: 'Suspected malware' },
+  { slug: 'email-changed', label: 'Email changed' },
+  { slug: 'lost-authenticator', label: 'Lost authenticator' },
+  { slug: 'lost-linked-email', label: 'Lost linked email' },
+  { slug: 'scam-recovery-contact', label: 'Scam recovery contact' },
+] as const;
+
+const PLATFORM_INFO: Record<
+  string,
+  { name: string; description: string; supportUrl: string; supportLabel: string; gradeHref: string }
+> = {
   steam: {
     name: 'Steam',
     description: 'Recover a hacked Steam account with official Steam Guard and Steam Support links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://help.steampowered.com/',
+    supportLabel: 'Go to official Steam support',
+    gradeHref: '/games/steam',
   },
   discord: {
     name: 'Discord',
     description: 'Recover a hacked Discord account with official Discord support links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://support.discord.com/hc/en-us/articles/216679607',
+    supportLabel: 'Go to official Discord support',
+    gradeHref: '/games/discord',
   },
   xbox: {
     name: 'Xbox',
     description: 'Recover a hacked Xbox/Microsoft account with official account recovery links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://account.live.com/acsr',
+    supportLabel: 'Go to official Microsoft account recovery',
+    gradeHref: '/games/xbox',
   },
   playstation: {
     name: 'PlayStation',
     description: 'Recover a hacked PlayStation Network account with official PlayStation support links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://www.playstation.com/en-us/support/account/recover-account/',
+    supportLabel: 'Go to official PlayStation support',
+    gradeHref: '/games/playstation-network',
   },
   'epic-games': {
     name: 'Epic Games',
     description: 'Recover a hacked Epic Games account with official Epic support links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity',
+    supportLabel: 'Go to official Epic Games support',
+    gradeHref: '/games/fortnite',
   },
   ea: {
     name: 'EA',
     description: 'Recover a hacked EA account with official EA Help links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/',
+    supportLabel: 'Go to official EA Help',
+    gradeHref: '/games/apex-legends',
   },
   'riot-games': {
     name: 'Riot Games',
     description: 'Recover a hacked Riot Games account with official Riot support links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://recovery.riotgames.com/',
+    supportLabel: 'Go to official Riot recovery',
+    gradeHref: '/games/valorant',
   },
   nintendo: {
     name: 'Nintendo',
     description: 'Recover a hacked Nintendo Account with official Nintendo support links.',
-    scenarios: ['Account stolen', 'Unauthorized purchase', 'Suspicious session', 'Suspected malware', 'Email changed', 'Lost authenticator', 'Lost linked email', 'Scam recovery contact'],
+    supportUrl: 'https://accounts.nintendo.com/password/forgot',
+    supportLabel: 'Go to official Nintendo account recovery',
+    gradeHref: '/games/nintendo-switch-online',
   },
 };
 
@@ -88,10 +119,15 @@ export default function RecoveryPlatform() {
           <div className="border border-border rounded-xl p-6">
             <h3 className="font-bold text-lg mb-4">Common scenarios</h3>
             <ul className="space-y-3">
-              {info.scenarios.map((s, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <span className="text-tech">•</span>
-                  {s}
+              {SCENARIO_SLUGS.map((s) => (
+                <li key={s.slug}>
+                  <a
+                    href={`/recover/${platform}/${s.slug}`}
+                    className="flex items-start gap-2 text-sm text-tech hover:underline"
+                  >
+                    <span aria-hidden>•</span>
+                    {s.label} playbook →
+                  </a>
                 </li>
               ))}
             </ul>
@@ -108,16 +144,21 @@ export default function RecoveryPlatform() {
           </div>
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="https://support.steampowered.com/"
+            href={info.supportUrl}
             rel="noopener noreferrer"
             target="_blank"
             className="px-6 py-3 bg-tech text-white rounded-lg font-medium hover:bg-tech/90 transition-colors"
           >
-            Go to official Steam support →
+            {info.supportLabel} →
+          </a>
+          <a href={info.gradeHref} className="text-tech font-medium hover:underline">
+            {info.name} security grade →
           </a>
         </div>
+
+        <PlayerFunnelStrip current="/recover" />
       </div>
     </Layout>
   );

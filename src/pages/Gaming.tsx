@@ -71,7 +71,7 @@ export default function Gaming() {
               <Gamepad2 className="h-8 w-8 text-white" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl text-gaming">Gaming Security</h1>
+              <h1 className="font-display font-bold text-4xl text-gaming">{meta.h1}</h1>
               <p className="text-muted-foreground">Protect your game, your account, your data.</p>
             </div>
           </div>
@@ -84,15 +84,15 @@ export default function Gaming() {
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <Link to="/gaming/security" className="text-primary hover:underline">Gaming Security Hub</Link>
+            <a href="/games" className="text-primary hover:underline">Security Grades</a>
             <span className="text-muted-foreground">•</span>
-            <Link to="/security-score" className="text-primary hover:underline">Check Your Score</Link>
+            <a href="/threats" className="text-primary hover:underline">Threat Report</a>
             <span className="text-muted-foreground">•</span>
-            <Link to="/breach-sim" className="text-primary hover:underline">Breach Simulator</Link>
+            <a href="/recover" className="text-primary hover:underline">Account Recovery</a>
+            <span className="text-muted-foreground">•</span>
+            <a href="/safety" className="text-primary hover:underline">Is it safe?</a>
             <span className="text-muted-foreground">•</span>
             <Link to="/gaming/security" className="text-primary hover:underline font-medium">Security Guides</Link>
-            <span className="text-muted-foreground">•</span>
-            <Link to="/blog" className="text-primary hover:underline">All Articles</Link>
           </div>
         </div>
 
@@ -160,7 +160,7 @@ export default function Gaming() {
                 <Badge variant="destructive">Below 50: Poor</Badge>
               </div>
               <Link 
-                to="/security-score" 
+                to="/methodology" 
                 className="inline-flex items-center gap-1 text-sm text-gaming hover:underline mt-4"
               >
                 <Info className="h-4 w-4" />

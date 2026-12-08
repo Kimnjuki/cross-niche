@@ -57,7 +57,7 @@ export default function Explore() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <Archive className="h-8 w-8 text-muted-foreground" />
-            <h1 className="font-display font-bold text-3xl md:text-4xl">Explore</h1>
+            <h1 className="font-display font-bold text-3xl md:text-4xl">{meta.h1}</h1>
           </div>
           <p className="text-muted-foreground text-lg max-w-2xl">
             Every published article in one place — grades, threats, recovery, and player-security guides.

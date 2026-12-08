@@ -142,6 +142,54 @@ export const ROUTE_METADATA = [
     changefreq: 'weekly',
     priority: 0.95,
   },
+  {
+    path: '/games',
+    title: 'Game & Platform Security Grades | The Grid Nexus',
+    description:
+      'Document-based security grades for Steam, Discord, Fortnite, Valorant, consoles and more — MFA, breach history, and what to harden next.',
+    h1: 'Security grades for games and platforms',
+    intro:
+      'Plain-language security grades based on published MFA options, breach history, and documented protections. Not a live scan — use them to decide what to harden before you play.',
+    links: CORE_HUBS,
+    changefreq: 'weekly',
+    priority: 0.95,
+  },
+  {
+    path: '/platforms',
+    title: 'Platform Security Hubs | The Grid Nexus',
+    description:
+      'Steam, Discord, Xbox, PlayStation, Epic, EA, Riot and Nintendo security hubs — hardening checklists and official recovery links.',
+    h1: 'Platform security hubs',
+    intro:
+      'One hub per storefront and launcher: what MFA options exist, common takeover paths, and the official recovery flow when something goes wrong.',
+    links: [
+      { href: '/platforms/steam/security', label: 'Steam' },
+      { href: '/platforms/discord/security', label: 'Discord' },
+      { href: '/platforms/xbox/security', label: 'Xbox' },
+      { href: '/platforms/playstation/security', label: 'PlayStation' },
+      { href: '/games', label: 'Security grades' },
+      { href: '/recover', label: 'Account recovery' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
+  {
+    path: '/safety',
+    title: 'Is It Safe? Gamer Safety Console | The Grid Nexus',
+    description:
+      'Evidence-based safety verdicts for mod sites, key resellers, skin traders, free cheats, and common gaming scam categories.',
+    h1: 'Check gaming safety. Act in minutes.',
+    intro:
+      'Category-level verdicts for the downloads, trades, and services gamers get asked about most. Not a live scan of your device — triage first, then recover or harden.',
+    links: [
+      { href: '/recover', label: 'Account recovery' },
+      { href: '/tools/scam-check', label: 'Scam Checker' },
+      { href: '/games', label: 'Security grades' },
+      { href: '/threats', label: 'Threat report' },
+    ],
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
   // /gamer-threat-report → 301 /threats (nginx + App.tsx). Shell lives on canonical.
   {
     path: '/threats',
@@ -161,17 +209,17 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/news',
-    title: 'Breaking Tech & Security News | The Grid Nexus',
+    title: 'Live Wire — Player Security Headlines | The Grid Nexus',
     description:
-      'Breaking technology, cybersecurity and gaming news as it happens: incidents, launches, breaches and policy moves, reported and timestamped by our newsroom.',
-    h1: 'Breaking news',
+      'Breaking headlines that affect gamers: account takeovers, platform breaches, anti-cheat changes, and hardware security news.',
+    h1: 'Live Wire',
     intro:
-      'A running record of what changed today across technology, security and gaming. Developing stories carry timestamps and corrections rather than being silently rewritten after publication.',
+      'Player-security headlines as they break — account takeovers, platform breaches, anti-cheat changes, and the threats that hit gamers first. Developing stories carry timestamps and corrections.',
     links: [
-      { href: '/live-updates', label: 'Live updates' },
-      { href: '/security', label: 'Security news' },
-      { href: '/tech', label: 'Technology news' },
-      { href: '/blog', label: 'Long-form features' },
+      { href: '/threats', label: 'Threat report' },
+      { href: '/games', label: 'Security grades' },
+      { href: '/recover', label: 'Account recovery' },
+      { href: '/blog', label: 'Features & deep dives' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -259,7 +307,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/tech', label: 'Technology desk' },
       { href: '/ai-pulse', label: 'AI Pulse' },
-      { href: '/news', label: 'Breaking news' },
+      { href: '/news', label: 'Live Wire' },
     ],
     changefreq: 'daily',
     priority: 0.7,
@@ -301,7 +349,7 @@ export const ROUTE_METADATA = [
     intro:
       'Newest first and never back-dated. When an early report turns out wrong we say so in the timeline instead of deleting the entry and pretending it never ran.',
     links: [
-      { href: '/news', label: 'Breaking news' },
+      { href: '/news', label: 'Live Wire' },
       { href: '/live-threat-dashboard', label: 'Live threat dashboard' },
     ],
     changefreq: 'daily',
@@ -389,10 +437,10 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/gaming/security',
-    title: 'Gaming Security Guides for Players | The Grid Nexus',
+    title: 'Gaming Security Guides & Tutorials | The Grid Nexus',
     description:
-      'Practical gaming security guides for Steam, PlayStation, Xbox, Nintendo and Discord — lock accounts down, spot scams, and recover safely with clear checklists.',
-    h1: 'Gaming security guides and essentials',
+      'Comprehensive security guides for gamers: account protection, anti-cheat, network security, and privacy best practices for PC, console, and mobile.',
+    h1: 'Gaming Security Guides and Essentials',
     intro:
       'Platform-by-platform hardening and essentials in one hub: authenticator apps over SMS, recovery codes stored offline, session revocation, phishing warnings, and the four changes that stop most account thefts. Each guide states which platform version it was written against.',
     links: [
@@ -406,10 +454,10 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/tools',
-    title: 'Free Gaming Security Tools | The Grid Nexus',
+    title: 'Free Gaming Security Tools Catalog | The Grid Nexus',
     description:
-      'Free browser-based gaming security tools: account checkup, Steam scanner, IOC lookup and scam triage. No account required, nothing stored.',
-    h1: 'Free gaming security tools',
+      'Free gaming security tools: Anti-Cheat Compatibility Matrix, Scam Checker, Gaming Security Checkup, Steam Scanner, and more. Protect your accounts in minutes.',
+    h1: 'Gaming Security Tools Catalog',
     intro:
       'Interactive utilities that run in your browser: score your account hygiene, audit a Steam profile, triage a suspicious link, or look up an indicator. No sign-up and no data retention.',
     links: [
@@ -467,7 +515,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/recover', label: 'All recovery guides' },
       { href: '/platforms/xbox/security', label: 'Xbox security hub' },
-      { href: '/games/playstation-network', label: 'PlayStation security grade' },
+      { href: '/games/xbox', label: 'Xbox security grade' },
     ],
     changefreq: 'weekly',
     priority: 0.9,
@@ -688,7 +736,7 @@ export const ROUTE_METADATA = [
     intro:
       'What changed, why it matters and what to do about it — in a brief you can read in three minutes. We link to sources and never sell your address.',
     links: [
-      { href: '/news', label: 'Breaking news' },
+      { href: '/news', label: 'Live Wire' },
       { href: '/pulse/nexus-pulse', label: 'Nexus Pulse brief' },
       { href: '/privacy', label: 'Privacy policy' },
     ],
@@ -865,7 +913,7 @@ ROUTE_METADATA.push(
       'One page, newest first, covering only what moved: exploited vulnerabilities, model releases, platform policy changes and the gaming security incidents worth knowing about. Past briefs stay online, so you can trace how a story developed from first report to resolution.',
     links: [
       { href: '/ai-pulse', label: 'AI Pulse' },
-      { href: '/news', label: 'Breaking news' },
+      { href: '/news', label: 'Live Wire' },
       { href: '/live-updates', label: 'Live updates' },
     ],
     changefreq: 'daily',
@@ -941,7 +989,7 @@ ROUTE_METADATA.push(
       'Audio versions of our reporting plus original interviews, with full transcripts published alongside so the content stays searchable and quotable. Episodes are indexed by topic, so you can jump straight to the segment on the vulnerability you are chasing.',
     links: [
       { href: '/videos', label: 'Video coverage' },
-      { href: '/news', label: 'Breaking news' },
+      { href: '/news', label: 'Live Wire' },
       { href: '/pulse/nexus-pulse', label: 'Nexus Pulse brief' },
     ],
     changefreq: 'weekly',

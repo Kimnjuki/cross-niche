@@ -187,7 +187,7 @@ export default function ToolsHub() {
               <Shield className="h-8 w-8 text-security" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl">Free gaming security tools</h1>
+              <h1 className="font-display font-bold text-4xl">Gaming Security Tools Catalog</h1>
               <p className="text-muted-foreground text-sm mt-1">
                 Check your accounts, triage a suspicious link, and get plain-language answers
               </p>

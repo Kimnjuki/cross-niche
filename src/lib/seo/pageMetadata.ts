@@ -79,14 +79,16 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Methodology and evidence standards',
   },
   '/startups': {
-    title: 'Startup News & Funding Rounds 2026 | The Grid Nexus', // 53 chars
-    description: 'Latest startup funding rounds, acquisitions, and venture capital moves across tech, cybersecurity, and gaming sectors. Startup intelligence from The Grid Nexus.',
-    h1: 'Startup News & Funding',
+    title: 'Gaming Security Startup Watch 2026 | The Grid Nexus',
+    description:
+      'Funding and product moves from startups building account protection, anti-cheat, and player-safety tools — tracked for gamers.',
+    h1: 'Gaming security startup watch',
   },
   '/reviews': {
-    title: 'Tech & Gaming Reviews 2026 | The Grid Nexus',          // 48 chars
-    description: 'Expert reviews of technology products, video games, and security tools. Honest, in-depth evaluations with clear verdicts from The Grid Nexus reviewers.',
-    h1: 'Product & Game Reviews',
+    title: 'Security Tool & Game Reviews | The Grid Nexus',
+    description:
+      'Hands-on reviews of password managers, authenticators, VPNs for gaming, and titles we grade for account security.',
+    h1: 'Security tool and game reviews',
   },
 
   // ── Guides & learning ────────────────────────────────────────────────

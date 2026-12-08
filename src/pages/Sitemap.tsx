@@ -42,7 +42,7 @@ export default function Sitemap() {
         noindex={true}
       />
       <div className="container mx-auto px-4 py-12">
-        <h1 className="font-display font-bold text-4xl mb-4">Sitemap</h1>
+        <h1 className="font-display font-bold text-4xl mb-4">{meta.h1}</h1>
         <p className="text-muted-foreground mb-6">
           Complete index of all content on The Grid Nexus. For crawlers and search engines, use the XML sitemap:{' '}
           <a href="/sitemap.xml" className="text-primary hover:underline">/sitemap.xml</a>

@@ -1,2 +1,2 @@
-﻿bust=2026-12-08-option-a-final-polish
+﻿bust=2026-12-09-option-a-hub-funnel-sync
 purpose=coolify-force-rebuild-marker

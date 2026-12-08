@@ -30,7 +30,7 @@ export default function SafetyHub() {
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Is it safe?', href: '/safety' }]} />
         <div className="text-center mb-12">
           <h1 className="font-display font-bold text-4xl md:text-5xl mb-4 text-slate-900 dark:text-white">
-            Is it safe?
+            Check gaming safety. Act in minutes.
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Category-level verdicts for the downloads, trades, and services gamers get asked about most. Not a live scan of your device.
@@ -38,13 +38,13 @@ export default function SafetyHub() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-          <Link
-            to="/recover"
+          <a
+            href="/recover"
             className="p-5 rounded-xl border border-red-500/30 bg-red-500/5 hover:border-red-500/50 transition-colors"
           >
             <h2 className="font-bold text-white mb-1">My account may be hacked</h2>
             <p className="text-sm text-muted-foreground">Recover it platform by platform before the attacker locks you out.</p>
-          </Link>
+          </a>
           <Link
             to="/tools/scam-check"
             className="p-5 rounded-xl border border-amber-500/30 bg-amber-500/5 hover:border-amber-500/50 transition-colors"

@@ -42,12 +42,12 @@ export default function RecoveryHub() {
             <div key={p.slug} className="border border-border rounded-xl p-6 hover:border-tech/50 transition-all group">
               <h3 className="font-bold text-lg mb-2">{p.name} account recovery</h3>
               <p className="text-muted-foreground text-sm mb-4">{p.description}</p>
-              <Link
-                to={`/recover/${p.slug}`}
+              <a
+                href={`/recover/${p.slug}`}
                 className="flex items-center gap-1 text-tech font-medium hover:text-tech/90 transition-colors"
               >
                 View guide <span className="text-sm">→</span>
-              </Link>
+              </a>
             </div>
           ))}
         </div>

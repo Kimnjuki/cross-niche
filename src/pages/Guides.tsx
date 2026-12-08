@@ -93,7 +93,7 @@ export default function Guides() {
           },
           {
             question: 'Are these guides based on real search queries?',
-            answer: 'Yes! All guides are based on the most searched questions and queries in tech, security, and gaming. We solve real problems people search for daily.',
+            answer: 'Yes! All guides are based on the most searched player-security questions — account protection, scams, PC hardening, and recovery. We solve problems gamers search for daily.',
           },
           {
             question: 'How often are guides updated?',

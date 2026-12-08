@@ -311,7 +311,7 @@ const Roadmap = () => {
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold mb-4">Technology Roadmap 2026-2030</h1>
             <p className="text-xl text-muted-foreground mb-4">
-              Building The Grid Nexus - A category-defining intelligence platform
+              Building The Grid Nexus — the trust layer for gamers
             </p>
             <div className="prose prose-lg max-w-3xl mx-auto text-left">
               <p className="text-muted-foreground mb-4">

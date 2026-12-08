@@ -46,8 +46,8 @@ export default function GamingSecurityHub() {
   return (
     <Layout>
       <SEOHead
-        title="Gaming Security Hub: Protect Your Gaming Accounts & Privacy"
-        description="The ultimate gaming security resource. Learn how to secure Steam, PlayStation, Xbox, Discord, and Epic accounts, avoid scams, and harden your gaming PC against malware."
+        title="Gaming Security Guides & Tutorials | The Grid Nexus"
+        description="Comprehensive security guides for gamers: account protection, anti-cheat, network security, and privacy best practices for PC, console, and mobile."
         keywords={['gaming security', 'gaming account protection', 'steam security', 'xbox security', 'gaming privacy', 'gaming scams', 'account takeover', '2FA', 'gaming malware']}
         canonical="https://thegridnexus.com/gaming/security"
         type="website"
@@ -67,7 +67,7 @@ export default function GamingSecurityHub() {
             <span className="text-security font-medium">Cornerstone Content</span>
           </div>
           <h1 className="font-display font-bold text-4xl md:text-5xl mb-6 text-foreground">
-            Gaming Security Hub
+            Gaming Security Guides and Essentials
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Protect your gaming accounts, privacy, and devices from hackers, scams, and malware.

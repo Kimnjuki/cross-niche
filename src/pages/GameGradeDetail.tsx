@@ -1,5 +1,6 @@
 ﻿import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { useParams, Link } from 'react-router-dom';
 
 const GAME_DETAILS: Record<string, { name: string; grade: string; description: string; platforms: string[]; verdict: string }> = {
@@ -213,6 +214,8 @@ export default function GameGradeDetail() {
             This security grade is document-based guidance based on published information about two-factor authentication support, breach history, and documented protections. It is not a safety certification, not a live scan of your device or account, and does not guarantee that your account cannot be compromised. Always follow official platform guidance and practice good security hygiene.
           </p>
         </div>
+
+        <PlayerFunnelStrip current="/games" />
       </div>
     </Layout>
   );
