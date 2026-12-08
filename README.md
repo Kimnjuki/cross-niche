@@ -1,8 +1,8 @@
-# The Grid Nexus - Cross-Niche Intelligence Platform
+# The Grid Nexus — Trust Layer for Gamers
 
 **Live URL**: https://thegridnexus.com
 
-A comprehensive intelligence platform covering technology, cybersecurity, and gaming with real-time content aggregation, user authentication, and bookmarking features.
+Gaming security for players: security grades, scam verdicts, account recovery guides, threat reports, and free tools. Plain-language guidance with cited sources — never asks for passwords.
 
 ## Key links
 

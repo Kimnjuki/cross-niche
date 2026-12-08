@@ -1,2 +1,2 @@
-﻿bust=2026-12-08-option-a-seo-cleanup
+﻿bust=2026-12-08-option-a-shell-polish
 purpose=coolify-force-rebuild-marker

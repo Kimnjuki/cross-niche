@@ -47,14 +47,14 @@ async function createServer() {
           <div id="root">
             <div class="loading-container">
               <div class="loading-spinner"></div>
-              <p>Loading GridNexus...</p>
+              <p>Loading The Grid Nexus...</p>
             </div>
           </div>
         `)
         .replace(`<!--app-head-->`, `
-          <meta name="description" content="GridNexus - Tech, Security & Gaming Intelligence">
+          <meta name="description" content="The Grid Nexus is the trust layer for gamers — security grades, scam verdicts, account recovery, and threat reports.">
           <meta name="robots" content="index, follow">
-          <title>GridNexus - Tech, Security & Gaming Intelligence</title>
+          <title>Gaming Security for Players | The Grid Nexus</title>
         `);
 
       // 3. Send the rendered HTML back

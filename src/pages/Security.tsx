@@ -44,8 +44,8 @@ export default function Security() {
               <Shield className="h-8 w-8 text-white" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl text-security">Security</h1>
-              <p className="text-muted-foreground">Gaming Security Intelligence</p>
+              <h1 className="font-display font-bold text-4xl text-security">Gamer threat intelligence</h1>
+              <p className="text-muted-foreground">Threats that actually hit players</p>
             </div>
           </div>
           <div className="prose prose-lg max-w-2xl">

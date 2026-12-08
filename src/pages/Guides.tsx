@@ -102,7 +102,7 @@ export default function Guides() {
         ]}
       />
       <div className="container mx-auto px-4 py-12">
-        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'How-To Guides', href: '/guides' }]} />
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'How-to guides for players', href: '/guides' }]} />
         {/* Hero Section */}
         <div className="mb-12 text-center">
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -111,7 +111,7 @@ export default function Guides() {
             </div>
           </div>
           <h1 className="font-display font-bold text-5xl mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            How-To Guides
+            How-to guides for players
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-6">
             Step-by-step fixes for performance, security, and gaming — plus the player trust hub for account protection.
