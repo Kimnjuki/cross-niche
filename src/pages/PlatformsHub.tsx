@@ -1,5 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import platformData from '@/data/platform-security.json';
 
@@ -53,6 +54,8 @@ export default function PlatformsHub() {
           <Link to="/tools/scam-check" className="text-tech hover:underline">Scam checker</Link>
           <Link to="/tools/gaming-security-checkup" className="text-tech hover:underline">Security checkup</Link>
         </div>
+
+        <PlayerFunnelStrip current="/platforms" />
       </div>
     </Layout>
   );

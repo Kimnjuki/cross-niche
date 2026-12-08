@@ -1012,20 +1012,19 @@ ROUTE_METADATA.push(
   },
   {
     path: '/about',
-    title: 'About The Grid Nexus | Technology, Security & Gaming',
+    title: 'About The Grid Nexus | Gaming Security for Players',
     description:
-      'Who publishes The Grid Nexus, how the editorial team works, and the standards we apply to sourcing, corrections and advertising across three desks.',
+      'The Grid Nexus is the trust layer for gamers — who publishes it, how we verify claims, and the standards behind safety verdicts, recovery guides and security grades.',
     h1: 'About The Grid Nexus',
     intro:
-      'The Grid Nexus publishes technology, cybersecurity and gaming intelligence with named authors, cited sources and a public corrections policy. This page explains who we are and how the work is produced.',
+      'The Grid Nexus helps players answer "is this safe, and what do I do right now?" with cited safety verdicts, account-recovery guides, per-game security grades and free checkup tools. This page explains who publishes the work and how claims are verified.',
     links: [
+      { href: '/safety', label: 'Is it safe?' },
+      { href: '/recover', label: 'Account recovery' },
+      { href: '/games', label: 'Security grades' },
       { href: '/editorial', label: 'Editorial policy' },
-      { href: '/quality-guidelines', label: 'Quality guidelines' },
+      { href: '/methodology', label: 'Methodology' },
       { href: '/contact', label: 'Contact us' },
-      { href: '/roadmap', label: 'Product roadmap' },
-      { href: '/nexus-studio', label: 'Publish with us' },
-      { href: '/mobile', label: 'Mobile app' },
-      { href: '/author', label: 'Authors' },
     ],
     changefreq: 'monthly',
     priority: 0.5,

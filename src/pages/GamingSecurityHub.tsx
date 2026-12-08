@@ -1,5 +1,6 @@
 ﻿import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -171,47 +172,7 @@ export default function GamingSecurityHub() {
           </Button>
         </section>
 
-        {/* Next steps strip */}
-        <section className="mt-12 border border-border rounded-xl p-6">
-          <h2 className="font-display font-bold text-xl mb-4">Next Steps</h2>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              to="/safety"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-security/10 border border-security/20 text-sm font-medium text-security hover:bg-security/20 transition-colors"
-            >
-              <Shield className="h-4 w-4" />
-              Safety Verdicts
-            </Link>
-            <Link
-              to="/recover"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-security/10 border border-security/20 text-sm font-medium text-security hover:bg-security/20 transition-colors"
-            >
-              <Lock className="h-4 w-4" />
-              Account Recovery
-            </Link>
-            <Link
-              to="/games"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-security/10 border border-security/20 text-sm font-medium text-security hover:bg-security/20 transition-colors"
-            >
-              <Shield className="h-4 w-4" />
-              Security Grades
-            </Link>
-            <Link
-              to="/threats"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-security/10 border border-security/20 text-sm font-medium text-security hover:bg-security/20 transition-colors"
-            >
-              <AlertTriangle className="h-4 w-4" />
-              Player Threat Intel
-            </Link>
-            <Link
-              to="/tools/gaming-security-checkup"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-security/10 border border-security/20 text-sm font-medium text-security hover:bg-security/20 transition-colors"
-            >
-              <Smartphone className="h-4 w-4" />
-              Security Checkup Tool
-            </Link>
-          </div>
-        </section>
+        <PlayerFunnelStrip current="/gaming/security" title="Next steps" />
       </article>
     </Layout>
   );

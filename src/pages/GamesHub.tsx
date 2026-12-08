@@ -1,5 +1,6 @@
 ﻿import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 
 const GAMES = [
@@ -131,6 +132,8 @@ export default function GamesHub() {
             See our <Link to="/methodology" className="text-tech hover:underline">methodology</Link> for full details.
           </p>
         </div>
+
+        <PlayerFunnelStrip current="/games" />
       </div>
     </Layout>
   );

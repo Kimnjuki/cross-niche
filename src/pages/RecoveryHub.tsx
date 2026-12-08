@@ -1,5 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 
 const PLATFORMS = [
@@ -64,6 +65,8 @@ export default function RecoveryHub() {
             Run the gaming security checkup →
           </Link>
         </div>
+
+        <PlayerFunnelStrip current="/recover" />
       </div>
     </Layout>
   );

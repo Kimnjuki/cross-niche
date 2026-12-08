@@ -17,6 +17,7 @@ const coverageLinks = [
 ];
 
 const toolsLinks = [
+  { label: 'Tool catalog', href: '/tools', badge: null },
   { label: 'Anti-Cheat Matrix', href: '/tools/anti-cheat-matrix', badge: 'New' },
   { label: 'Scam Checker', href: '/tools/scam-check', badge: null },
   { label: 'Security Checkup', href: '/tools/gaming-security-checkup', badge: null },
@@ -32,10 +33,13 @@ const companyLinks = [
 ];
 
 const resourcesLinks = [
+  { label: 'All tools', href: '/tools', external: false },
+  { label: 'Guides', href: '/gaming/security', external: false },
+  { label: 'Gaming security pillar', href: '/pillar/gaming-security', external: false },
+  { label: 'AI threat pillar', href: '/pillar/ai-threat-intelligence', external: false },
   { label: 'Newsletter', href: '/newsletter', external: false },
   { label: 'RSS feed', href: '/feed.xml', external: true },
   { label: 'Sitemap', href: '/sitemap', external: false },
-  { label: 'Guides', href: '/gaming/security', external: false },
 ];
 
 const socialLinks = [

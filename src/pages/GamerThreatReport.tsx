@@ -1,5 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import threatData from '@/data/gamer-threats.json';
 
@@ -119,6 +120,8 @@ export default function GamerThreatReport() {
             Account recovery →
           </Link>
         </div>
+
+        <PlayerFunnelStrip current="/threats" />
       </div>
     </Layout>
   );

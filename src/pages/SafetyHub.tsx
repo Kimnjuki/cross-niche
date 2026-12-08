@@ -1,5 +1,6 @@
 import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link } from 'react-router-dom';
 import safetyData from '@/data/safety-verdicts.json';
 
@@ -70,6 +71,8 @@ export default function SafetyHub() {
             </a>
           ))}
         </div>
+
+        <PlayerFunnelStrip current="/safety" />
       </div>
     </Layout>
   );

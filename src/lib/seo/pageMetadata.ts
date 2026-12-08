@@ -201,8 +201,8 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
 
   // ── Company / legal ───────────────────────────────────────────────────
   '/about': {
-    title: 'About The Grid Nexus | Our Mission & Team',            // 47 chars
-    description: 'Learn about The Grid Nexus: our editorial mission, newsroom team, coverage standards, and commitment to accurate technology, security, and gaming journalism.',
+    title: 'About The Grid Nexus | Gaming Security for Players',  // 55 chars
+    description: 'The Grid Nexus is the trust layer for gamers — who publishes it, how we verify claims, and the standards behind safety verdicts, recovery guides and grades.',
     h1: 'About The Grid Nexus',
   },
   '/contact': {
