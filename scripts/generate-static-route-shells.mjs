@@ -138,7 +138,7 @@ function buildRouteJsonLd(route, canonical) {
       publisher: { '@id': `${BASE_URL}/#organization` },
       potentialAction: {
         '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}/topics?q={search_term_string}` },
+        target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}/explore?q={search_term_string}` },
         'query-input': 'required name=search_term_string',
       },
       inLanguage: 'en-US',

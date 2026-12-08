@@ -1,2 +1,2 @@
-﻿bust=2026-12-09-option-a-hub-funnel-sync
+﻿bust=2026-12-09-option-a-origin-verify
 purpose=coolify-force-rebuild-marker
