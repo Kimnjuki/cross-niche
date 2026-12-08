@@ -8,13 +8,16 @@ export function HeroCommandCenter() {
       <div className="container mx-auto px-4 max-w-7xl py-14 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
-          {/* LEFT: positioning block */}
+          {/* LEFT: brand + positioning */}
           <div className="space-y-6">
+            <p className="font-display font-extrabold text-3xl md:text-4xl tracking-tight text-white">
+              The Grid Nexus
+            </p>
             <span className="font-mono text-xs tracking-widest text-[#00F0FF] uppercase">
               Gaming Security for Players
             </span>
 
-            <h1 className="font-display font-extrabold text-4xl md:text-5xl leading-[1.1] tracking-tight text-white">
+            <h1 className="font-display font-bold text-2xl md:text-3xl leading-[1.15] tracking-tight text-white">
               Play safer.{' '}
               <span className="gradient-nexus-intelligence">
                 Protect your accounts

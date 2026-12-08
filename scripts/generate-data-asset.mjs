@@ -254,7 +254,7 @@ function main() {
       url: `${BASE_URL}/data`,
       license: 'https://creativecommons.org/licenses/by/4.0/',
       apis: [
-        { name: 'Game Security Grades', url: `${BASE_URL}/data/games.json`, format: 'application/json' },
+        { name: 'Security Grades', url: `${BASE_URL}/data/games.json`, format: 'application/json' },
         { name: 'Platform Security', url: `${BASE_URL}/data/platforms.json`, format: 'application/json' },
         { name: 'Safety Verdicts', url: `${BASE_URL}/data/safety-verdicts.json`, format: 'application/json' },
         { name: 'Recovery Playbooks', url: `${BASE_URL}/data/recovery-playbooks.json`, format: 'application/json' },

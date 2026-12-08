@@ -228,7 +228,7 @@ function generateDetail(game) {
 
 function generateIndex(games) {
   const url = `${BASE_URL}/games`;
-  const title = `Game Security Grades for Steam and Discord | ${SITE_NAME}`;
+  const title = `Security Grades for Steam and Discord | ${SITE_NAME}`;
   const description = 'Security grades for Steam, Discord, Fortnite, Minecraft, Roblox and Valorant. Documented controls and breach history, not a safety certification.';
 
   const rows = games
@@ -245,7 +245,7 @@ function generateIndex(games) {
 
   const body = `
     <article>
-      <h1 style="font-size:2rem;margin:0 0 0.5rem">Game Security Grades</h1>
+      <h1 style="font-size:2rem;margin:0 0 0.5rem">Security Grades</h1>
       <p style="color:#e2e8f0;max-width:60ch">How safe are the games and platforms you play on? These grades are initial assessments based on documented two-factor-authentication support and known account-takeover or breach history.</p>
       <table style="width:100%;border-collapse:collapse;margin-top:1.5rem">
         <thead><tr style="text-align:left;color:#94a3b8;border-bottom:1px solid rgba(148,163,184,0.3)">
@@ -261,7 +261,7 @@ function generateIndex(games) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Game Security Grades',
+    name: 'Security Grades',
     itemListElement: games.map((g, i) => ({
       '@type': 'ListItem',
       position: i + 1,

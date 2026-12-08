@@ -42,13 +42,13 @@ export function generateOrganizationSchema() {
       availableLanguage: ['English'],
     },
     description:
-      'Gaming cybersecurity intelligence hub — protecting gamers and analyzing threats where gaming meets security. Expert analysis, interactive tools, and comprehensive security guides.',
+      'The Grid Nexus is the trust layer for gamers — security grades, scam verdicts, account recovery guides, and player threat reports with interactive tools.',
     knowsAbout: [
-      'Gaming Cybersecurity',
-      'Threat Intelligence',
-      'Game Security',
-      'Cybersecurity News',
-      'Tech Innovation',
+      'Gaming Security',
+      'Account Recovery',
+      'Player Threat Intelligence',
+      'Gaming Scam Prevention',
+      'Anti-Cheat Compatibility',
       'Online Gaming Safety',
     ],
     foundingDate: '2024',
@@ -70,7 +70,7 @@ export function generateWebSiteSchema() {
     url: BASE_URL,
     name: 'The Grid Nexus',
     description:
-      'Your security intelligence hub for the gaming and tech world. We protect gamers, secure systems, and analyze threats where gaming meets cybersecurity.',
+      'The trust layer for gamers — protect accounts, check if downloads are safe, recover hacked logins, and track threats that actually hit players.',
     publisher: { '@id': `${BASE_URL}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',

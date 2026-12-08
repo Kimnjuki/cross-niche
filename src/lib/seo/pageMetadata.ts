@@ -24,9 +24,10 @@ interface PageMeta {
 export const PAGE_METADATA: Record<string, PageMeta> = {
   // ── Homepage ──────────────────────────────────────────────────────────
   '/': {
-    title: 'Gaming Security Intelligence for Players | The Grid Nexus',        // 55 chars
-    description: 'Protect gaming accounts, PCs, and identity with security checkups, threat explainers, and tested guides. Practical gaming-security intelligence from The Grid Nexus.',
-    h1: 'Gaming security intelligence for players, parents, and competitive teams.',
+    title: 'Gaming Security for Players | The Grid Nexus',
+    description:
+      'The Grid Nexus is the trust layer for gamers — security grades, scam verdicts, account recovery, and threat reports built for players.',
+    h1: 'Gaming security for players — protect your accounts, games and devices',
   },
 
   // ── Content categories ────────────────────────────────────────────────
@@ -36,9 +37,10 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Technology News & Innovation',
   },
   '/security': {
-    title: 'Cybersecurity News & Intelligence 2026 | The Grid Nexus', // 58 chars
-    description: 'Real-time cybersecurity news: zero-day CVEs, data breaches, ransomware alerts, and threat actor intelligence. Expert security analysis from The Grid Nexus.',
-    h1: 'Cybersecurity & Threat Intelligence',
+    title: 'Gamer Threat Intelligence | The Grid Nexus',
+    description:
+      'Threats that hit players: actively exploited CVEs, account-takeover patterns, and platform risks — explained in plain language for gamers.',
+    h1: 'Gamer threat intelligence',
   },
   '/gaming': {
     title: 'Gaming Security for Players 2026 | The Grid Nexus',     // 53 chars
@@ -315,7 +317,7 @@ export function getPageMetadata(
   return (
     PAGE_METADATA[base] ?? {
       title:       SITE_NAME,
-      description: 'Tech, Security & Gaming Intelligence from The Grid Nexus.',
+      description: 'The trust layer for gamers — security grades, recovery guides, and player threat intel from The Grid Nexus.',
       h1:          SITE_NAME,
     }
   );

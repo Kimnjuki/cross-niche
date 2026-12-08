@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BookOpen, Search, ExternalLink, Clock, Zap, Shield, Gamepad2, TrendingUp, Lightbulb, CheckCircle2, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { getPageMetadata } from '@/lib/seo/pageMetadata';
 import { Link } from 'react-router-dom';
 import { howToGuides, getGuidesByCategory, searchGuides, type HowToGuide } from '@/data/howToGuides';
@@ -100,6 +102,7 @@ export default function Guides() {
         ]}
       />
       <div className="container mx-auto px-4 py-12">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'How-To Guides', href: '/guides' }]} />
         {/* Hero Section */}
         <div className="mb-12 text-center">
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -111,18 +114,33 @@ export default function Guides() {
             How-To Guides
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-6">
-            Solve the most searched questions in tech, security, and gaming with unique tricks and modern solutions
+            Step-by-step fixes for performance, security, and gaming — plus the player trust hub for account protection.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
-            <Link to="/tech" className="text-primary hover:underline">Tech News</Link>
-            <span className="text-muted-foreground">•</span>
-            <Link to="/security" className="text-primary hover:underline">Cybersecurity</Link>
+            <Link to="/gaming/security" className="text-primary hover:underline font-medium">Gaming Security Hub</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/gaming" className="text-primary hover:underline">Gaming Security</Link>
+            <span className="text-muted-foreground">•</span>
+            <Link to="/threats" className="text-primary hover:underline">Threat Report</Link>
             <span className="text-muted-foreground">•</span>
             <Link to="/topics" className="text-primary hover:underline">All Topics</Link>
           </div>
         </div>
+
+        <Alert className="mb-8 border-security/20 bg-security/5">
+          <Shield className="h-4 w-4" />
+          <AlertTitle>Looking for account protection guides?</AlertTitle>
+          <AlertDescription className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <span>
+              Account recovery, scam defense, and platform security live on the Gaming Security Hub — not only in the FPS/how-to tab below.
+            </span>
+            <Button asChild variant="outline" size="sm" className="shrink-0">
+              <Link to="/gaming/security">
+                Open Gaming Security Hub <ArrowRight className="h-4 w-4 ml-1" />
+              </Link>
+            </Button>
+          </AlertDescription>
+        </Alert>
 
         {/* Featured Comparison Alert */}
         <Alert className="mb-8 border-primary/20 bg-primary/5">
@@ -186,10 +204,13 @@ export default function Guides() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-3">
               <p className="text-sm text-muted-foreground">
                 FPS optimization, lag reduction, PC building for gaming, and more
               </p>
+              <Link to="/gaming/security" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
+                Account &amp; scam security hub <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </CardContent>
           </Card>
         </div>
@@ -377,6 +398,8 @@ export default function Guides() {
             })}
           </div>
         )}
+
+        <PlayerFunnelStrip current="/guides" title="After you finish a guide" />
       </div>
     </Layout>
   );

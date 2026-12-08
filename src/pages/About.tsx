@@ -229,7 +229,7 @@ export default function About() {
 
               <Card className="border-gaming/30 bg-gaming/5">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-gaming mb-3">Game Security Grades</h3>
+                  <h3 className="text-xl font-bold text-gaming mb-3">Security Grades</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                     Every game we review gets a Nexus Security Score — a letter grade based on its
                     data-encryption practices, MFA support, and published data-sharing policy. Know

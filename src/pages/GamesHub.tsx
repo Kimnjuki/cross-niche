@@ -33,7 +33,7 @@ export default function GamesHub() {
   return (
     <Layout>
       <SEOHead
-        title="Game Security Grades | Steam, Discord, Fortnite & More | The Grid Nexus"
+        title="Security Grades | Steam, Discord, Fortnite & More | The Grid Nexus"
         description="Per-game security grades for Steam, Discord, Fortnite, Minecraft, Roblox and Valorant. Documented controls and breach history — not a safety certification."
         url="https://thegridnexus.com/games"
         type="website"

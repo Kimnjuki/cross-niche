@@ -1,4 +1,4 @@
-# Stage 1: Build — use Node + npm (package-lock.json). Do not use Bun in Docker.
+﻿# Stage 1: Build — use Node + npm (package-lock.json). Do not use Bun in Docker.
 # Build version: redesign-v2.0.1-coolify-deploy-fix - Static generation made non-fatal with || true and global catch handlers in scripts to prevent Coolify exit code 255 after build.
 # Build version: auth0-credentials-embedded-v2 - Auth0 creds baked into code, not env vars.
 #   auth0Config.ts has hardcoded fallbacks for the new Auth0 tenant.
@@ -6,7 +6,7 @@
 FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
-ARG COOLIFY_BUILD_BUST=2026-12-08-p2-ia-polish
+ARG COOLIFY_BUILD_BUST=2026-12-08-brand-meta-orphans
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 
 # Explicit ARG declarations for Coolify-injected build-time variables.
