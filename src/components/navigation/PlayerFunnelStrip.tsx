@@ -30,7 +30,9 @@ export function PlayerFunnelStrip({
       <h2 className="font-display font-bold text-xl mb-4">{title}</h2>
       <div className="flex flex-wrap gap-3">
         {STEPS.map(({ href, label, icon: Icon }) => {
-          const active = current === href;
+          const active =
+            current === href ||
+            (href === '/gaming/security' && (current === '/guides' || current === '/gaming/security'));
           if (active) {
             return (
               <span

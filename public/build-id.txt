@@ -1,3 +1,2 @@
-﻿bust=2026-12-08-force-2039-location-301
+﻿bust=2026-12-08-option-a-seo-cleanup
 purpose=coolify-force-rebuild-marker
-note=deploy-with-force-rebuild-checkbox

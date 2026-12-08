@@ -32,9 +32,10 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
 
   // ── Content categories ────────────────────────────────────────────────
   '/tech': {
-    title: 'Technology News & Analysis 2026 | The Grid Nexus',    // 52 chars
-    description: 'Latest technology news for 2026: AI model releases, semiconductor breakthroughs, cloud computing, and enterprise software. Expert analysis from The Grid Nexus.',
-    h1: 'Technology News & Innovation',
+    title: 'Tech That Affects Gamers | The Grid Nexus',
+    description:
+      'Hardware, GPUs, Windows, and AI tools that change how players secure accounts and PCs — covered for gamers, not enterprise IT buyers.',
+    h1: 'Tech that affects gamers',
   },
   '/security': {
     title: 'Gamer Threat Intelligence | The Grid Nexus',
@@ -80,9 +81,10 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
 
   // ── Guides & learning ────────────────────────────────────────────────
   '/guides': {
-    title: 'Tech & Security Guides | The Grid Nexus',              // 44 chars
-    description: 'Step-by-step guides on technology, cybersecurity, and gaming. Learn security best practices, hardware setup tips, and software walkthroughs from our experts.',
-    h1: 'Guides & How-Tos',
+    title: 'How-To Guides for Players | The Grid Nexus',
+    description:
+      'Step-by-step how-tos for FPS, PC setup, and security basics — plus the Gaming Security Hub for account protection, scams, and recovery.',
+    h1: 'How-to guides for players',
   },
   '/tutorials': {
     title: 'Tech & Security Tutorials | The Grid Nexus',           // 47 chars

@@ -332,7 +332,7 @@ const App = () => (
 
                     {/* Threat Report Routes */}
                     <Route path="/threats" element={<GamerThreatReport />} />
-                    <Route path="/gamer-threat-report" element={<GamerThreatReport />} />
+                    <Route path="/gamer-threat-report" element={<Navigate to="/threats" replace />} />
                     <Route path="/threat/:slug" element={<ThreatDetail />} />
 
                     {/* Comparison Routes */}

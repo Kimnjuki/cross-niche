@@ -39,29 +39,29 @@ export default function Tech() {
               <Cpu className="h-8 w-8 text-white" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-4xl text-tech">Technology</h1>
-              <p className="text-muted-foreground">Technology, Hardware & Innovation</p>
+              <h1 className="font-display font-bold text-4xl text-tech">Tech that affects gamers</h1>
+              <p className="text-muted-foreground">Hardware, Windows, and AI — through a player-security lens</p>
             </div>
           </div>
           <div className="prose prose-lg max-w-2xl">
             <p className="text-lg text-muted-foreground mb-4">
-              Stay ahead of the curve with comprehensive technology news, in-depth hardware reviews, and expert analysis of the latest innovations. From cutting-edge processors and AI breakthroughs to cloud computing and emerging tech trends, we deliver actionable insights for professionals and enthusiasts alike.
+              GPU launches, Windows security defaults, anti-cheat gates, and device changes that change how you protect accounts and stay online. We cover tech for players — not enterprise digital-transformation buyers.
             </p>
             <p className="text-base text-muted-foreground">
-              Our technology coverage spans artificial intelligence, machine learning, cloud infrastructure, cybersecurity tools, and the evolving landscape of digital transformation. Whether you're tracking the latest GPU releases, understanding quantum computing advances, or exploring the future of software development, you'll find authoritative coverage here.
+              Use this desk for hardware and platform context, then jump to security grades, the gamer threat report, or account recovery when you need a next step.
             </p>
           </div>
           <p className="mt-4 text-sm text-muted-foreground border-l-2 border-tech/40 pl-3">
-            The Grid Nexus primary focus is <Link to="/gaming" className="text-primary hover:underline font-medium">gaming security for players</Link>. Technology coverage supports that mission.
+            Primary mission: <Link to="/gaming" className="text-primary hover:underline font-medium">gaming security for players</Link>.
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <Link to="/ai-pulse" className="text-primary hover:underline">AI & Machine Learning</Link>
+            <Link to="/games" className="text-primary hover:underline">Security Grades</Link>
             <span className="text-muted-foreground">•</span>
-            <Link to="/tech" className="text-primary hover:underline">Cloud Computing</Link>
+            <Link to="/threats" className="text-primary hover:underline">Threat Report</Link>
             <span className="text-muted-foreground">•</span>
-            <Link to="/guides" className="text-primary hover:underline">Tech Guides</Link>
+            <Link to="/gaming/security" className="text-primary hover:underline">Gaming Security Hub</Link>
             <span className="text-muted-foreground">•</span>
-            <Link to="/blog" className="text-primary hover:underline">All Articles</Link>
+            <Link to="/ai-pulse" className="text-primary hover:underline">AI Pulse</Link>
           </div>
         </div>
 

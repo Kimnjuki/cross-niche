@@ -48,7 +48,7 @@ export const BASE_URL = 'https://thegridnexus.com';
 const CORE_HUBS = [
   { href: '/gaming', label: 'Gaming Security' },
   { href: '/games', label: 'Security Grades' },
-  { href: '/gamer-threat-report', label: 'Gamer Threat Report' },
+  { href: '/threats', label: 'Gamer Threat Report' },
   { href: '/recover', label: 'Recovery' },
   { href: '/platforms', label: 'Platform Security' },
   { href: '/tools/gaming-security-checkup', label: 'Security Checkup' },
@@ -73,17 +73,17 @@ export const ROUTE_METADATA = [
   // ── Section hubs ─────────────────────────────────────────────────────────
   {
     path: '/tech',
-    title: 'Technology News & Analysis 2026 | The Grid Nexus',
+    title: 'Tech That Affects Gamers | The Grid Nexus',
     description:
-      'Technology news and analysis: AI model releases, chips, cloud infrastructure, devices and enterprise software, from The Grid Nexus technology desk.',
-    h1: 'Technology news and analysis',
+      'Hardware, GPUs, Windows, and AI tools that change how players secure accounts and PCs — covered for gamers, not enterprise IT buyers.',
+    h1: 'Tech that affects gamers',
     intro:
-      'Semiconductors, AI infrastructure, operating systems, devices and enterprise software — covered with numbers and context instead of press-release paraphrase. Every story links to its primary source and is re-dated when the facts change.',
+      'GPU launches, Windows security defaults, anti-cheat gates, and device changes that matter for players. We cover tech through the lens of account safety and playable systems — then point you back to grades, threats, and recovery.',
     links: [
+      { href: '/gaming', label: 'Gaming Security' },
+      { href: '/games', label: 'Security Grades' },
+      { href: '/threats', label: 'Gamer Threat Report' },
       { href: '/ai-pulse', label: 'AI Pulse' },
-      { href: '/startups', label: 'Startup funding' },
-      { href: '/reviews', label: 'Hardware reviews' },
-      { href: '/security', label: 'Cybersecurity desk' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -142,9 +142,9 @@ export const ROUTE_METADATA = [
     changefreq: 'weekly',
     priority: 0.95,
   },
-  // /security-grades → 301 /games (see nginx.conf). Do not emit a competing shell.
+  // /gamer-threat-report → 301 /threats (nginx + App.tsx). Shell lives on canonical.
   {
-    path: '/gamer-threat-report',
+    path: '/threats',
     title: 'Gamer Threat Report | Weekly Threats | The Grid Nexus',
     description:
       'Weekly gamer threat report: exploited CVEs affecting Windows, Chrome, GPU drivers and game platforms, ranked by player impact with plain-language fixes.',
@@ -202,16 +202,16 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/guides',
-    title: 'Tech & Security Guides for 2026 | The Grid Nexus',
+    title: 'How-To Guides for Players | The Grid Nexus',
     description:
-      'Step-by-step guides for hardening accounts, devices and networks. Written by practitioners, tested before publishing and dated so you know they still apply.',
-    h1: 'Guides and how-tos',
+      'Step-by-step how-tos for FPS, PC setup, and security basics — plus the Gaming Security Hub for account protection, scams, and recovery.',
+    h1: 'How-to guides for players',
     intro:
-      'Practical instructions for the security and technology problems people actually hit: account recovery, two-factor rollouts, router hardening, backup verification and safe device resale. New guides are added weekly, and older ones are re-dated once we re-test the steps ourselves.',
+      'Practical how-tos for performance and security problems players hit. For account takeover, scam defense, and platform hardening, start on the Gaming Security Hub.',
     links: [
-      { href: '/gaming/security', label: 'Gaming security guides' },
-      { href: '/tutorials', label: 'Tutorials' },
-      { href: '/learn/nexus-path', label: 'Nexus Path learning track' },
+      { href: '/gaming/security', label: 'Gaming Security Hub' },
+      { href: '/recover', label: 'Account recovery' },
+      { href: '/threats', label: 'Gamer Threat Report' },
     ],
     changefreq: 'weekly',
     priority: 0.8,
@@ -562,7 +562,7 @@ export const ROUTE_METADATA = [
     intro:
       'Detailed analysis of a specific gaming security threat, including CVE identifiers, affected platforms, dates, severity notes and actionable protection guidance that players can follow today.',
     links: [
-      { href: '/gamer-threat-report', label: 'Gamer threat report' },
+      { href: '/threats', label: 'Gamer threat report' },
       { href: '/security', label: 'Cybersecurity desk' },
     ],
     changefreq: 'monthly',

@@ -210,7 +210,7 @@ function getNewSEOPages() {
     { loc: `${BASE_URL}/recover/riot-games`, lastmod: '' },
     { loc: `${BASE_URL}/recover/nintendo`, lastmod: '' },
     // /security-grades/* and placeholder /threat/cve-2026-000* 301 to /games/* and /threats
-    { loc: `${BASE_URL}/gamer-threat-report`, lastmod: '' },
+    { loc: `${BASE_URL}/threats`, lastmod: '' },
     { loc: `${BASE_URL}/best/password-managers`, lastmod: '' },
     { loc: `${BASE_URL}/best/vpn-gaming`, lastmod: '' },
     { loc: `${BASE_URL}/best/authenticator-apps`, lastmod: '' },

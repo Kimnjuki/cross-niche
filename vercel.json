@@ -236,6 +236,11 @@
       "source": "/gaming/security-guides",
       "destination": "/gaming/security",
       "permanent": true
+    },
+    {
+      "source": "/gamer-threat-report",
+      "destination": "/threats",
+      "permanent": true
     }
   ],
   "rewrites": [
