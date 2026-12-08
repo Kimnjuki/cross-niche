@@ -5,6 +5,10 @@
 #   Coolify ARG injection no longer can override them with stale values.
 FROM node:22-alpine AS build-stage
 
+# Build bust: change this value whenever Coolify must not reuse a prior image tag.
+ARG COOLIFY_BUILD_BUST=2026-12-08-player-funnel-nginx
+RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
+
 # Explicit ARG declarations for Coolify-injected build-time variables.
 # Only safe, non-sensitive vars are declared here. Sensitive API keys must NOT
 # be set in Coolify Build Time Variables — they are exposed in Docker image
