@@ -74,6 +74,51 @@ During Docker builds, `npm ci` may fail with `ECONNRESET` due to network issues.
 
 **Workaround**: None needed - fallback handles it automatically.
 
+## Force Rebuild (required when nginx / shells do not update)
+
+Coolify tags production images by **Git commit SHA**. If an image for that SHA
+already exists and Coolify thinks build config is unchanged, it logs:
+
+```text
+No build configuration changed & image found (...:<sha>). Build step skipped.
+```
+
+Then it only does a rolling restart of the **old layers**. Git pushes alone will
+not fix a bad/stale image for that SHA.
+
+### Do this in Coolify UI
+1. Open the **cross-niche** application → **Deployments** (or **Advanced**).
+2. Deploy with **Force Rebuild** enabled (wording may be “Force rebuild” /
+   “Rebuild without cache”).
+3. Confirm the log contains **Building new image** / Docker `RUN` steps — **not**
+   “Build step skipped”.
+4. After deploy, verify from a terminal:
+
+```bash
+curl -sI https://thegridnexus.com/recovery | findstr /I "HTTP/ location"
+curl -sI https://thegridnexus.com/gaming/security-guides | findstr /I "HTTP/ location"
+```
+
+Expected: **301** to `/recover` and `/gaming/security` respectively.
+
+### Optional: API force deploy
+If you use a Coolify API token:
+
+```bash
+curl -H "Authorization: Bearer $COOLIFY_TOKEN" \
+  "$COOLIFY_URL/api/v1/deploy?uuid=$COOLIFY_RESOURCE_UUID&force=true"
+```
+
+### Optional: wipe the bad SHA tag on the server
+SSH to the Coolify host and remove the tagged image, then redeploy with force:
+
+```bash
+docker images | findstr zwcoj7cfqzxpsli2xktdfgdn
+docker rmi zwcoj7cfqzxpsli2xktdfgdn:5ad580e9b3c5b6125b6e901723f15cf2e65eac8b
+```
+
+(Use the exact tag from the skip log.)
+
 ## Troubleshooting
 
 ### Build Fails with npm Errors
