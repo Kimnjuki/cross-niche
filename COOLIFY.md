@@ -94,6 +94,20 @@ No build configuration changed & image found (...:<sha>). Build step skipped.
 Then it only does a rolling restart of the **old layers**. Git pushes alone will
 not fix a bad/stale image for that SHA.
 
+**Observed failure mode (2026-12-08):** a deploy of a fresh commit SHA still logged
+`Build step skipped` and rolled the site back to an image with
+`last-modified: 26 Nov 2026` (e.g. `/recovery` returned **200** again). Coolify
+can attach an existing image tag to a new SHA without rebuilding. Always use
+**Force Rebuild**, then confirm:
+
+```bash
+curl -s https://thegridnexus.com/build-id.txt
+curl -sI https://thegridnexus.com/recovery
+```
+
+`build-id.txt` must show the latest `bust=…` value from `public/build-id.txt`.
+`/recovery` must be **301** → `/recover`.
+
 ### Do this in Coolify UI
 1. Open the **cross-niche** application → **Deployments** (or **Advanced**).
 2. Deploy with **Force Rebuild** enabled (wording may be “Force rebuild” /

@@ -1,0 +1,2 @@
+﻿bust=2026-12-08-force-201609
+purpose=coolify-force-rebuild-marker

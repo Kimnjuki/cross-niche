@@ -6,8 +6,10 @@
 FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
-ARG COOLIFY_BUILD_BUST=2026-12-08-brand-meta-orphans
+ARG COOLIFY_BUILD_BUST=2026-12-08-force-201609
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
+# Visible proof a real image build ran (copied from public/ via Vite → dist/).
+# After Force Rebuild: curl https://thegridnexus.com/build-id.txt
 
 # Explicit ARG declarations for Coolify-injected build-time variables.
 # Only safe, non-sensitive vars are declared here. Sensitive API keys must NOT
