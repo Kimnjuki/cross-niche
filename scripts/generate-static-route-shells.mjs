@@ -625,7 +625,7 @@ async function main() {
     path: '/404',
     title: `Page not found (404) | ${SITE_NAME}`,
     description:
-      'That URL does not exist on The Grid Nexus. Use the links here to reach our technology, cybersecurity and gaming coverage, or search the archive.',
+      'That URL does not exist on The Grid Nexus. Use the player hubs below — security grades, threat report, recovery, or tools.',
     h1: 'Page not found',
     intro: '',
     links: [],
@@ -642,11 +642,11 @@ async function main() {
     <h1 style="font-size:2rem;color:#f8fafc;margin-bottom:1rem">Page not found</h1>
     <p style="color:#94a3b8;margin-bottom:1.5rem">The page you asked for is not here. It may have moved, or the link that brought you here may be wrong.</p>
     <ul style="list-style:none;padding:0;margin:0 0 1.5rem 0">
-      <li style="margin-bottom:0.5rem"><a href="/tech" style="color:#60a5fa">Technology news and analysis</a></li>
-      <li style="margin-bottom:0.5rem"><a href="/security" style="color:#60a5fa">Cybersecurity and threat intelligence</a></li>
-      <li style="margin-bottom:0.5rem"><a href="/gaming" style="color:#60a5fa">Gaming news, reviews and releases</a></li>
-      <li style="margin-bottom:0.5rem"><a href="/tools" style="color:#60a5fa">Free security tools</a></li>
-      <li style="margin-bottom:0.5rem"><a href="/explore" style="color:#60a5fa">Explore the full archive</a></li>
+      <li style="margin-bottom:0.5rem"><a href="/safety" style="color:#60a5fa">Is it safe?</a></li>
+      <li style="margin-bottom:0.5rem"><a href="/games" style="color:#60a5fa">Security Grades</a></li>
+      <li style="margin-bottom:0.5rem"><a href="/threats" style="color:#60a5fa">Gamer Threat Report</a></li>
+      <li style="margin-bottom:0.5rem"><a href="/recover" style="color:#60a5fa">Account recovery</a></li>
+      <li style="margin-bottom:0.5rem"><a href="/tools" style="color:#60a5fa">Free player tools</a></li>
     </ul>
     <p><a href="/" style="color:#60a5fa">Back to the homepage</a></p>
   </main>`,

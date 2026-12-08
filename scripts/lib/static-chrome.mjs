@@ -15,14 +15,16 @@
 export const SITE_NAME = 'The Grid Nexus';
 export const BASE_URL = 'https://thegridnexus.com';
 
+/** Keep in sync with src/components/layout/Navbar.tsx Option A order. */
 export const NAV_LINKS = [
-  { href: '/gaming', label: 'Gaming Security' },
-  { href: '/games', label: 'Security Grades' },
   { href: '/safety', label: 'Is it safe?' },
-  { href: '/threats', label: 'Threat Report' },
-  { href: '/recover', label: 'Recovery' },
   { href: '/tools/scam-check', label: 'Scam Checker' },
+  { href: '/recover', label: 'Recovery' },
+  { href: '/games', label: 'Security Grades' },
+  { href: '/threats', label: 'Threat Report' },
   { href: '/tools/gaming-security-checkup', label: 'Checkup' },
+  { href: '/tools', label: 'Tools' },
+  { href: '/gaming/security', label: 'Guides' },
 ];
 
 export function esc(s) {

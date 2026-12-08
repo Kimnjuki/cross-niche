@@ -60,17 +60,17 @@ export default function Explore() {
             <h1 className="font-display font-bold text-3xl md:text-4xl">Explore</h1>
           </div>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            Every published article in one place. Find tech, security, and gaming coverage.
+            Every published article in one place — grades, threats, recovery, and player-security guides.
           </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
-            <Link to="/tech" className="text-primary hover:underline">Tech News</Link>
+            <Link to="/games" className="text-primary hover:underline">Security Grades</Link>
             <span className="text-muted-foreground">·</span>
-            <Link to="/security" className="text-primary hover:underline">Cybersecurity</Link>
+            <Link to="/threats" className="text-primary hover:underline">Threat Report</Link>
             <span className="text-muted-foreground">·</span>
             <Link to="/gaming" className="text-primary hover:underline">Gaming Security</Link>
             <span className="text-muted-foreground">·</span>
-            <Link to="/blog" className="text-primary hover:underline flex items-center gap-1">
-              Blog series <ChevronRight className="h-4 w-4" />
+            <Link to="/gaming/security" className="text-primary hover:underline flex items-center gap-1">
+              Guides hub <ChevronRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

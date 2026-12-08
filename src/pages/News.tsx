@@ -18,7 +18,7 @@ export default function News() {
         <div className="mb-8">
           <h1 className="font-display font-bold text-4xl mb-2">Live Wire</h1>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            Real-time breaking news from top sources. Stay updated with the latest technology, cybersecurity, and gaming headlines as they happen.
+            Breaking headlines that affect players — account takeovers, platform breaches, anti-cheat changes, and hardware security news.
           </p>
         </div>
         <NewsFeed limit={24} title="Live Wire" showTitle />

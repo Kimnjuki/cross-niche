@@ -49,24 +49,34 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Gaming Security for Players',
   },
   '/news': {
-    title: 'Breaking Tech & Gaming News | The Grid Nexus',         // 48 chars
-    description: 'Breaking technology and gaming news as it happens. Real-time updates on AI developments, cybersecurity incidents, hardware launches, and industry moves.',
-    h1: 'Breaking News',
+    title: 'Live Wire — Player Security Headlines | The Grid Nexus',
+    description:
+      'Breaking headlines that affect gamers: account takeovers, platform breaches, anti-cheat changes, and hardware security news.',
+    h1: 'Live Wire',
   },
   '/blog': {
-    title: 'Blog & Long-Form Features | The Grid Nexus',           // 47 chars
-    description: 'In-depth blog posts, series, and long-form features on technology, cybersecurity, and gaming from The Grid Nexus editorial team. Expert perspectives and analysis.',
-    h1: 'Blog & Editorial Features',
+    title: 'Features & Deep Dives for Players | The Grid Nexus',
+    description:
+      'Long-form features on gaming security, account protection, and player threats — cited sources and practical next steps.',
+    h1: 'Features & deep dives',
   },
   '/explore': {
-    title: 'Explore All Content | The Grid Nexus',                 // 40 chars
-    description: 'Browse the full library of technology, cybersecurity, and gaming articles. Filter by topic, category, or date to find expert analysis from The Grid Nexus.',
-    h1: 'Explore The Grid Nexus',
+    title: 'Explore Gaming Security Coverage | The Grid Nexus',
+    description:
+      'Browse the full Grid Nexus archive — grades, threats, recovery, and player-security guides in one place.',
+    h1: 'Explore coverage',
   },
   '/topics': {
-    title: 'Browse Topics – Tech, Security & Gaming | The Grid Nexus', // 58 chars
-    description: 'Explore topics and keywords across technology, cybersecurity, and gaming. Find curated articles by subject and stay informed with The Grid Nexus.',
-    h1: 'Topics & Keywords',
+    title: 'Browse Gaming Security Topics | The Grid Nexus',
+    description:
+      'Topics behind our coverage: account takeover, scams, anti-cheat, platform security, and recovery playbooks.',
+    h1: 'Topics we cover',
+  },
+  '/methodology': {
+    title: 'Methodology: How We Grade & Verify | The Grid Nexus',
+    description:
+      'How The Grid Nexus produces security grades, checkup scores, threat advisories and scam verdicts — sources, confidence and what we do not claim.',
+    h1: 'Methodology and evidence standards',
   },
   '/startups': {
     title: 'Startup News & Funding Rounds 2026 | The Grid Nexus', // 53 chars

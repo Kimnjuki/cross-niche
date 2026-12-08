@@ -1,15 +1,15 @@
 {
   "name": "The Grid Nexus",
-  "short_name": "GridNexus",
-  "description": "Technology, Gaming, and Security Convergence Platform",
+  "short_name": "Grid Nexus",
+  "description": "The trust layer for gamers — security grades, scam verdicts, account recovery, and player threat reports.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0066FF",
-  "theme_color": "#0066FF",
+  "background_color": "#0A0A0B",
+  "theme_color": "#0A0A0B",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en",
-  "categories": ["technology", "news", "education"],
+  "categories": ["games", "security", "education"],
   "icons": [
     {
       "src": "/favicon-16x16.png",
@@ -68,40 +68,25 @@
   ],
   "shortcuts": [
     {
-      "name": "Latest Articles",
-      "short_name": "Articles",
-      "description": "View the latest technology articles",
-      "url": "/explore",
-      "icons": [
-        {
-          "src": "/shortcut-articles.png",
-          "sizes": "96x96"
-        }
-      ]
+      "name": "Security Grades",
+      "short_name": "Grades",
+      "description": "Per-game and platform security grades",
+      "url": "/games",
+      "icons": [{ "src": "/shortcut-articles.png", "sizes": "96x96" }]
     },
     {
-      "name": "Tech Guides",
-      "short_name": "Guides",
-      "description": "Browse comprehensive technology guides",
-      "url": "/guides",
-      "icons": [
-        {
-          "src": "/shortcut-guides.png",
-          "sizes": "96x96"
-        }
-      ]
+      "name": "Threat Report",
+      "short_name": "Threats",
+      "description": "Exploits ranked by player impact",
+      "url": "/threats",
+      "icons": [{ "src": "/shortcut-security.png", "sizes": "96x96" }]
     },
     {
-      "name": "Security News",
-      "short_name": "Security",
-      "description": "Latest cybersecurity updates",
-      "url": "/topics/security",
-      "icons": [
-        {
-          "src": "/shortcut-security.png",
-          "sizes": "96x96"
-        }
-      ]
+      "name": "Account Recovery",
+      "short_name": "Recover",
+      "description": "Official recovery guides for hacked accounts",
+      "url": "/recover",
+      "icons": [{ "src": "/shortcut-guides.png", "sizes": "96x96" }]
     }
   ],
   "related_applications": [],
@@ -110,6 +95,3 @@
     "preferred_width": 400
   }
 }
-
-
-

@@ -16,8 +16,8 @@ export default function Comparisons() {
   return (
     <Layout>
       <SEOHead
-        title="Best Tech, Security & Gaming Comparisons 2026 | The Grid Nexus"
-        description="Expert comparisons of the best tech products, security tools, antivirus software, gaming hardware, and game reviews. Make informed decisions with our in-depth analysis."
+        title="Gaming Security Comparisons 2026 | The Grid Nexus"
+        description="Compare antivirus for gaming PCs, authenticators, VPNs, and platform security options — practical picks for players, with clear trade-offs."
         url="https://thegridnexus.com/comparisons"
         type="website"
         keywords={[

@@ -99,6 +99,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Editorial = lazy(() => import("./pages/Editorial"));
+const Methodology = lazy(() => import("./pages/Methodology"));
 const Media = lazy(() => import("./pages/Media"));
 const Disclosure = lazy(() => import("./pages/Disclosure"));
 const Reviews = lazy(() => import("./pages/Reviews"));
@@ -249,6 +250,7 @@ const App = () => (
                     <Route path="/privacy" element={<Privacy />} />
                     <Route path="/terms" element={<Terms />} />
                     <Route path="/editorial" element={<Editorial />} />
+                    <Route path="/methodology" element={<Methodology />} />
                     <Route path="/media" element={<Media />} />
                     <Route path="/disclosure" element={<Disclosure />} />
                     <Route path="/reviews" element={<Reviews />} />

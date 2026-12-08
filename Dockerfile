@@ -6,7 +6,7 @@
 FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
-ARG COOLIFY_BUILD_BUST=2026-12-08-option-a-shell-polish
+ARG COOLIFY_BUILD_BUST=2026-12-08-option-a-final-polish
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
 # Always deploy with Force Rebuild. Verify: curl.exe -s https://thegridnexus.com/build-id.txt
@@ -140,5 +140,6 @@ USER nginx
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
+
 
 

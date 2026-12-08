@@ -1,7 +1,8 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "the-grid-nexus",
   "private": true,
   "version": "0.0.0",
+  "description": "The Grid Nexus — trust layer for gamers (security grades, recovery, threats, tools)",
   "type": "module",
   "scripts": {
     "copy-assets": "node -e \"const fs=require('fs');if(fs.existsSync('assets')){fs.cpSync('assets','public/assets',{recursive:true});console.log('Assets copied to public/assets');}\"",

@@ -190,12 +190,12 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/topics',
-    title: 'Browse Topics: Tech, Security & Gaming | The Grid Nexus',
+    title: 'Browse Gaming Security Topics | The Grid Nexus',
     description:
-      'Browse every topic we cover across technology, cybersecurity and gaming. Follow a subject for its latest articles, guides, explainers and tool walkthroughs.',
+      'Topics behind our coverage: account takeover, scams, anti-cheat, platform security, and recovery playbooks.',
     h1: 'Topics we cover',
     intro:
-      'An index of the subjects behind our coverage — from ransomware and zero trust to GPU supply, anti-cheat and account takeover. Each topic page collects the reporting that matters on that subject.',
+      'An index of the subjects behind our player-security coverage — from account takeover and phishing to anti-cheat gates and recovery playbooks.',
     links: CORE_HUBS,
     changefreq: 'daily',
     priority: 0.9,
@@ -266,13 +266,13 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/explore',
-    title: 'Explore Tech, Security & Gaming Coverage | The Grid Nexus',
+    title: 'Explore Gaming Security Coverage | The Grid Nexus',
     description:
-      'Explore the full Grid Nexus archive: filter coverage across technology, cybersecurity and gaming to find analysis, guides, reviews and threat reports.',
+      'Browse the full Grid Nexus archive — grades, threats, recovery, and player-security guides in one place.',
     h1: 'Explore coverage',
     intro:
-      'The complete archive in one view. Filter by desk, format or recency to find the report, guide or explainer you need without hunting through category pages.',
-    links: [...CORE_HUBS, { href: '/nexus-intersection', label: 'Nexus Intersection' }],
+      'The complete archive in one view. Filter by format or recency to find grades, threat reports, recovery guides and how-tos without hunting through category pages.',
+    links: CORE_HUBS,
     changefreq: 'daily',
     priority: 0.85,
   },
@@ -889,12 +889,12 @@ ROUTE_METADATA.push(
   },
   {
     path: '/nexus-intersection',
-    title: 'The Nexus Intersection: Desks Overlap | The Grid Nexus',
+    title: 'Nexus Intersection – Gaming Security Trends | The Grid Nexus',
     description:
-      'The Nexus Intersection is where our three desks overlap: AI in games, security in cloud infrastructure, and the stories that need tech, cyber and gaming.',
-    h1: 'The Nexus Intersection',
+      'Where player threats, platform security, and game tech meet — trend analysis for gamers from The Grid Nexus.',
+    h1: 'Nexus Intersection',
     intro:
-      'Cross-desk reporting for stories that refuse to sit in one category — anti-cheat versus privacy, AI-generated content in game stores, and supply-chain risk in consoles.',
+      'Cross-cutting stories for players: anti-cheat versus privacy, account-security tooling, and platform changes that reshape how you protect libraries and logins.',
     links: CORE_HUBS,
     changefreq: 'weekly',
     priority: 0.7,

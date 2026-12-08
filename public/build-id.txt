@@ -1,2 +1,2 @@
-﻿bust=2026-12-08-option-a-shell-polish
+﻿bust=2026-12-08-option-a-final-polish
 purpose=coolify-force-rebuild-marker

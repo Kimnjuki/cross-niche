@@ -26,7 +26,7 @@ const toolsLinks = [
 
 const companyLinks = [
   { label: 'About', href: '/about', external: false },
-  { label: 'Methodology', href: '/methodology', external: true },
+  { label: 'Methodology', href: '/methodology', external: false },
   { label: 'Editorial policy', href: '/editorial', external: false },
   { label: 'Contact', href: '/contact', external: false },
   { label: 'Media & press kit', href: '/media', external: false },
