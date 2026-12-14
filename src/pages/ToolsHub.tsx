@@ -6,7 +6,7 @@ import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Shield, Gamepad2, Bot, LifeBuoy, Lock, BarChart3, AlertTriangle, Download } from 'lucide-react';
+import { Shield, Gamepad2, Bot, ArrowRight, LifeBuoy, Lock, BarChart3, AlertTriangle, Download } from 'lucide-react';
 
 const tools = [
   {
