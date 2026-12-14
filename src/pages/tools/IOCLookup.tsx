@@ -482,6 +482,7 @@ export default function IOCLookup() {
                 )}
               </div>
               <Input
+                aria-label="IOC lookup query"
                 className="pl-28 pr-4 font-mono text-sm"
                 placeholder="IP • Domain • MD5/SHA1/SHA256 • Email • URL"
                 value={query}

@@ -58,17 +58,21 @@ function convexToAIUpdate(row: {
   };
 }
 
-export function useAIPulse() {
+export function useAIPulse(options?: { enabled?: boolean }) {
+  const enabled = options?.enabled !== false;
   const isDisabled = useConvexDisabled();
-  const rows = useQuery(api.aiUpdates.list, isDisabled ? 'skip' : { limit: 50 });
+  const skip = isDisabled || !enabled;
+  const rows = useQuery(api.aiUpdates.list, skip ? 'skip' : { limit: 50 });
 
   const items: AIUpdate[] = isDisabled
     ? SAMPLE_AI_UPDATES
-    : (rows ?? []).map(convexToAIUpdate);
+    : !enabled
+      ? []
+      : (rows ?? []).map(convexToAIUpdate);
 
   return {
     items: [...items].sort((a, b) => b.publishedAt - a.publishedAt),
-    isLoading: !isDisabled && rows === undefined,
+    isLoading: enabled && !isDisabled && rows === undefined,
     isConvex: !isDisabled,
   };
 }

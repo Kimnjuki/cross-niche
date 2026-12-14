@@ -187,6 +187,7 @@ export default function CommunityModerator() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <textarea
+                      aria-label="Message or chat log to moderate"
                       value={customText}
                       onChange={(e) => setCustomText(e.target.value)}
                       onKeyDown={handleKeyDown}

@@ -339,6 +339,7 @@ export default function SteamScanner() {
             <CardContent className="space-y-6">
               <div>
                 <Input
+                  aria-label="Steam username"
                   placeholder="e.g. GamerTag123"
                   value={steamHandle}
                   onChange={e => setSteamHandle(e.target.value)}

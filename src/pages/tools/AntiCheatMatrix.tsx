@@ -409,6 +409,7 @@ export default function AntiCheatMatrix() {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
+                aria-label="Search anti-cheat matrix"
                 className="pl-9"
                 placeholder="Search by title, publisher, launcher, or anti-cheat…"
                 value={query}

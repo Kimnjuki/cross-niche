@@ -338,6 +338,7 @@ export default function ThreatScanner() {
                   <div className="relative flex-1">
                     <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                     <Input
+                      aria-label="Domain or URL to scan"
                       value={target}
                       onChange={(e) => { setTarget(e.target.value); setValidationError(''); }}
                       onKeyDown={handleKeyDown}

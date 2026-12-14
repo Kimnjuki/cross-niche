@@ -1,9 +1,56 @@
 {
   "meta": {
-    "generatedAt": "2026-10-13T21:20:09.855Z",
-    "count": 14
+    "generatedAt": "2026-12-15T00:00:00.000Z",
+    "count": 15
   },
   "games": [
+    {
+      "_creationTime": 1791926368391.882,
+      "_id": "q97xboxgrade000000000000000001",
+      "aliases": [
+        "Xbox Live",
+        "Microsoft Account",
+        "Game Pass"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Microsoft",
+      "genres": [
+        "platform"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "low",
+      "name": "Xbox",
+      "negativeThemes": [],
+      "platforms": [
+        "Xbox",
+        "PC"
+      ],
+      "positiveThemes": [],
+      "publisher": "Microsoft",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2002,
+      "securityGrade": "A",
+      "securityMentionRate": 0,
+      "securityNotes": "Microsoft accounts support authenticator apps, passwordless sign-in, and hardware keys. Strong recovery tooling when 2FA is enabled.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "xbox",
+      "stylesMatch": [
+        "console",
+        "pc"
+      ],
+      "updatedAt": 1791926368391
+    },
     {
       "_creationTime": 1791926368391.8818,
       "_id": "q97dvbabzz4rjwkydmavnfy4wd8g6573",

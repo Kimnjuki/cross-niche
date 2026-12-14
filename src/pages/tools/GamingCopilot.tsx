@@ -547,6 +547,7 @@ I can help you with:
                 <div className="flex gap-2">
                   <Input
                     ref={inputRef}
+                    aria-label="Message to Gaming Copilot"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}

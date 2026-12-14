@@ -37,6 +37,7 @@ const GAME_TO_PLATFORM = {
   steam: 'steam',
   discord: 'discord',
   'playstation-network': 'playstation',
+  xbox: 'xbox',
   valorant: 'riot-games',
   'league-of-legends': 'riot-games',
   'apex-legends': 'ea',

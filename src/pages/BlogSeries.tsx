@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
@@ -20,10 +20,18 @@ const FADE_UP = {
 };
 
 export default function BlogSeries() {
+  // Defer secondary Convex feeds until after first paint so the hero
+  // content path is not competing with liveWire + AI Pulse on load.
+  const [secondaryReady, setSecondaryReady] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setSecondaryReady(true), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
   const { data: contentRows } = usePublishedContent(40);
   const articles = useMemo(() => mapContentToArticles(contentRows ?? []), [contentRows]);
-  const liveWire = useQuery(api.articles.getLatest, { limit: 24 }) ?? [];
-  const { items: aiUpdates } = useAIPulse();
+  const liveWire = useQuery(api.articles.getLatest, secondaryReady ? { limit: 24 } : "skip") ?? [];
+  const { items: aiUpdates } = useAIPulse({ enabled: secondaryReady });
 
   const hero = articles[0];
   const heroAi = aiUpdates[0];
@@ -35,7 +43,7 @@ export default function BlogSeries() {
         title={meta.title}
         description={meta.description}
         keywords={['blog series', 'tech articles', 'gaming articles', 'cybersecurity articles', 'tech blog', 'gaming blog']}
-        url={window.location.href}
+        url="https://thegridnexus.com/blog"
         type="website"
       />
       <div className="container mx-auto max-w-7xl px-4 py-12 md:py-14">

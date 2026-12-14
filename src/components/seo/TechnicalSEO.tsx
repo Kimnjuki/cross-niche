@@ -210,7 +210,7 @@ export function TechnicalSEO({ pageType = 'article', customMeta, structuredData 
       { 'http-equiv': 'X-Frame-Options', content: 'DENY' },
       { 'http-equiv': 'X-XSS-Protection', content: '1; mode=block' },
       { 'http-equiv': 'Referrer-Policy', content: 'strict-origin-when-cross-origin' },
-      { 'http-equiv': 'Content-Security-Policy', content: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://intent-akita-728.convex.cloud https://www.google-analytics.com;" }
+      { 'http-equiv': 'Content-Security-Policy', content: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://pagead2.googlesyndication.com https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.convex.cloud wss://*.convex.cloud https://www.google-analytics.com https://*.clarity.ms https://v.clarity.ms https://analytics.ahrefs.com;" }
     ];
 
     return tags;
