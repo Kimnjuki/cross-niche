@@ -1,42 +1,35 @@
 import { Link } from 'react-router-dom';
-import { Shield, Cpu, Zap, Activity, Gamepad2, ArrowRight } from 'lucide-react';
+import { Shield, Wrench, Lock, Gamepad2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const tools = [
   {
-    href: '/tools/anti-cheat-matrix',
-    icon: Cpu,
-    label: 'Anti-Cheat Matrix',
-    sub: 'TPM · Secure Boot',
-    color: 'text-gaming hover:bg-gaming/10 border-gaming/20',
-  },
-  {
-    href: '/tools/steam-scanner',
-    icon: Gamepad2,
-    label: 'Steam Scanner',
-    sub: 'Account security',
+    href: '/safety',
+    icon: Shield,
+    label: 'Check safety',
+    sub: 'Link & mod verdicts',
     color: 'text-gaming hover:bg-gaming/10 border-gaming/20',
   },
   {
     href: '/tools/gaming-security-checkup',
-    icon: Shield,
-    label: 'Security Checkup',
-    sub: 'Account readiness',
+    icon: Wrench,
+    label: 'Checkup',
+    sub: '3-min checklist',
     color: 'text-security hover:bg-security/10 border-security/20',
   },
   {
-    href: '/security-score',
-    icon: Zap,
-    label: 'Security Score',
-    sub: 'Personal assessment',
-    color: 'text-yellow-500 hover:bg-yellow-500/10 border-yellow-500/20',
+    href: '/recover',
+    icon: Lock,
+    label: 'Recover',
+    sub: 'Account playbooks',
+    color: 'text-gaming hover:bg-gaming/10 border-gaming/20',
   },
   {
-    href: '/live-threat-dashboard',
-    icon: Activity,
-    label: 'Live Threats',
-    sub: 'Real-time feed',
-    color: 'text-destructive hover:bg-destructive/10 border-destructive/20',
+    href: '/games',
+    icon: Gamepad2,
+    label: 'Grades',
+    sub: 'Platform security',
+    color: 'text-security hover:bg-security/10 border-security/20',
   },
 ];
 
@@ -45,36 +38,27 @@ interface SecurityToolsStripProps {
   heading?: string;
 }
 
-export function SecurityToolsStrip({ className, heading = 'Interactive Security Tools' }: SecurityToolsStripProps) {
+export function SecurityToolsStrip({ className, heading = 'Player protection path' }: SecurityToolsStripProps) {
   return (
     <div className={cn('rounded-xl border bg-muted/30 p-4', className)}>
-      <div className="flex items-center justify-between mb-3">
-        <p className="text-sm font-semibold">{heading}</p>
-        <Link
-          to="/tools"
-          className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
-        >
-          All tools <ArrowRight className="h-3 w-3" />
-        </Link>
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-        {tools.map((t) => {
-          const Icon = t.icon;
-          return (
-            <Link
-              key={t.href}
-              to={t.href}
-              className={cn(
-                'flex flex-col gap-1 rounded-lg border p-3 transition-colors',
-                t.color
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              <span className="text-xs font-semibold leading-tight">{t.label}</span>
-              <span className="text-xs text-muted-foreground leading-tight">{t.sub}</span>
-            </Link>
-          );
-        })}
+      <h3 className="text-sm font-semibold mb-3">{heading}</h3>
+      <div className="grid grid-cols-2 gap-2">
+        {tools.map(({ href, icon: Icon, label, sub, color }) => (
+          <Link
+            key={href}
+            to={href}
+            className={cn(
+              'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors',
+              color,
+            )}
+          >
+            <Icon className="h-4 w-4 shrink-0" />
+            <span className="min-w-0">
+              <span className="block font-medium leading-tight">{label}</span>
+              <span className="block text-xs text-muted-foreground truncate">{sub}</span>
+            </span>
+          </Link>
+        ))}
       </div>
     </div>
   );

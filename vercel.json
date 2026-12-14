@@ -34,12 +34,67 @@
     },
     {
       "source": "/security-tools",
-      "destination": "/tools/security-scanner",
+      "destination": "/tools",
       "permanent": true
     },
     {
       "source": "/billing",
-      "destination": "/subscription/management",
+      "destination": "/newsletter",
+      "permanent": true
+    },
+    {
+      "source": "/forums",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/podcasts",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mobile",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/subscription",
+      "destination": "/newsletter",
+      "permanent": true
+    },
+    {
+      "source": "/subscription/management",
+      "destination": "/newsletter",
+      "permanent": true
+    },
+    {
+      "source": "/tools/threat-scanner",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/security-scanner",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ioc-lookup",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/security-hub",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/security-profile",
+      "destination": "/tools/gaming-security-checkup",
+      "permanent": true
+    },
+    {
+      "source": "/community-threats",
+      "destination": "/threats",
       "permanent": true
     },
     {
@@ -74,7 +129,7 @@
     },
     {
       "source": "/article/odcasts",
-      "destination": "/podcasts",
+      "destination": "/",
       "permanent": true
     },
     {

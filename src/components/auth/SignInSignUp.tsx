@@ -58,7 +58,7 @@ function AuthShell({
                 Know what's safe. Recover fast. Stay ahead of the next player threat.
               </div>
               <div className="mt-4 text-gray-400">
-                Sign in to bookmark guides, track account-safety alerts, and get your personalised gaming security feed.
+                Sign in to bookmark recovery guides, save checkup results, and get player threat alerts.
               </div>
 
               <div className="mt-10 space-y-3">

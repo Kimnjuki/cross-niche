@@ -32,18 +32,18 @@ export function HeroCommandCenter() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/tools/gaming-security-checkup"
+                to="/safety"
                 className="inline-flex items-center gap-2 bg-[#00F0FF] hover:bg-[#00D4E6] text-black font-semibold px-6 py-3 transition-all"
               >
-                <Zap className="h-4 w-4" />
-                Check my protection
+                <Shield className="h-4 w-4" />
+                Check safety
               </Link>
               <Link
-                to="/threats"
+                to="/tools/gaming-security-checkup"
                 className="inline-flex items-center gap-2 border border-[#3F3F46] hover:border-[#00F0FF] text-zinc-300 hover:text-[#00F0FF] px-6 py-3 transition-all"
               >
-                <Shield className="h-4 w-4" />
-                Gamer Threat Report
+                <Zap className="h-4 w-4" />
+                Run checkup
               </Link>
             </div>
 
@@ -68,19 +68,12 @@ export function HeroCommandCenter() {
             </span>
 
             <div className="space-y-3">
-              <Link to="/games" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
+              <Link to="/safety" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
                 <div className="flex justify-between items-center">
-                  <span className="text-zinc-200 text-sm font-medium">Security grades</span>
-                  <span className="font-mono text-[#39FF14] text-sm">14 games &amp; platforms</span>
+                  <span className="text-zinc-200 text-sm font-medium">Check safety</span>
+                  <span className="font-mono text-[#39FF14] text-sm">Verdicts</span>
                 </div>
-                <p className="text-zinc-500 text-xs mt-1">Document-based guidance on account controls and breach history.</p>
-              </Link>
-              <Link to="/threats" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
-                <div className="flex justify-between items-center">
-                  <span className="text-zinc-200 text-sm font-medium">Gamer threat report</span>
-                  <span className="font-mono text-[#39FF14] text-sm">1,741 CVEs triaged</span>
-                </div>
-                <p className="text-zinc-500 text-xs mt-1">Actively-exploited vulnerabilities mapped to what matters for players.</p>
+                <p className="text-zinc-500 text-xs mt-1">Is this link, mod, or giveaway safe before you click.</p>
               </Link>
               <Link to="/tools/gaming-security-checkup" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
                 <div className="flex justify-between items-center">
@@ -89,12 +82,19 @@ export function HeroCommandCenter() {
                 </div>
                 <p className="text-zinc-500 text-xs mt-1">Self-reported checklist — three prioritized actions.</p>
               </Link>
-              <Link to="/tools/scam-check" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
+              <Link to="/recover" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
                 <div className="flex justify-between items-center">
-                  <span className="text-zinc-200 text-sm font-medium">Scam checker</span>
-                  <span className="font-mono text-[#39FF14] text-sm">Paste a link</span>
+                  <span className="text-zinc-200 text-sm font-medium">Account recovery</span>
+                  <span className="font-mono text-[#39FF14] text-sm">Playbooks</span>
                 </div>
-                <p className="text-zinc-500 text-xs mt-1">Check DMs, giveaways, and login pages before you click.</p>
+                <p className="text-zinc-500 text-xs mt-1">Verified steps for Steam, Discord, PlayStation, Xbox, Epic and Riot.</p>
+              </Link>
+              <Link to="/games" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
+                <div className="flex justify-between items-center">
+                  <span className="text-zinc-200 text-sm font-medium">Security grades</span>
+                  <span className="font-mono text-[#39FF14] text-sm">15 titles</span>
+                </div>
+                <p className="text-zinc-500 text-xs mt-1">Document-based grades on account controls and breach history.</p>
               </Link>
             </div>
           </div>

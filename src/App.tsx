@@ -226,17 +226,17 @@ const App = () => (
                     <Route path="/breach-sim" element={<BreachSim />} />
                     <Route path="/security-score" element={<SecurityScore />} />
                     <Route path="/live-threat-dashboard" element={<LiveThreatDashboard />} />
-                    <Route path="/subscription" element={<SubscriptionPlans />} />
-                     <Route path="/subscription/management" element={<SubscriptionManagement />} />
-                     <Route path="/forums" element={<CommunityForums />} />
-                    <Route path="/tools/security-scanner" element={<SecurityScanner />} />
-                    {/* /tools is the tool catalog; threat dashboard lives at /tools/security-hub */}
+                    {/* P0 honesty: shells redirect — no fake product surfaces in the primary graph */}
+                    <Route path="/subscription" element={<Navigate to="/newsletter" replace />} />
+                     <Route path="/subscription/management" element={<Navigate to="/newsletter" replace />} />
+                     <Route path="/forums" element={<Navigate to="/" replace />} />
+                    <Route path="/tools/security-scanner" element={<Navigate to="/tools" replace />} />
                     <Route path="/tools" element={<ToolsHub />} />
-                    <Route path="/tools/security-hub" element={<SecurityHub />} />
+                    <Route path="/tools/security-hub" element={<Navigate to="/tools" replace />} />
                     <Route path="/tools-old" element={<Navigate to="/tools" replace />} />
-                    <Route path="/api" element={<APIAccess />} />
-                    <Route path="/mobile" element={<MobileApp />} />
-                    <Route path="/podcasts" element={<PodcastPlatform />} />
+                    <Route path="/api" element={<Navigate to="/" replace />} />
+                    <Route path="/mobile" element={<Navigate to="/" replace />} />
+                    <Route path="/podcasts" element={<Navigate to="/" replace />} />
                     <Route path="/search" element={<AdvancedSearch />} />
                     <Route path="/live-updates" element={<LiveUpdatesFeed />} />
                      <Route path="/ai-pulse" element={<AIPulse />} />
@@ -292,11 +292,11 @@ const App = () => (
                      <Route path="/learn/nexus-path" element={<NexusPath />} />
                      <Route path="/pulse/nexus-pulse" element={<NexusPulse />} />
                     {/* Security Tools Suite */}
-                    <Route path="/tools/ioc-lookup" element={<IOCLookup />} />
+                    <Route path="/tools/ioc-lookup" element={<Navigate to="/tools" replace />} />
                     <Route path="/tools/scam-check" element={<ScamChecker />} />
                     <Route path="/tools/gaming-security-checkup" element={<GamingSecurityCheckup />} />
                     <Route path="/tools/breach-explainer" element={<BreachExplainer />} />
-                    <Route path="/tools/ai-tool-finder" element={<AIToolFinder />} />
+                    <Route path="/tools/ai-tool-finder" element={<Navigate to="/tools" replace />} />
                     <Route path="/tools/patch-risk-tracker" element={<PatchRiskTracker />} />
                     <Route path="/tools/anti-cheat-matrix" element={<AntiCheatMatrix />} />
                     <Route path="/readiness" element={<ReadinessHub />} />
@@ -304,17 +304,16 @@ const App = () => (
                     <Route path="/tools/zero-trust-quiz" element={<ZeroTrustQuiz />} />
                     <Route path="/tools/exploit-risk-meter" element={<ExploitRiskMeter />} />
                     <Route path="/tools/pc-builder" element={<PCBuilder />} />
-                    <Route path="/tools/sentiment-analyzer" element={<SentimentAnalyzer />} />
-                    <Route path="/tools/news-personalizer" element={<NewsPersonalizer />} />
-                    <Route path="/tools/recommendation-engine" element={<RecommendationEngine />} />
-                    <Route path="/tools/threat-scanner" element={<ThreatScanner />} />
-                    <Route path="/tools/community-moderator" element={<CommunityModerator />} />
+                    <Route path="/tools/sentiment-analyzer" element={<Navigate to="/tools" replace />} />
+                    <Route path="/tools/news-personalizer" element={<Navigate to="/tools" replace />} />
+                    <Route path="/tools/recommendation-engine" element={<Navigate to="/tools" replace />} />
+                    <Route path="/tools/threat-scanner" element={<Navigate to="/tools" replace />} />
+                    <Route path="/tools/community-moderator" element={<Navigate to="/tools" replace />} />
                     <Route path="/tools/gaming-copilot" element={<GamingCopilot />} />
-                    <Route path="/tools/release-predictor" element={<ReleasePredictor />} />
-                    {/* Nexus v3.0 AI Modules */}
-                    <Route path="/security-profile" element={<NexusSecurityProfilePage />} />
-                    <Route path="/community-threats" element={<CommunityThreats />} />
-                    <Route path="/nexus-studio" element={<NexusStudio />} />
+                    <Route path="/tools/release-predictor" element={<Navigate to="/tools" replace />} />
+                    <Route path="/security-profile" element={<Navigate to="/tools/gaming-security-checkup" replace />} />
+                    <Route path="/community-threats" element={<Navigate to="/threats" replace />} />
+                    <Route path="/nexus-studio" element={<Navigate to="/" replace />} />
 
                     {/* Recovery Hub Routes (canonical /recover) */}
                     <Route path="/recover" element={<RecoveryHub />} />

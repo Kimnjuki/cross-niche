@@ -198,9 +198,10 @@ export default function Index() {
         <section className="container mx-auto px-4 py-16 max-w-7xl text-center">
           <p className="text-zinc-500 mb-8 font-mono text-sm">Content loading — check back shortly or explore below.</p>
           <div className="flex flex-wrap justify-center gap-3 mb-10">
-            <Link to="/threats" className="px-4 py-2 border border-[#00F0FF] text-[#00F0FF] font-mono text-sm hover:bg-[rgba(0,240,255,0.08)]">Threat Report</Link>
-            <Link to="/gaming" className="px-4 py-2 border border-[#FF007A] text-[#FF007A] font-mono text-sm hover:bg-[rgba(255,0,122,0.08)]">Gaming Security</Link>
-            <Link to="/recover" className="px-4 py-2 border border-[#39FF14] text-[#39FF14] font-mono text-sm hover:bg-[rgba(57,255,20,0.08)]">Recovery</Link>
+            <Link to="/safety" className="px-4 py-2 border border-[#00F0FF] text-[#00F0FF] font-mono text-sm hover:bg-[rgba(0,240,255,0.08)]">Check safety</Link>
+            <Link to="/tools/gaming-security-checkup" className="px-4 py-2 border border-[#FF007A] text-[#FF007A] font-mono text-sm hover:bg-[rgba(255,0,122,0.08)]">Checkup</Link>
+            <Link to="/recover" className="px-4 py-2 border border-[#39FF14] text-[#39FF14] font-mono text-sm hover:bg-[rgba(57,255,20,0.08)]">Recover</Link>
+            <Link to="/games" className="px-4 py-2 border border-[#A855F7] text-[#A855F7] font-mono text-sm hover:bg-[rgba(168,85,247,0.08)]">Grades</Link>
           </div>
           <SecurityToolsStrip className="max-w-2xl mx-auto text-left" />
         </section>
@@ -283,29 +284,29 @@ export default function Index() {
               Protect your accounts
             </h2>
             <Link to="/tools" className="flex items-center gap-1 text-xs font-mono text-[#FF007A]/70 hover:text-[#FF007A]">
-              All tools <ChevronRight className="h-3 w-3" />
+              Honest tools <ChevronRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Link to="/tools/scam-check" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#00F0FF]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+            <Link to="/safety" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#00F0FF]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
               <Shield className="w-6 h-6 text-[#00F0FF] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Scam Checker</span>
-              <span className="text-xs text-zinc-500">Paste a link or DM before you click</span>
+              <span className="text-sm font-medium text-white mb-1">Check safety</span>
+              <span className="text-xs text-zinc-500">Link, mod, and giveaway verdicts</span>
             </Link>
             <Link to="/tools/gaming-security-checkup" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#39FF14]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
               <Target className="w-6 h-6 text-[#39FF14] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Security Checkup</span>
+              <span className="text-sm font-medium text-white mb-1">Checkup</span>
               <span className="text-xs text-zinc-500">3-minute protection checklist</span>
             </Link>
-            <Link to="/tools/anti-cheat-matrix" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#FF007A]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+            <Link to="/recover" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#FF007A]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
               <Activity className="w-6 h-6 text-[#FF007A] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Anti-Cheat Matrix</span>
-              <span className="text-xs text-zinc-500">Secure Boot, TPM, Linux gates</span>
+              <span className="text-sm font-medium text-white mb-1">Recover</span>
+              <span className="text-xs text-zinc-500">Steam, Discord, console playbooks</span>
             </Link>
-            <Link to="/threats" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#A855F7]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
+            <Link to="/games" className="group flex flex-col items-center p-4 rounded-lg border border-zinc-800 hover:border-[#A855F7]/40 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all text-center">
               <Zap className="w-6 h-6 text-[#A855F7] mb-2" />
-              <span className="text-sm font-medium text-white mb-1">Threat Report</span>
-              <span className="text-xs text-zinc-500">Exploits that actually hit players</span>
+              <span className="text-sm font-medium text-white mb-1">Grades</span>
+              <span className="text-xs text-zinc-500">Documented platform security grades</span>
             </Link>
           </div>
         </div>
@@ -386,57 +387,6 @@ export default function Index() {
                 <NewsletterForm variant="default" />
               </div>
             </aside>
-          </div>
-        </div>
-      </section>
-
-      {/* Nexus Security Suite + Community Watch strip */}
-      <section className="bg-[#0A0A0B] border-b border-[#27272A] py-8">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Security Profile CTA */}
-            <Link
-              to="/security-profile"
-              className="group flex items-start gap-4 p-5 rounded-xl border border-[#00F0FF]/20 bg-gradient-to-br from-[#00F0FF]/5 to-black hover:border-[#00F0FF]/40 transition-all"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/30 flex items-center justify-center shrink-0">
-                <Shield className="w-5 h-5 text-[#00F0FF]" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-sm font-bold text-white">Nexus Security Profile</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/30">New</span>
-                </div>
-                <p className="text-xs text-gray-400">
-                  Your unified AI-powered security posture — risk score, top threats, game copilot, and learning missions in one place.
-                </p>
-                <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#00F0FF] group-hover:gap-2 transition-all">
-                  Start my profile <ChevronRight className="w-3 h-3" />
-                </span>
-              </div>
-            </Link>
-
-            {/* Community Watch CTA */}
-            <Link
-              to="/community-threats"
-              className="group flex items-start gap-4 p-5 rounded-xl border border-[#FF007A]/20 bg-gradient-to-br from-[#FF007A]/5 to-black hover:border-[#FF007A]/40 transition-all"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#FF007A]/10 border border-[#FF007A]/30 flex items-center justify-center shrink-0">
-                <Users className="w-5 h-5 text-[#FF007A]" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-sm font-bold text-white">Community Watch</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FF007A]/10 text-[#FF007A] border border-[#FF007A]/30">Live</span>
-                </div>
-                <p className="text-xs text-gray-400">
-                  Crowd-sourced threat reports from gamers. Submit suspicious links, mods, or scams — upvote to triage emerging threats.
-                </p>
-                <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#FF007A] group-hover:gap-2 transition-all">
-                  View threat reports <ChevronRight className="w-3 h-3" />
-                </span>
-              </div>
-            </Link>
           </div>
         </div>
       </section>

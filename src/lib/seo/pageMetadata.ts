@@ -137,7 +137,7 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
   },
   '/tools': {
     title: 'Free Gaming Security Tools Catalog | The Grid Nexus',  // 53 chars
-    description: 'Free gaming security tools: Anti-Cheat Compatibility Matrix, Scam Checker, Gaming Security Checkup, Steam Scanner, and more. Protect your accounts in minutes.',
+    description: 'Free gaming security tools: Gaming Security Checkup, Steam checklist, Scam Checker, and Anti-Cheat Matrix. Honest self-audits — nothing stored.',
     h1: 'Gaming Security Tools Catalog',
   },
   '/tools/anti-cheat-matrix': {

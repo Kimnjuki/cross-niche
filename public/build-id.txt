@@ -1,2 +1,3 @@
-﻿bust=2026-12-09-option-a-origin-verify
+﻿bust=2026-12-15-p0-honesty-funnel
 purpose=coolify-force-rebuild-marker
+built_at=2026-12-15T02:15:00Z

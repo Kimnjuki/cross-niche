@@ -311,7 +311,7 @@ export default function GamingCopilot() {
     {
       id: 'system-welcome',
       role: 'assistant',
-      content: `Hey there! I'm **Nexus Copilot** — your AI gaming intelligence assistant.
+      content: `Hey there! I'm **Nexus FAQ** — a rule-based gaming security Q&A helper.
 
 I can help you with:
 • 🛡️ **Gaming account security** (2FA, phishing, Steam Guard)
@@ -406,7 +406,7 @@ I can help you with:
       {
         id: 'system-welcome',
         role: 'assistant',
-        content: `Hey there! I'm **Nexus Copilot** — your AI gaming intelligence assistant.
+        content: `Hey there! I'm **Nexus FAQ** — a rule-based gaming security Q&A helper.
 
 I can help you with:
 • 🛡️ **Gaming account security** (2FA, phishing, Steam Guard)
@@ -425,27 +425,28 @@ I can help you with:
   }, []);
 
   return (
-    <ErrorBoundary toolName="Gaming Copilot">
+    <ErrorBoundary toolName="Gaming Security FAQ">
       <Layout>
         <SEO
-          title="Gaming Copilot AI — The Grid Nexus"
-          description="Rule-based Q&A assistant for common gaming security questions, backed by a curated knowledge base."
+          title="Gaming Security FAQ — The Grid Nexus"
+          description="Rule-based Q&A for common gaming security questions from a curated knowledge base — not a live AI model."
+          noindex
         />
         <div className="min-h-screen bg-[#0B0E14] text-gray-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
             {/* Header */}
             <div className="flex items-center gap-4">
-              <Link to="/tools/security-scanner" className="text-gray-400 hover:text-white transition-colors">
+              <Link to="/tools" className="text-gray-400 hover:text-white transition-colors">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
               <div className="flex-1">
                 <h1 className="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
                   <Bot className="w-7 h-7 text-[#B026FF]" />
-                  Gaming Copilot
+                  Gaming Security FAQ
                 </h1>
                 <p className="text-gray-400 mt-1">
-                  Rule-based Q&A assistant for common gaming security questions — not a live AI model.
+                  Rule-based Q&A from a curated knowledge base — not a live AI model and not a scanner.
                 </p>
               </div>
               <Button variant="outline" size="sm" onClick={reset} className="border-gray-700 shrink-0">
@@ -547,7 +548,7 @@ I can help you with:
                 <div className="flex gap-2">
                   <Input
                     ref={inputRef}
-                    aria-label="Message to Gaming Copilot"
+                    aria-label="Message to Gaming Security FAQ"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}

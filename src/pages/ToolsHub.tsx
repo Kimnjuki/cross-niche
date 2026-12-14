@@ -6,7 +6,7 @@ import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Shield, Gamepad2, Search, Bot, ArrowRight, LifeBuoy, Lock, BarChart3, AlertTriangle, Download } from 'lucide-react';
+import { Shield, Gamepad2, Bot, LifeBuoy, Lock, BarChart3, AlertTriangle, Download } from 'lucide-react';
 
 const tools = [
   {
@@ -24,9 +24,9 @@ const tools = [
     href: '/tools/steam-scanner',
     icon: Shield,
     name: 'Steam Security Scanner',
-    tagline: 'Steam account health check',
+    tagline: 'Steam account checklist',
     description:
-      '10 checks in 2 minutes: Steam Guard, API key exposure, trade confirmation, privacy settings and more, with exact fix steps.',
+      '10 self-report checks in 2 minutes: Steam Guard, API key exposure, trade confirmation, privacy settings and more, with exact fix steps. Not a live Steam API scan.',
     badge: 'Free',
     badgeVariant: 'outline' as const,
     iconColor: 'text-gaming',
@@ -43,47 +43,14 @@ const tools = [
     iconColor: 'text-gaming',
   },
   {
-    href: '/tools/gaming-copilot',
-    icon: Bot,
-    name: 'Gaming Copilot',
-    tagline: 'Gaming security Q&A',
-    description:
-      'Rule-based Q&A assistant for common gaming security questions. Answers come from a curated knowledge base, not a live AI model.',
-    badge: 'FAQ',
-    badgeVariant: 'default' as const,
-    iconColor: 'text-[#B026FF]',
-  },
-  {
-    href: '/tools/threat-scanner',
-    icon: Search,
-    name: 'Real-Time Threat Scanner',
-    tagline: 'Server/domain threat scan',
-    description:
-      'Check a domain or IP for known CVEs, open ports, misconfigurations, and threat-intel indicators. Results are indicative, not a clearance.',
-    badge: 'Internal',
-    badgeVariant: 'default' as const,
-    iconColor: 'text-security',
-  },
-  {
-    href: '/tools/patch-risk-tracker',
-    icon: AlertTriangle,
-    name: 'Patch Risk Tracker',
-    tagline: 'Patch vulnerability tracking',
-    description:
-      'Track which game patches introduce security risks, with CVE references and suggested rollback or mitigation steps.',
-    badge: 'Guide',
-    badgeVariant: 'outline' as const,
-    iconColor: 'text-security',
-  },
-  {
     href: '/tools/anti-cheat-matrix',
     icon: Shield,
     name: 'Anti-Cheat Compatibility Matrix',
     tagline: 'Hardware & anti-cheat readiness',
     description:
-      'Search a game and check Secure Boot, TPM, Linux/Steam Deck, VM, and overlay compatibility before you buy or install — source-linked, no credentials. Pair with VAN 9001/9003 and COD attestation fix guides.',
-    badge: 'New',
-    badgeVariant: 'default' as const,
+      'Search a game and check Secure Boot, TPM, Linux/Steam Deck, VM, and overlay compatibility before you buy or install — source-linked, no credentials.',
+    badge: 'Free',
+    badgeVariant: 'outline' as const,
     iconColor: 'text-gaming',
   },
   {
@@ -92,19 +59,8 @@ const tools = [
     name: 'Security Readiness Cards',
     tagline: 'Day-one launch checklists',
     description:
-      'Pre-launch and day-one cards for major titles: anti-cheat gates, Secure Boot/TPM, known errors, account risks, and official sources — then jump into a personalized matrix scan.',
-    badge: 'New',
-    badgeVariant: 'default' as const,
-    iconColor: 'text-gaming',
-  },
-  {
-    href: '/tools/breach-explainer',
-    icon: LifeBuoy,
-    name: 'Breach Explainer',
-    tagline: 'Understand past breaches',
-    description:
-      'Plain-language explanations of major gaming-related data breaches: what was exposed, what to do, and whether your accounts are likely affected.',
-    badge: 'Guide',
+      'Pre-launch and day-one cards for major titles: anti-cheat gates, Secure Boot/TPM, known errors, account risks, and official sources.',
+    badge: 'Free',
     badgeVariant: 'outline' as const,
     iconColor: 'text-gaming',
   },
@@ -120,26 +76,15 @@ const tools = [
     iconColor: 'text-gaming',
   },
   {
-    href: '/tools/sentiment-analyzer',
-    icon: BarChart3,
-    name: 'Game Sentiment Analyzer',
-    tagline: 'Review intelligence',
+    href: '/tools/gaming-copilot',
+    icon: Bot,
+    name: 'Gaming Security FAQ',
+    tagline: 'Rule-based Q&A',
     description:
-      'Aggregate player sentiment about a game\'s security, privacy, and monetization practices from public reviews and discussions.',
-    badge: 'Research',
+      'Curated answers to common gaming security questions from a fixed knowledge base — not a live AI model and not a scanner.',
+    badge: 'FAQ',
     badgeVariant: 'outline' as const,
-    iconColor: 'text-security',
-  },
-  {
-    href: '/tools/release-predictor',
-    icon: ArrowRight,
-    name: 'Game Release Predictor',
-    tagline: 'Launch risk signals',
-    description:
-      'Signal-based predictions for upcoming game releases: timing, platform, and potential security risks at launch.',
-    badge: 'Research',
-    badgeVariant: 'outline' as const,
-    iconColor: 'text-security',
+    iconColor: 'text-[#B026FF]',
   },
 ];
 
@@ -172,9 +117,9 @@ export default function ToolsHub() {
     <Layout>
       <SEOHead
         title="Free Gaming Security Tools | The Grid Nexus"
-        description="Free browser-based gaming security tools: account checkup, Steam scanner, IOC lookup and gaming copilot. No account required, nothing stored."
-        keywords={['gaming security tools', 'account checkup', 'steam scanner', 'ioc lookup', 'gaming copilot']}
-        url={typeof window !== 'undefined' ? window.location.href : ''}
+        description="Free browser-based gaming security tools: account checkup, Steam checklist, scam check, and anti-cheat matrix. No account required, nothing stored."
+        keywords={['gaming security tools', 'account checkup', 'steam scanner', 'scam check', 'anti-cheat matrix']}
+        url="https://thegridnexus.com/tools"
         type="website"
       />
 

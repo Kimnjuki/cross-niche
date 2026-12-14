@@ -1,14 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Shield, Search, Lock, Gamepad2, AlertTriangle, Wrench, BookOpen } from 'lucide-react';
+import { Shield, Wrench, Lock, Gamepad2 } from 'lucide-react';
 
 const STEPS = [
-  { href: '/safety', label: 'Is it safe?', icon: Shield },
-  { href: '/tools/scam-check', label: 'Scam Checker', icon: Search },
-  { href: '/recover', label: 'Recovery', icon: Lock },
-  { href: '/games', label: 'Security Grades', icon: Gamepad2 },
-  { href: '/threats', label: 'Threat Report', icon: AlertTriangle },
+  { href: '/safety', label: 'Check safety', icon: Shield },
   { href: '/tools/gaming-security-checkup', label: 'Checkup', icon: Wrench },
-  { href: '/gaming/security', label: 'Guides', icon: BookOpen },
+  { href: '/recover', label: 'Recover', icon: Lock },
+  { href: '/games', label: 'Grades', icon: Gamepad2 },
 ] as const;
 
 interface PlayerFunnelStripProps {
@@ -30,9 +27,7 @@ export function PlayerFunnelStrip({
       <h2 className="font-display font-bold text-xl mb-4">{title}</h2>
       <div className="flex flex-wrap gap-3">
         {STEPS.map(({ href, label, icon: Icon }) => {
-          const active =
-            current === href ||
-            (href === '/gaming/security' && (current === '/guides' || current === '/gaming/security'));
+          const active = current === href;
           if (active) {
             return (
               <span

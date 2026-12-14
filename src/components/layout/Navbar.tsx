@@ -67,28 +67,17 @@ function NotificationsDropdown() {
 
 /**
  * Single primary IA for desktop + mobile (Option A: trust layer for gamers).
- * Order mirrors the job funnel: safe? → check → recover → grades → threats → harden → learn.
+ * Order mirrors the job funnel: safe? → checkup → recover → grades.
  */
 const navLinks: { href: string; label: string; color: string; external?: boolean }[] = [
-  { href: '/safety', label: 'Is it safe?', color: 'text-emerald' },
-  { href: '/tools/scam-check', label: 'Scam Checker', color: 'text-primary' },
-  { href: '/recover', label: 'Recovery', color: 'text-primary' },
-  { href: '/games', label: 'Security Grades', color: 'text-cyan' },
-  { href: '/threats', label: 'Threat Report', color: 'text-violet' },
+  { href: '/safety', label: 'Check safety', color: 'text-emerald' },
   { href: '/tools/gaming-security-checkup', label: 'Checkup', color: 'text-primary' },
-  { href: '/tools', label: 'Tools', color: 'text-primary' },
-  { href: '/gaming/security', label: 'Guides', color: 'text-primary' },
+  { href: '/recover', label: 'Recover', color: 'text-primary' },
+  { href: '/games', label: 'Grades', color: 'text-cyan' },
 ];
 
 /** Same model as desktop — do not diverge IA by viewport. */
 const mobilePrimaryLinks = navLinks;
-
-const roleFilters = [
-  { id: 'all', label: 'All Roles' },
-  { id: 'streamer', label: 'Streamer' },
-  { id: 'sysadmin', label: 'SysAdmin' },
-  { id: 'gamer', label: 'Gamer' },
-];
 
 // Generate breadcrumbs from current path
 const getBreadcrumbs = (pathname: string) => {
@@ -125,7 +114,7 @@ export function Navbar() {
           <div className="flex items-center justify-between h-16">
             <div className="w-8 h-8 rounded-lg bg-muted animate-pulse"></div>
             <div className="hidden md:flex items-center gap-8">
-              {['Gaming Security','Grades','Threat Report','Checkup','Tools','Guides'].map((_, i) => (
+              {['Check safety', 'Checkup', 'Recover', 'Grades'].map((_, i) => (
                 <div key={i} className="h-6 w-16 bg-muted rounded animate-pulse"></div>
               ))}
             </div>
