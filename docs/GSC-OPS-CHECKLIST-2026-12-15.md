@@ -2,6 +2,29 @@
 
 Do these in Google Search Console (cannot be automated from the repo).
 
+## 0. Deploy gate (do this first)
+
+Live checks after Coolify finishes the latest `main` SHA:
+
+```bash
+curl -s https://thegridnexus.com/build-id.txt
+# MUST be plain text, e.g. bust=2026-12-15-p0-honesty-funnel
+# If you get HTML, the SPA fallback is wrong — do not Request indexing yet.
+
+curl -sI https://thegridnexus.com/games/xbox
+# expect HTTP 200
+
+curl -sI https://thegridnexus.com/tools/threat-scanner
+# expect 301/302 → /tools
+
+curl -sI https://thegridnexus.com/forums
+# expect redirect → /
+```
+
+As of the Phase-1 continuation pass, production was still serving HTML for
+`/build-id.txt` and 404 for `/games/xbox` — treat that as **deploy incomplete /
+rolled back** until the gate passes.
+
 ## 1. Export Coverage (required baseline)
 
 Performance-only exports are insufficient. In GSC:

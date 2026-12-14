@@ -2,6 +2,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
+import { MoneyHubLinks } from '@/components/navigation/MoneyHubLinks';
 import { Link } from 'react-router-dom';
 import safetyData from '@/data/safety-verdicts.json';
 
@@ -74,6 +75,7 @@ export default function SafetyHub() {
           ))}
         </div>
 
+        <MoneyHubLinks current="/safety" />
         <PlayerFunnelStrip current="/safety" />
       </div>
     </Layout>

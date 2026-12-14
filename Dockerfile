@@ -6,7 +6,8 @@
 FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
-ARG COOLIFY_BUILD_BUST=2026-12-09-option-a-origin-verify
+# Bump this whenever Coolify incorrectly CACHEs `COPY . .` across real source changes.
+ARG COOLIFY_BUILD_BUST=2026-12-15-p0-honesty-funnel
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
 # Always deploy with Force Rebuild. Verify: curl.exe -s https://thegridnexus.com/build-id.txt
@@ -87,13 +88,14 @@ RUN node scripts/generate-llms-full.mjs || true
 # access at build time) and MUST run, otherwise the sitemap advertises URLs
 # (/games/*, /platforms/*, /recover/*, /anti-cheat, /tools/scam-check, ...)
 # that 404 because their dist/ files were never generated.
-RUN node scripts/generate-game-pages.mjs || true
-RUN node scripts/generate-threat-page.mjs || true
-RUN node scripts/generate-research-report.mjs || true
-RUN node scripts/generate-recovery-pages.mjs || true
-RUN node scripts/generate-platform-hubs.mjs || true
-RUN node scripts/generate-trust-pages.mjs || true
-RUN node scripts/generate-safety-pages.mjs || true
+# Fatal: sitemap and /games/* 404s when these silently fail (|| true hid Xbox 404s).
+RUN node scripts/generate-game-pages.mjs
+RUN node scripts/generate-threat-page.mjs
+RUN node scripts/generate-research-report.mjs
+RUN node scripts/generate-recovery-pages.mjs
+RUN node scripts/generate-platform-hubs.mjs
+RUN node scripts/generate-trust-pages.mjs
+RUN node scripts/generate-safety-pages.mjs
 # Export matrix JSON from TypeScript source so /data/anti-cheat-matrix.json
 # exists even if public/data was missing from the build context.
 RUN npx tsx scripts/export-anti-cheat-matrix.ts

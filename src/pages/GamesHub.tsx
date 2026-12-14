@@ -2,6 +2,7 @@
 import { SEOHead } from '@/components/seo/SEOHead';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
+import { MoneyHubLinks } from '@/components/navigation/MoneyHubLinks';
 import { Link } from 'react-router-dom';
 
 const GAMES = [
@@ -135,6 +136,7 @@ export default function GamesHub() {
           </p>
         </div>
 
+        <MoneyHubLinks current="/games" />
         <PlayerFunnelStrip current="/games" />
       </div>
     </Layout>

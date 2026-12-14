@@ -46,12 +46,12 @@ export const BASE_URL = 'https://thegridnexus.com';
 
 /** Hub links reused by many routes so internal linking is never route-local. */
 const CORE_HUBS = [
-  { href: '/gaming', label: 'Gaming Security' },
+  { href: '/safety', label: 'Check safety' },
+  { href: '/tools/gaming-security-checkup', label: 'Security Checkup' },
+  { href: '/recover', label: 'Recovery' },
   { href: '/games', label: 'Security Grades' },
   { href: '/threats', label: 'Gamer Threat Report' },
-  { href: '/recover', label: 'Recovery' },
-  { href: '/platforms', label: 'Platform Security' },
-  { href: '/tools/gaming-security-checkup', label: 'Security Checkup' },
+  { href: '/data', label: 'Open data' },
 ];
 
 /** @type {RouteMeta[]} */
