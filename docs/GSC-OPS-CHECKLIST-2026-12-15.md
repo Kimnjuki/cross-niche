@@ -48,6 +48,16 @@ For each issue still reported from the broken era:
 | Not found (404) | Validate Fix |
 | Duplicate without user-selected canonical | Validate Fix |
 | Page with redirect | Usually ignore (correct 301s) |
+| Excluded by ‘noindex’ tag | **Only** if live HTML is now `index,follow` (see §2a) |
+
+### 2a. “Excluded by noindex” — triage (Dec 15 examples)
+
+| URL | Live robots (now) | Action |
+|-----|-------------------|--------|
+| `/pillar/gaming-security` | `index, follow` + in sitemap | **Validate Fix**, then Request indexing (money hub) |
+| `/article/vpn-gaming-security-latency-test-2026` | `noindex, follow` (off-niche demotion in `scripts/lib/off-niche-articles.mjs`) | **Do nothing** — exclusion is correct; do not request indexing |
+
+Rule: if View Source still shows `noindex`, leave it. If it shows `index, follow`, Validate Fix.
 
 ## 3. Request indexing — money URLs only
 
