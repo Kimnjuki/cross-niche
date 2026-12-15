@@ -3,15 +3,18 @@
 **Confirmed loop source:** Coolify Traefik proxy, not app code.
 
 ## Apply this in Coolify UI
-1. Open Coolify → your application → **Deployments** → select current deployment → **Advanced**.
-2. Find these labels and change the `middlewares=` values from `redirect-to-https` to `gzip`:
-   - `traefik.http.routers.http-0-x2njvj4owio2rehys3l97m81.middlewares`
-   - `traefik.http.routers.http-1-x2njvj4owio2rehys3l97m81.middlewares`
-3. Delete the redirect middleware definition label if present:
+1. Open Coolify → **cross-niche** (`zwcoj7cfqzxpsli2xktdfgdn`) → **Advanced** / labels.
+2. HTTP routers must use **gzip-sse** (not `redirect-to-https`):
+   - `traefik.http.routers.http-0-zwcoj7cfqzxpsli2xktdfgdn.middlewares=gzip-sse`
+   - `traefik.http.routers.http-1-zwcoj7cfqzxpsli2xktdfgdn.middlewares=gzip-sse`
+3. Do **not** re-add:
    - `traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https`
-4. Keep gzip middleware:
-   - `traefik.http.middlewares.gzip.compress=true`
-5. Save and redeploy.
+4. Keep:
+   - `traefik.http.middlewares.gzip-sse.compress.excludedcontenttypes=text/event-stream`
+5. Save and redeploy only if labels drifted. (Server was patched 2026-12-15.)
+
+**Do not** revive the old app uuid `x2njvj4owio2rehys3l97m81` or give it
+`thegridnexus.com` again — dual Host rules caused the Nov-26 “rollback” loop.
 
 ## Why
 Cloudflare Flexible sends HTTPS requests to origin as HTTP on port 80. If Traefik redirects that back to HTTPS, it loops forever. Use `gzip` instead so Traefik passes requests through; nginx handles direct-origin HTTP→HTTPS only when `CF-Ray` is absent.

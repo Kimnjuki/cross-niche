@@ -82,6 +82,30 @@ no hardcoded key fallback in the image — missing env disables Clerk sign-in.
 
 After changing the key, deploy with **Force Rebuild**.
 
+## Root cause fixed 2026-12-15 (dual Traefik Host)
+
+Two containers both advertised `Host(thegridnexus.com)` to Traefik:
+
+| UUID | Role | Symptom |
+|------|------|---------|
+| `x2njvj4owio2rehys3l97m81` | Orphan Nov 26 stack | `last-modified: 26 Nov 2026`, Clarity `tag/'+i`, no `build-id` |
+| `zwcoj7cfqzxpsli2xktdfgdn` | Live app (current) | Correct builds with entrypoint gate |
+
+Same-SHA “Build step skipped” redeploys looked like image rollback, but Traefik
+was simply load-balancing / preferring the orphan. Fixes applied on the server:
+
+1. Stopped and removed the `x2njvj4…` container; moved its Coolify app dir to
+   `x2njvj4….BAK-20261215`.
+2. Pointed Coolify DB `applications.id=1` uuid/name at `zwcoj7cf…` / `cross-niche`.
+3. Set `disable_build_cache=true` and refreshed Traefik `custom_labels` to
+   **gzip-sse** on HTTP routers (no `redirect-to-https` — Cloudflare Flexible).
+4. Pruned old `zwcoj7cf…` / `x2njvj4…` image tags except the live SHA.
+5. Runtime `docker-entrypoint.sh` refuses to start without `build-id.txt` +
+   fixed Clarity + xbox page.
+
+**Invariant:** exactly one container may have Traefik `Host(thegridnexus.com)`.
+Verify: `docker ps` → inspect labels → only `zwcoj7cf…` matches.
+
 ## Force Rebuild (required when nginx / shells do not update)
 
 Coolify tags production images by **Git commit SHA**. If an image for that SHA

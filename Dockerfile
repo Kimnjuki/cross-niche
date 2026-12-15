@@ -32,7 +32,8 @@ ARG NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
 ARG COOLIFY_URL=https://thegridnexus.com
 ARG COOLIFY_FQDN=thegridnexus.com
 ARG COOLIFY_BRANCH=main
-ARG COOLIFY_RESOURCE_UUID=x2njvj4owio2rehys3l97m81
+# Live Coolify application uuid (was x2njvj4… — that Nov-26 orphan stole Traefik Host routes).
+ARG COOLIFY_RESOURCE_UUID=zwcoj7cfqzxpsli2xktdfgdn
 
 ENV VITE_GA4_MEASUREMENT_ID=$VITE_GA4_MEASUREMENT_ID
 
