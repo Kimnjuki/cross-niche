@@ -105,6 +105,31 @@ Use **Force Rebuild / Rebuild without cache**, or push a new commit that bumps
 shows the expected `bust=` value. A telltale of the bad image is homepage
 `last-modified: Thu, 26 Nov 2026` (and no `Content-Security-Policy` header).
 
+**Observed failure mode (2026-12-15, build “completed” but public unchanged):**
+deploy of `6d140b1` logged `Building docker image completed` + healthy rolling
+update, yet `https://thegridnexus.com` still served Nov 26 HTML, `/forums`
+**200** (repo nginx has `301` → `/`), and `/build-id.txt` SPA HTML. That means
+**public traffic is not hitting the container Coolify just built** (wrong
+Cloudflare origin, a second Coolify app on the same domain, Traefik pointing at
+an old service, or a persistent volume over `/usr/share/nginx/html`).
+
+On the Coolify app → **Terminal** (or SSH to the server):
+
+```bash
+wget -qO- http://127.0.0.1/build-id.txt
+ls /usr/share/nginx/html/games/xbox/index.html
+wget -S -O /dev/null http://127.0.0.1/forums 2>&1 | head
+```
+
+- If **inside** the container `build-id.txt` is correct and `/forums` is **301**,
+  but public is still Nov 26 → fix **routing** (Cloudflare origin IP = this
+  Coolify server; only one app owns `thegridnexus.com`; no stale Traefik
+  router; no storage mount over the html dir).
+- If **inside** the container is also Nov 26 / missing xbox → open **Show Debug
+  Logs** and confirm `coolify-build-bust=…restore-after-skip-2` and the
+  `test -f …/games/xbox/index.html` step ran; then **Rebuild without cache**
+  and `docker rmi` old `zwcoj7cfqzxpsli2xktdfgdn:*` tags.
+
 **Observed failure mode (2026-12-08):** a deploy of a fresh commit SHA still logged
 `Build step skipped` and rolled the site back to an image with
 `last-modified: 26 Nov 2026` (e.g. `/recovery` returned **200** again). Coolify
