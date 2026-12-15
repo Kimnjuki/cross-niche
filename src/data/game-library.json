@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T00:00:00.000Z",
-    "count": 15
+    "generatedAt": "2026-12-15T13:08:17.585Z",
+    "count": 30
   },
   "games": [
     {
@@ -701,6 +701,692 @@
         "storefront"
       ],
       "updatedAt": 1791926368391
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97overwatch2000000000040097584",
+      "aliases": [
+        "OW2",
+        "Overwatch"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Blizzard Entertainment",
+      "genres": [
+        "fps",
+        "hero-shooter"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Overwatch 2",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "positiveThemes": [],
+      "publisher": "Blizzard",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2022,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "Uses Battle.net account security (authenticator app available). Account takeovers usually come from reused passwords and phishing for Battle.net credentials — enable the Blizzard Authenticator.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "overwatch-2",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97destiny200000000000040097584",
+      "aliases": [
+        "D2"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Bungie",
+      "genres": [
+        "fps",
+        "mmo"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Destiny 2",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Bungie",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2017,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "Bungie accounts support Steam/Epic/console linking. Cross-save means a compromise on one platform can expose progress elsewhere — unique passwords and Steam Guard / console 2FA matter.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "destiny-2",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97worldofwarcraft0000040097584",
+      "aliases": [
+        "WoW",
+        "Warcraft"
+      ],
+      "approximateCostUSD": 15,
+      "budgetTier": "subscription",
+      "developer": "Blizzard Entertainment",
+      "genres": [
+        "mmo",
+        "rpg"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "World of Warcraft",
+      "negativeThemes": [],
+      "platforms": [
+        "PC"
+      ],
+      "positiveThemes": [],
+      "publisher": "Blizzard",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2004,
+      "securityGrade": "A",
+      "securityMentionRate": 0,
+      "securityNotes": "Long history of gold-seller malware and credential phishing. Blizzard Authenticator (app or hardware) plus a unique Battle.net password is the baseline; treat random gold websites as malware delivery.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "world-of-warcraft",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97escapefromtarkov000040097584",
+      "aliases": [
+        "EFT",
+        "Tarkov"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Battlestate Games",
+      "genres": [
+        "fps",
+        "extraction"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Escape from Tarkov",
+      "negativeThemes": [],
+      "platforms": [
+        "PC"
+      ],
+      "positiveThemes": [],
+      "publisher": "Battlestate Games",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2017,
+      "securityGrade": "C",
+      "securityMentionRate": 0,
+      "securityNotes": "High-value inventories drive account theft and RMT scams. Battlestate support for recovery is limited compared to Steam — enable any available 2FA, never share screenshots of inventory with traders, and avoid third-party “cheap stash” sites.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "escape-from-tarkov",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97rust000000000000000040097584",
+      "aliases": [
+        "Facepunch Rust"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Facepunch Studios",
+      "genres": [
+        "survival"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Rust",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Facepunch Studios",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2018,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "PC copies sit on Steam (use Steam Guard Mobile Authenticator). Console editions follow Microsoft/Sony account security. Cheating communities and Discord “admin” scams are common attack vectors.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "rust",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97pathofexile20000000040097584",
+      "aliases": [
+        "PoE2",
+        "Path of Exile"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Grinding Gear Games",
+      "genres": [
+        "arpg"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Path of Exile 2",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Grinding Gear Games",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2024,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "GGG accounts and Steam/console links hold valuable currency. Enable account security options, treat trade Discord DMs as phishing risk, and never enter credentials on lookalike trade sites.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "path-of-exile-2",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97finalfantasyxiv0000040097584",
+      "aliases": [
+        "FFXIV",
+        "FF14"
+      ],
+      "approximateCostUSD": 13,
+      "budgetTier": "subscription",
+      "developer": "Square Enix",
+      "genres": [
+        "mmo",
+        "rpg"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Final Fantasy XIV",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Square Enix",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2013,
+      "securityGrade": "A",
+      "securityMentionRate": 0,
+      "securityNotes": "Square Enix One-Time Password (OTP) via app is essential. RMT and phishing for SE accounts are persistent; never buy gil from third parties and lock the account with OTP before linking payment methods.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "final-fantasy-xiv",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97warframe00000000000040097584",
+      "aliases": [],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Digital Extremes",
+      "genres": [
+        "tps",
+        "looter"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Warframe",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "positiveThemes": [],
+      "publisher": "Digital Extremes",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2013,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "Cross-platform save linking increases blast radius of a single compromised platform account. Enable 2FA where offered and treat “free platinum” links as malware.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "warframe",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97diablo4000000000000040097584",
+      "aliases": [
+        "D4",
+        "Diablo 4"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Blizzard Entertainment",
+      "genres": [
+        "arpg"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Diablo IV",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Blizzard",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2023,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "Battle.net account is the control plane. Seasonal RMT and phishing spike around launches — Blizzard Authenticator plus unique password; ignore “boost / carry” sellers asking for login.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "diablo-4",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97pubg000000000000000040097584",
+      "aliases": [
+        "PUBG",
+        "Battlegrounds"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Krafton",
+      "genres": [
+        "battle-royale",
+        "fps"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "PUBG: Battlegrounds",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Krafton",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2017,
+      "securityGrade": "C",
+      "securityMentionRate": 0,
+      "securityNotes": "Long-running cheat ecosystem and account markets. Steam Guard on PC is mandatory; avoid gray-market keys and “recoil script” downloads that are often stealer malware.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "pubg",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97rocketleague0000000040097584",
+      "aliases": [
+        "RL"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Psyonix",
+      "genres": [
+        "sports"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Rocket League",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "positiveThemes": [],
+      "publisher": "Epic Games",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2015,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "Now Epic-account centric. Enable Epic 2FA; item trading and “blueprint” Discord deals are frequent phishing vectors.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "rocket-league",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97deadbydaylight00000040097584",
+      "aliases": [
+        "DbD"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Behaviour Interactive",
+      "genres": [
+        "horror",
+        "asym"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Dead by Daylight",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "positiveThemes": [],
+      "publisher": "Behaviour Interactive",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2016,
+      "securityGrade": "C",
+      "securityMentionRate": 0,
+      "securityNotes": "Cosmetic and account markets attract credential stuffing. Use platform 2FA (Steam/Epic/console) and avoid “free auric cells” sites.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "dead-by-daylight",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97lostark000000000000040097584",
+      "aliases": [],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Smilegate RPG",
+      "genres": [
+        "mmo",
+        "arpg"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Lost Ark",
+      "negativeThemes": [],
+      "platforms": [
+        "PC"
+      ],
+      "positiveThemes": [],
+      "publisher": "Amazon Games",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2019,
+      "securityGrade": "C",
+      "securityMentionRate": 0,
+      "securityNotes": "RMT and phishing are elevated in ARPG-MMO economies. Steam Guard + unique password; treat gold sellers and “bus” services as account-theft risks.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "lost-ark",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97elderscrollsonline0040097584",
+      "aliases": [
+        "ESO"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "ZeniMax Online Studios",
+      "genres": [
+        "mmo",
+        "rpg"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "The Elder Scrolls Online",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "positiveThemes": [],
+      "publisher": "Bethesda Softworks",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2014,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "ESO Plus and crown store value make accounts targets. Enable Bethesda/Steam/console 2FA and never share account for “power leveling.”",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "elder-scrolls-online",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
+    },
+    {
+      "_creationTime": 1797340097584,
+      "_id": "q97helldivers200000000040097584",
+      "aliases": [
+        "HD2"
+      ],
+      "approximateCostUSD": 0,
+      "budgetTier": "free",
+      "developer": "Arrowhead Game Studios",
+      "genres": [
+        "tps",
+        "coop"
+      ],
+      "isSupported": true,
+      "minHardwareTier": "medium",
+      "name": "Helldivers 2",
+      "negativeThemes": [],
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "positiveThemes": [],
+      "publisher": "Sony Interactive Entertainment",
+      "recentSecurityComplaints": [],
+      "recommendedForGoals": [
+        "both"
+      ],
+      "releaseYear": 2024,
+      "securityGrade": "B",
+      "securityMentionRate": 0,
+      "securityNotes": "PC via Steam (Steam Guard) or PSN linking depending on region/policy changes. Watch for phishing around “friend invite / warbond” scams on Discord and Reddit.",
+      "sentimentScores": {
+        "balance": 0.5,
+        "community": 0.5,
+        "gameplay": 0.5,
+        "performance": 0.5,
+        "security": 0.5
+      },
+      "sentimentTrendDirection": "stable",
+      "slug": "helldivers-2",
+      "stylesMatch": [
+        "pc"
+      ],
+      "updatedAt": 1797340097584
     }
   ]
 }

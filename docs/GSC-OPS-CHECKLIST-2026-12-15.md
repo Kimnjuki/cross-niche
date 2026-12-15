@@ -8,7 +8,7 @@ Live checks after Coolify finishes the latest `main` SHA:
 
 ```bash
 curl -s https://thegridnexus.com/build-id.txt
-# MUST be plain text, e.g. bust=2026-12-15-p0-honesty-funnel
+# MUST be plain text, e.g. bust=2026-12-15-entrypoint-gate
 # If you get HTML, the SPA fallback is wrong — do not Request indexing yet.
 
 curl -sI https://thegridnexus.com/games/xbox
@@ -21,9 +21,10 @@ curl -sI https://thegridnexus.com/forums
 # expect redirect → /
 ```
 
-As of the Phase-1 continuation pass, production was still serving HTML for
-`/build-id.txt` and 404 for `/games/xbox` — treat that as **deploy incomplete /
-rolled back** until the gate passes.
+**Deploy gate PASSED (2026-12-15 ~13:04 UTC):** `bust=2026-12-15-entrypoint-gate`,
+xbox 200, forums→/, threat-scanner→/tools, CSP present. Coolify dual-Host
+orphan (`x2njvj4…`) removed — only `zwcoj7cf…` serves thegridnexus.com.
+Proceed with Validate Fix + Request indexing below.
 
 ## 1. Export Coverage (required baseline)
 
@@ -64,7 +65,7 @@ Confirm live:
 
 ```bash
 curl -s https://thegridnexus.com/build-id.txt
-# expect: bust=2026-12-15-p0-honesty-funnel
+# expect: bust=2026-12-15-entrypoint-gate (or later phase2 bust)
 
 curl -sI https://thegridnexus.com/tools/threat-scanner
 # expect: 301/302 → /tools
@@ -72,3 +73,6 @@ curl -sI https://thegridnexus.com/tools/threat-scanner
 curl -sI https://thegridnexus.com/forums
 # expect: redirect → /
 ```
+
+After the Phase-2 grades deploy, optionally also Request indexing once for
+`https://thegridnexus.com/games/overwatch-2` (smoke-test a new grade URL).
