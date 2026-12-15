@@ -9,11 +9,14 @@ FROM node:22-alpine AS build-stage
 # Bump this whenever Coolify incorrectly CACHEs `COPY . .` across real source changes.
 # 2026-12-15: same-SHA redeploy with "Build step skipped" rolled live back to a
 # pre-P0 image (xbox 404, old Clarity concat, no CSP). New SHA forces a real build.
-ARG COOLIFY_BUILD_BUST=2026-12-15-force-rebuild-after-skip
+ARG COOLIFY_BUILD_BUST=2026-12-15-restore-after-skip-2
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
-# Never redeploy the same SHA without Force Rebuild / Rebuild without cache.
-# Verify: curl.exe -s https://thegridnexus.com/build-id.txt
+# CRITICAL: a same-SHA redeploy with "Build step skipped" has TWICE rolled
+# production back to a pre-P0 image (xbox 404, Clarity concat, no CSP) even
+# when that SHA previously passed the live gate. Do NOT click Redeploy on an
+# already-deployed SHA. Push a new commit (bump this ARG) or Force Rebuild
+# without cache. Verify: curl.exe -s https://thegridnexus.com/build-id.txt
 
 # Explicit ARG declarations for Coolify-injected build-time variables.
 # Only safe, non-sensitive vars are declared here. Sensitive API keys must NOT
