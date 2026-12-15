@@ -116,19 +116,30 @@ an old service, or a persistent volume over `/usr/share/nginx/html`).
 On the Coolify app → **Terminal** (or SSH to the server):
 
 ```bash
-wget -qO- http://127.0.0.1/build-id.txt
-ls /usr/share/nginx/html/games/xbox/index.html
-wget -S -O /dev/null http://127.0.0.1/forums 2>&1 | head
+wget -qO- http://127.0.0.1/build-id.txt | head
+ls -la /usr/share/nginx/html/build-id.txt /usr/share/nginx/html/games/xbox/index.html
+grep -o "clarity.ms/tag[^\"]*" /usr/share/nginx/html/index.html | head
+mount | grep -E 'nginx|html' || true
+wget --header='Host: thegridnexus.com' -S -O /dev/null http://127.0.0.1/forums 2>&1 | head
+wget --header='Host: thegridnexus.com' -S -O /dev/null http://127.0.0.1/games/xbox 2>&1 | head
 ```
 
-- If **inside** the container `build-id.txt` is correct and `/forums` is **301**,
-  but public is still Nov 26 → fix **routing** (Cloudflare origin IP = this
-  Coolify server; only one app owns `thegridnexus.com`; no stale Traefik
-  router; no storage mount over the html dir).
-- If **inside** the container is also Nov 26 / missing xbox → open **Show Debug
-  Logs** and confirm `coolify-build-bust=…restore-after-skip-2` and the
-  `test -f …/games/xbox/index.html` step ran; then **Rebuild without cache**
-  and `docker rmi` old `zwcoj7cfqzxpsli2xktdfgdn:*` tags.
+**Confirmed 2026-12-15 terminal result:** running container had **no**
+`build-id.txt` (SPA HTML), Clarity still `tag/'+i`, yet
+`/usr/share/nginx/html/games/xbox/index.html` **existed** — a mixed/stale
+tree that cannot come from a clean `6d140b1+` image build. Treat Coolify
+“Building docker image completed” as untrusted until `/build-id.txt` inside
+the container prints `bust=…`.
+
+**Do this before the next deploy**
+1. Coolify app → **Storages** / volumes: remove any mount on
+   `/usr/share/nginx/html` (a volume keeps Nov 26 files across “new” images).
+2. SSH or server terminal: `docker images | grep zwcoj7cfqzxpsli2xktdfgdn` then
+   `docker rmi` every tag for that repo (or prune unused).
+3. Deploy latest main with **Rebuild without cache**. Debug log must show
+   `coolify-build-bust=…entrypoint-gate` and must **not** say Build step skipped.
+4. After healthy: container terminal `wget -qO- http://127.0.0.1/build-id.txt`
+   must show that bust; public curl must match.
 
 **Observed failure mode (2026-12-08):** a deploy of a fresh commit SHA still logged
 `Build step skipped` and rolled the site back to an image with

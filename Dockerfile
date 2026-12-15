@@ -7,9 +7,10 @@ FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
 # Bump this whenever Coolify incorrectly CACHEs `COPY . .` across real source changes.
-# 2026-12-15: same-SHA redeploy with "Build step skipped" rolled live back to a
-# pre-P0 image (xbox 404, old Clarity concat, no CSP). New SHA forces a real build.
-ARG COOLIFY_BUILD_BUST=2026-12-15-restore-after-skip-2
+# 2026-12-15: container terminal proved running image lacks build-id.txt and still
+# has Clarity concat, despite Coolify "Building docker image completed". Entrypoint
+# now refuses to start without deploy proof so a stale tree cannot pass healthcheck.
+ARG COOLIFY_BUILD_BUST=2026-12-15-entrypoint-gate
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
 # CRITICAL: a same-SHA redeploy with "Build step skipped" has TWICE rolled
@@ -135,8 +136,18 @@ FROM nginx:stable-alpine AS production-stage
 # Copy built files from build stage
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 
-# Copy nginx configuration
+# Copy nginx configuration + start gate
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+
+# Fail the image build if dist proof did not land in the runtime tree
+# (catches bad COPY --from / BuildKit cache reuse).
+RUN test -f /usr/share/nginx/html/build-id.txt \
+    && test -f /usr/share/nginx/html/games/xbox/index.html \
+    && grep -q '^bust=' /usr/share/nginx/html/build-id.txt \
+    && grep -q "https://www.clarity.ms/tag/vd7rgy7tu7" /usr/share/nginx/html/index.html \
+    && ! grep -q "clarity.ms/tag/'+i" /usr/share/nginx/html/index.html \
+    && chmod +x /docker-entrypoint.sh
 
 # Change ownership to non-root user
 RUN chown -R nginx:nginx /usr/share/nginx/html
@@ -155,7 +166,5 @@ USER nginx
 
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
-
-
-
+# Runtime gate: missing build-id / stale Clarity → container exits → healthcheck fails
+ENTRYPOINT ["/docker-entrypoint.sh"]
