@@ -47,7 +47,7 @@ For each issue still reported from the broken era:
 | Redirect error | Validate Fix |
 | Not found (404) | Validate Fix |
 | Duplicate without user-selected canonical | Validate Fix |
-| Page with redirect | Usually ignore (correct 301s) |
+| Page with redirect | **Ignore** when 301 is intentional (see §2b) |
 | Excluded by ‘noindex’ tag | **Only** if live HTML is now `index,follow` (see §2a) |
 
 ### 2a. “Excluded by noindex” — triage (Dec 15 examples)
@@ -58,6 +58,21 @@ For each issue still reported from the broken era:
 | `/article/vpn-gaming-security-latency-test-2026` | `noindex, follow` (off-niche demotion in `scripts/lib/off-niche-articles.mjs`) | **Do nothing** — exclusion is correct; do not request indexing |
 
 Rule: if View Source still shows `noindex`, leave it. If it shows `index, follow`, Validate Fix.
+
+### 2b. “Page with redirect” — triage (Dec 15 examples)
+
+Google lists the **source** URL that 301s; it indexes the **destination** instead.
+That is usually healthy. Do **not** Validate Fix for correct permanent redirects.
+
+| Source URL in GSC | Live behavior | Action |
+|-------------------|---------------|--------|
+| `https://www.thegridnexus.com/` | 301 → `https://thegridnexus.com/` | Ignore (canonical host) |
+| `http://thegridnexus.com/…` | 301 → `https://…` | Ignore (HTTPS upgrade) |
+| `/tech/<slug>` | 301 → `/article/<slug>` | Ignore (legacy niche path) |
+| `/article/…/` (trailing slash) | 301 → slashless canonical | Ignore |
+| `/blog?q=…` | HTTPS + canonical `/blog` | Ignore (query variant) |
+
+Only investigate “Page with redirect” if the chain is a **loop**, **soft 404**, or lands on an unexpected host.
 
 ## 3. Request indexing — money URLs only
 
