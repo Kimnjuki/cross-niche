@@ -94,6 +94,13 @@ No build configuration changed & image found (...:<sha>). Build step skipped.
 Then it only does a rolling restart of the **old layers**. Git pushes alone will
 not fix a bad/stale image for that SHA.
 
+**Observed failure mode (2026-12-15):** redeploy of `53184fe` logged
+`Build step skipped` and rolled live back to a **pre-P0** container (Clarity
+still `tag/'+i`, `/games/xbox` **404**, `/build-id.txt` SPA HTML, no CSP) even
+though an earlier deploy of that SHA had passed the gate. Do not redeploy the
+same SHA unless you also **Force Rebuild / Rebuild without cache**. Prefer a
+new commit that bumps `COOLIFY_BUILD_BUST` in `Dockerfile`.
+
 **Observed failure mode (2026-12-08):** a deploy of a fresh commit SHA still logged
 `Build step skipped` and rolled the site back to an image with
 `last-modified: 26 Nov 2026` (e.g. `/recovery` returned **200** again). Coolify

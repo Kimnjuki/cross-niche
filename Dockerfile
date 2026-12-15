@@ -7,10 +7,13 @@ FROM node:22-alpine AS build-stage
 
 # Build bust: change this value whenever Coolify must not reuse a prior image tag.
 # Bump this whenever Coolify incorrectly CACHEs `COPY . .` across real source changes.
-ARG COOLIFY_BUILD_BUST=2026-12-15-p0-honesty-funnel
+# 2026-12-15: same-SHA redeploy with "Build step skipped" rolled live back to a
+# pre-P0 image (xbox 404, old Clarity concat, no CSP). New SHA forces a real build.
+ARG COOLIFY_BUILD_BUST=2026-12-15-force-rebuild-after-skip
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
-# Always deploy with Force Rebuild. Verify: curl.exe -s https://thegridnexus.com/build-id.txt
+# Never redeploy the same SHA without Force Rebuild / Rebuild without cache.
+# Verify: curl.exe -s https://thegridnexus.com/build-id.txt
 
 # Explicit ARG declarations for Coolify-injected build-time variables.
 # Only safe, non-sensitive vars are declared here. Sensitive API keys must NOT
@@ -89,7 +92,9 @@ RUN node scripts/generate-llms-full.mjs || true
 # (/games/*, /platforms/*, /recover/*, /anti-cheat, /tools/scam-check, ...)
 # that 404 because their dist/ files were never generated.
 # Fatal: sitemap and /games/* 404s when these silently fail (|| true hid Xbox 404s).
-RUN node scripts/generate-game-pages.mjs
+RUN node scripts/generate-game-pages.mjs \
+    && test -f /app/dist/games/xbox/index.html \
+    && test -f /app/dist/games/index.html
 RUN node scripts/generate-threat-page.mjs
 RUN node scripts/generate-research-report.mjs
 RUN node scripts/generate-recovery-pages.mjs
@@ -107,13 +112,19 @@ RUN node scripts/generate-data-asset.mjs
 # loudly rather than silently ship a duplicate-content site.
 RUN node scripts/generate-static-route-shells.mjs
 
+# Reject stale/wrong build contexts (pre-P0 Clarity concat + missing xbox).
+RUN test -f /app/dist/games/xbox/index.html \
+    && grep -q "https://www.clarity.ms/tag/vd7rgy7tu7" /app/dist/index.html \
+    && ! grep -q "clarity.ms/tag/'+i" /app/dist/index.html
+
 # Proof the image is this build (written after all dist generators).
 RUN printf '%s\n' \
       "bust=${COOLIFY_BUILD_BUST}" \
       "purpose=coolify-force-rebuild-marker" \
       "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
       > /app/dist/build-id.txt \
-    && test -f /app/dist/build-id.txt
+    && test -f /app/dist/build-id.txt \
+    && test -f /app/dist/games/xbox/index.html
 
 # Stage 2: Production (Serve with Nginx)
 FROM nginx:stable-alpine AS production-stage
