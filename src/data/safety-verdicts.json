@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-10-20",
-    "count": 16,
+    "generatedAt": "2026-12-15",
+    "count": 26,
     "note": "Category-level safety verdicts. Verdicts are evidence-based assessments of a category or well-known asset, NOT an audit of any specific device, account, or file. 'safe' means established/official with no known indicators; 'cautious' means legitimate but with real, documented risks; 'avoid' means a documented scam or malware category. Never treat an unknown file as clean."
   },
   "verdicts": [
@@ -26,8 +26,14 @@
       "whatToDoIfCompromised": "If a mod you installed turned out to be malicious, disconnect the affected device from the network, change passwords for any account you signed into afterward from a clean device, and run a reputable malware scan.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Nexus Mods (official)", "url": "https://www.nexusmods.com/" },
-        { "label": "Safe game and mod downloads guide", "url": "/article/minecraft-mod-malware-fracturiser-bleedingpipe" }
+        {
+          "label": "Nexus Mods (official)",
+          "url": "https://www.nexusmods.com/"
+        },
+        {
+          "label": "Safe game and mod downloads guide",
+          "url": "/article/minecraft-mod-malware-fracturiser-bleedingpipe"
+        }
       ]
     },
     {
@@ -51,8 +57,14 @@
       "whatToDoIfCompromised": "If a mod was malicious, remove it, scan the device, and rotate passwords for accounts used on that device. The Fracturiser/BleedingPipe incident showed infection can spread to other mod files.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "CurseForge (official)", "url": "https://www.curseforge.com/" },
-        { "label": "Minecraft mod malware guide", "url": "/article/minecraft-mod-malware-fracturiser-bleedingpipe" }
+        {
+          "label": "CurseForge (official)",
+          "url": "https://www.curseforge.com/"
+        },
+        {
+          "label": "Minecraft mod malware guide",
+          "url": "/article/minecraft-mod-malware-fracturiser-bleedingpipe"
+        }
       ]
     },
     {
@@ -77,8 +89,14 @@
       "whatToDoIfCompromised": "If a key is revoked or the purchase was fraudulent, dispute the charge through the marketplace or your payment provider, and avoid buying more keys from that seller.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Game key reseller scams guide", "url": "/article/steam-api-trade-scam-cs2-skins" },
-        { "label": "Pirated games & emulator malware guide", "url": "/article/pirated-games-emulators-malware-risk" }
+        {
+          "label": "Game key reseller scams guide",
+          "url": "/article/steam-api-trade-scam-cs2-skins"
+        },
+        {
+          "label": "Pirated games & emulator malware guide",
+          "url": "/article/pirated-games-emulators-malware-risk"
+        }
       ]
     },
     {
@@ -103,8 +121,14 @@
       "whatToDoIfCompromised": "If your inventory was drained or your account compromised, revoke your Steam API key, deauthorize all other devices, change your password, and enable Steam Guard if not already on.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Steam trade scam guide", "url": "/article/steam-api-trade-scam-cs2-skins" },
-        { "label": "Steam Guard (official)", "url": "https://store.steampowered.com/twofactor/manage" }
+        {
+          "label": "Steam trade scam guide",
+          "url": "/article/steam-api-trade-scam-cs2-skins"
+        },
+        {
+          "label": "Steam Guard (official)",
+          "url": "https://store.steampowered.com/twofactor/manage"
+        }
       ]
     },
     {
@@ -128,8 +152,14 @@
       "whatToDoIfCompromised": "If a VPN app turned out to be malicious, uninstall it, scan the device, and change passwords for accounts used while it was installed.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Public Wi-Fi & LAN event security guide", "url": "/article/public-wifi-gaming-security-lan-events" },
-        { "label": "DDoS & IP protection guide", "url": "/article/ddos-attack-streamer-ip-protection" }
+        {
+          "label": "Public Wi-Fi & LAN event security guide",
+          "url": "/article/public-wifi-gaming-security-lan-events"
+        },
+        {
+          "label": "DDoS & IP protection guide",
+          "url": "/article/ddos-attack-streamer-ip-protection"
+        }
       ]
     },
     {
@@ -153,7 +183,10 @@
       "whatToDoIfCompromised": "If a booster stole your account, follow the platform's recovery flow immediately, revoke all sessions, change your password from a clean device, and enable 2FA.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Account boosting & trading bans guide", "url": "/article/account-boosting-trading-bans" }
+        {
+          "label": "Account boosting & trading bans guide",
+          "url": "/article/account-boosting-trading-bans"
+        }
       ]
     },
     {
@@ -177,7 +210,10 @@
       "whatToDoIfCompromised": "If you ran a cheat tool, disconnect the device, run a malware scan, change passwords for every account used on that device from a clean device, and enable 2FA.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Fake cheats & infostealer guide", "url": "/article/fake-game-cheats-infostealer-malware" }
+        {
+          "label": "Fake cheats & infostealer guide",
+          "url": "/article/fake-game-cheats-infostealer-malware"
+        }
       ]
     },
     {
@@ -201,8 +237,14 @@
       "whatToDoIfCompromised": "If you entered your credentials on a generator, change your password immediately from a clean device, enable 2FA, and revoke all sessions.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Discord token theft & QR scam guide", "url": "/article/discord-token-theft-qr-login-scams" },
-        { "label": "Fake cheats & infostealer guide", "url": "/article/fake-game-cheats-infostealer-malware" }
+        {
+          "label": "Discord token theft & QR scam guide",
+          "url": "/article/discord-token-theft-qr-login-scams"
+        },
+        {
+          "label": "Fake cheats & infostealer guide",
+          "url": "/article/fake-game-cheats-infostealer-malware"
+        }
       ]
     },
     {
@@ -226,8 +268,14 @@
       "whatToDoIfCompromised": "If you bought an account that was reclaimed or banned, you have little recourse — platform support will not help recover an account you did not originally own.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Account boosting & trading bans guide", "url": "/article/account-boosting-trading-bans" },
-        { "label": "Used console ban guide", "url": "/article/used-console-banned-risk-nintendo" }
+        {
+          "label": "Account boosting & trading bans guide",
+          "url": "/article/account-boosting-trading-bans"
+        },
+        {
+          "label": "Used console ban guide",
+          "url": "/article/used-console-banned-risk-nintendo"
+        }
       ]
     },
     {
@@ -250,7 +298,10 @@
       "whatToDoIfCompromised": "If you entered details, watch for unauthorized charges, change passwords on any accounts you exposed, and report the page.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Discord token theft & QR scam guide", "url": "/article/discord-token-theft-qr-login-scams" }
+        {
+          "label": "Discord token theft & QR scam guide",
+          "url": "/article/discord-token-theft-qr-login-scams"
+        }
       ]
     },
     {
@@ -273,8 +324,14 @@
       "whatToDoIfCompromised": "If your account was taken, change your password from a clean device, enable 2FA, and use Discord's official support flow to recover access and revoke sessions.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Discord token theft & QR scam guide", "url": "/article/discord-token-theft-qr-login-scams" },
-        { "label": "Discord QR login FAQ (official)", "url": "https://support.discord.com/hc/en-us/articles/360039213771" }
+        {
+          "label": "Discord token theft & QR scam guide",
+          "url": "/article/discord-token-theft-qr-login-scams"
+        },
+        {
+          "label": "Discord QR login FAQ (official)",
+          "url": "https://support.discord.com/hc/en-us/articles/360039213771"
+        }
       ]
     },
     {
@@ -297,7 +354,10 @@
       "whatToDoIfCompromised": "Use the official recovery flow for your platform. Do not engage, pay, or share credentials with anyone offering recovery for a fee.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Account recovery navigator", "url": "/recover" }
+        {
+          "label": "Account recovery navigator",
+          "url": "/recover"
+        }
       ]
     },
     {
@@ -320,8 +380,14 @@
       "whatToDoIfCompromised": "If a pirated download was malicious, disconnect the device, scan it, and rotate passwords for all accounts used on it from a clean device.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Pirated games & emulator malware guide", "url": "/article/pirated-games-emulators-malware-risk" },
-        { "label": "Fake cheats & infostealer guide", "url": "/article/fake-game-cheats-infostealer-malware" }
+        {
+          "label": "Pirated games & emulator malware guide",
+          "url": "/article/pirated-games-emulators-malware-risk"
+        },
+        {
+          "label": "Fake cheats & infostealer guide",
+          "url": "/article/fake-game-cheats-infostealer-malware"
+        }
       ]
     },
     {
@@ -345,7 +411,10 @@
       "whatToDoIfCompromised": "If a mod APK was malicious, uninstall it, scan the device, revoke its permissions, and change passwords for accounts used on the device — especially any linked to payments.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "M-Pesa & mobile gaming security guide", "url": "/article/sim-swap-attack-defense-gaming-accounts" }
+        {
+          "label": "M-Pesa & mobile gaming security guide",
+          "url": "/article/sim-swap-attack-defense-gaming-accounts"
+        }
       ]
     },
     {
@@ -369,7 +438,10 @@
       "whatToDoIfCompromised": "If a launcher or mod was malicious, remove it, scan the device, and rotate your Microsoft/Minecraft account password from a clean device.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Minecraft mod malware guide", "url": "/article/minecraft-mod-malware-fracturiser-bleedingpipe" }
+        {
+          "label": "Minecraft mod malware guide",
+          "url": "/article/minecraft-mod-malware-fracturiser-bleedingpipe"
+        }
       ]
     },
     {
@@ -393,8 +465,332 @@
       "whatToDoIfCompromised": "Change your password immediately from a clean device, enable Steam Guard, deauthorize all other devices, and revoke your Steam API key if one was set.",
       "lastVerified": "2026-10-20",
       "sources": [
-        { "label": "Steam trade scam guide", "url": "/article/steam-api-trade-scam-cs2-skins" },
-        { "label": "Steam recovery guide", "url": "/recover/steam/account-stolen" }
+        {
+          "label": "Steam trade scam guide",
+          "url": "/article/steam-api-trade-scam-cs2-skins"
+        },
+        {
+          "label": "Steam recovery guide",
+          "url": "/recover/steam/account-stolen"
+        }
+      ]
+    },
+    {
+      "slug": "roblox-robux-generators",
+      "assetType": "scam",
+      "assetName": "Free Robux / item generators",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Sites and apps promising free Robux or limited items almost always steal accounts or install malware.",
+      "whatItIs": "Fake generators, Discord bots, and downloadable executors that claim to create Robux. They ask for login details or run as malware.",
+      "officialSource": "roblox.com",
+      "scamPatterns": [
+        "Free Robux websites",
+        "Executor / injector downloads",
+        "QR or OAuth verify flows that capture the session"
+      ],
+      "protectionsRequired": [
+        "Only buy Robux from Roblox",
+        "Enable 2FA and an account PIN",
+        "Never download executors"
+      ],
+      "whatToDoIfCompromised": "Change the Roblox password from a clean device, enable 2FA, revoke open sessions, and scan the device if an executor was installed.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Roblox parental / account security hub",
+          "url": "/article/roblox-account-security-parental-controls"
+        },
+        {
+          "label": "Recovery navigator",
+          "url": "/recover"
+        }
+      ]
+    },
+    {
+      "slug": "epic-games-phishing",
+      "assetType": "scam",
+      "assetName": "Fake Epic Games Store login pages",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Phishing pages that copy the Epic login to steal Fortnite, Rocket League, and Epic account credentials.",
+      "whatItIs": "Lookalike Epic login pages reached via Discord friend gift, free V-Bucks, or fake support messages.",
+      "officialSource": "epicgames.com / store.epicgames.com",
+      "scamPatterns": [
+        "Gift links that open a login page",
+        "Support accounts asking you to verify on a non-Epic domain"
+      ],
+      "protectionsRequired": [
+        "Only sign in on epicgames.com",
+        "Enable Epic 2FA",
+        "Ignore unsolicited gift links"
+      ],
+      "whatToDoIfCompromised": "Reset the Epic password from a clean device, enable 2FA, review connected accounts, and contact Epic support if purchases were made.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Epic / Fortnite recovery paths",
+          "url": "/recover"
+        },
+        {
+          "label": "Safety grades hub",
+          "url": "/games"
+        }
+      ]
+    },
+    {
+      "slug": "discord-nitro-phishing",
+      "assetType": "scam",
+      "assetName": "Fake Discord Nitro / QR login scams",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Fake Nitro gifts and QR login prompts that hand attackers your Discord session.",
+      "whatItIs": "Messages promising free Nitro or server rewards that open a Discord-looking page or ask you to scan a QR code with the Discord app.",
+      "officialSource": "discord.com",
+      "scamPatterns": [
+        "Free Nitro DMs from strangers",
+        "QR codes that log the attacker into your account",
+        "Verify to keep chatting bots"
+      ],
+      "protectionsRequired": [
+        "Ignore unsolicited Nitro links",
+        "Never scan login QR codes from chat",
+        "Enable Discord 2FA"
+      ],
+      "whatToDoIfCompromised": "Change password, enable 2FA, deauthorize devices, and rotate tokens for any bots you own.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Discord platform security",
+          "url": "/platforms/discord/security"
+        },
+        {
+          "label": "Discord QR / verify scams",
+          "url": "/safety/discord-verify-qr-scams"
+        }
+      ]
+    },
+    {
+      "slug": "playstation-support-impersonation",
+      "assetType": "scam",
+      "assetName": "Fake PlayStation Support messages",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Attackers impersonate PlayStation Support to steal PSN credentials or 2FA codes.",
+      "whatItIs": "Emails, messages, or sites claiming your console is banned or a refund is waiting — then asking you to verify on a fake Sony page.",
+      "officialSource": "playstation.com / account.sony.com",
+      "scamPatterns": [
+        "Urgent ban / refund emails",
+        "Chat agents asking for your 2FA code",
+        "Lookalike Sony domains"
+      ],
+      "protectionsRequired": [
+        "Only use official PlayStation account pages",
+        "Never share 2FA codes",
+        "Enable 2FA / passkeys on PSN"
+      ],
+      "whatToDoIfCompromised": "Change the PSN password from a clean device, review devices, and contact PlayStation Support through official channels.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "PlayStation recovery",
+          "url": "/recover/playstation/account-stolen"
+        },
+        {
+          "label": "PSN grade",
+          "url": "/games/playstation-network"
+        }
+      ]
+    },
+    {
+      "slug": "xbox-gift-card-scams",
+      "assetType": "scam",
+      "assetName": "Xbox / Microsoft gift card payment scams",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Anyone demanding Xbox or Microsoft gift cards as payment for support, bans, or recovery is running a scam.",
+      "whatItIs": "Social-engineering schemes where the victim is told to buy gift cards and read the codes to a stranger claiming to be Microsoft or Xbox support.",
+      "officialSource": "xbox.com / account.microsoft.com",
+      "scamPatterns": [
+        "Support asking for gift card codes",
+        "Refunds that require prepaid cards",
+        "Romance or marketplace deals paid in Xbox credit"
+      ],
+      "protectionsRequired": [
+        "Microsoft never asks for gift card codes",
+        "Pay only through official Microsoft billing",
+        "Hang up on cold-call support"
+      ],
+      "whatToDoIfCompromised": "Stop sending codes, report to Microsoft / local consumer protection, and secure the Microsoft account with 2FA.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Xbox grade",
+          "url": "/games/xbox"
+        },
+        {
+          "label": "Fake support recovery",
+          "url": "/safety/fake-support-recovery"
+        }
+      ]
+    },
+    {
+      "slug": "twitch-affiliate-phishing",
+      "assetType": "scam",
+      "assetName": "Fake Twitch affiliate / panel links",
+      "verdict": "avoid",
+      "riskLevel": 3,
+      "summary": "Phishing links that imitate Twitch login or claim affiliate flows to steal streamer accounts.",
+      "whatItIs": "DMs and emails promising affiliate status, bits, or brand deals that open a Twitch-looking login.",
+      "officialSource": "twitch.tv",
+      "scamPatterns": [
+        "Unsolicited affiliate invites",
+        "Panel config links off twitch.tv",
+        "Support asking for stream key + password"
+      ],
+      "protectionsRequired": [
+        "Manage affiliate status only inside Twitch dashboard",
+        "Enable Twitch 2FA",
+        "Ignore cold DMs about monetization"
+      ],
+      "whatToDoIfCompromised": "Reset Twitch password, rotate stream key, review authorized apps, and enable 2FA.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "DDoS / streamer IP guide",
+          "url": "/article/ddos-attack-streamer-ip-protection"
+        },
+        {
+          "label": "Safety hub",
+          "url": "/safety"
+        }
+      ]
+    },
+    {
+      "slug": "telegram-cheat-channels",
+      "assetType": "service",
+      "assetName": "Telegram free-cheat channels",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Telegram channels offering free aimbots or unlocks are a primary distribution path for stealers.",
+      "whatItIs": "Invite-only or public Telegram channels that push undetected cheat downloads. Files are frequently trojanized.",
+      "officialSource": null,
+      "scamPatterns": [
+        "Password-protected archives",
+        "Requests to disable antivirus",
+        "Paid VIP tiers that still deliver malware"
+      ],
+      "protectionsRequired": [
+        "Do not download cheats",
+        "Keep antivirus enabled",
+        "Treat unknown executables from chat as hostile"
+      ],
+      "whatToDoIfCompromised": "Disconnect the PC, scan with reputable malware tools, and rotate passwords for Steam and email from a clean device.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Fake cheats / infostealer guide",
+          "url": "/article/fake-game-cheats-infostealer-malware"
+        },
+        {
+          "label": "Free cheats safety verdict",
+          "url": "/safety/free-game-cheats-aimbot"
+        }
+      ]
+    },
+    {
+      "slug": "facebook-marketplace-consoles",
+      "assetType": "marketplace",
+      "assetName": "Used consoles on social marketplaces",
+      "verdict": "cautious",
+      "riskLevel": 2,
+      "summary": "Buying used consoles is fine if you check for bans and factory-reset, but marketplace listings hide banned hardware and scams.",
+      "whatItIs": "Second-hand Switch, PlayStation, and Xbox devices sold on Facebook Marketplace, Craigslist, and similar. Some are soft/hard banned; some listings are payment scams.",
+      "officialSource": null,
+      "scamPatterns": [
+        "Seller refuses local meetup / testing",
+        "Console still signed into seller accounts",
+        "Price far below market with shipping-only deals"
+      ],
+      "protectionsRequired": [
+        "Test online features before paying when possible",
+        "Factory reset and remove seller accounts",
+        "Prefer platforms with buyer protection"
+      ],
+      "whatToDoIfCompromised": "If the device is banned, document the listing and pursue the marketplace dispute process; do not buy a second unban service.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Used console ban guide",
+          "url": "/article/used-console-banned-risk-nintendo"
+        },
+        {
+          "label": "Safety hub",
+          "url": "/safety"
+        }
+      ]
+    },
+    {
+      "slug": "tiktok-free-vbucks",
+      "assetType": "scam",
+      "assetName": "TikTok / short-video free V-Bucks offers",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Viral free V-Bucks videos funnel viewers to phishing sites and malware APKs.",
+      "whatItIs": "Short-form videos that promise free Fortnite currency if you click a bio link or install an app.",
+      "officialSource": "fortnite.com / epicgames.com",
+      "scamPatterns": [
+        "Bio links to login pages",
+        "APK downloads for generators",
+        "Survey funnels that harvest emails and cards"
+      ],
+      "protectionsRequired": [
+        "Buy V-Bucks only in-game or on Epic",
+        "Do not install APKs from video links",
+        "Ignore limited time generator claims"
+      ],
+      "whatToDoIfCompromised": "Reset Epic password, enable 2FA, and scan any device that installed an APK.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Epic phishing verdict",
+          "url": "/safety/epic-games-phishing"
+        },
+        {
+          "label": "Fortnite grade",
+          "url": "/games/fortnite"
+        }
+      ]
+    },
+    {
+      "slug": "cloud-save-credential-sharing",
+      "assetType": "practice",
+      "assetName": "Sharing cloud-gaming or family account logins",
+      "verdict": "cautious",
+      "riskLevel": 2,
+      "summary": "Sharing full account passwords for Game Pass, PS Plus, or cloud gaming breaks 2FA hygiene and often violates terms.",
+      "whatItIs": "Friends or family setups that share the primary account password instead of official family/sharing features.",
+      "officialSource": null,
+      "scamPatterns": [
+        "Strangers offering shared Game Pass for a fee",
+        "Asking you to disable 2FA to share"
+      ],
+      "protectionsRequired": [
+        "Use official family sharing / console sharing features",
+        "Never disable 2FA to share",
+        "Prefer separate profiles"
+      ],
+      "whatToDoIfCompromised": "Change the password, re-enable 2FA, review devices, and revoke unknown sessions.",
+      "lastVerified": "2026-12-15",
+      "sources": [
+        {
+          "label": "Xbox grade",
+          "url": "/games/xbox"
+        },
+        {
+          "label": "PlayStation grade",
+          "url": "/games/playstation-network"
+        }
       ]
     }
   ]

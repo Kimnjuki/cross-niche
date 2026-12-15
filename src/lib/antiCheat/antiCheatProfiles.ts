@@ -165,4 +165,38 @@ export const VENDOR_BASELINES: Record<string, AntiCheatProfile> = {
       },
     ],
   },
+  publisher_native: {
+    vendor: 'publisher_native',
+    displayName: 'Publisher-native anti-cheat',
+    kernelComponent: 'unverified',
+    secureBoot: 'title_dependent',
+    tpm20: 'title_dependent',
+    remoteAttestation: 'unverified',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'case_by_case',
+    notes:
+      'Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.',
+    lastVerified: '2026-12-15',
+    sources: [],
+  },
+  nprotect: {
+    vendor: 'nprotect',
+    displayName: 'nProtect GameGuard',
+    kernelComponent: 'possible',
+    secureBoot: 'title_dependent',
+    tpm20: 'title_dependent',
+    remoteAttestation: 'unverified',
+    dmaDetection: 'unverified',
+    vmCompatibility: 'title_dependent',
+    notes: 'Kernel-capable client used by several NetEase and Asian-market titles. Driver conflicts are common; verify per title.',
+    lastVerified: '2026-12-15',
+    sources: [
+      {
+        label: 'nProtect GameGuard',
+        url: 'https://www.nprotect.com/',
+        verifiedAt: '2026-12-15',
+        status: 'verified',
+      },
+    ],
+  },
 };

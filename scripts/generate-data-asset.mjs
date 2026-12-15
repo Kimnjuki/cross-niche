@@ -104,7 +104,7 @@ function generateDataPage(stats) {
     ['games.csv', 'Same as games.json, CSV for spreadsheets.'],
     ['platforms.json', 'Platform security (7 platforms) — official domains, 2FA, scam patterns, recovery.'],
     ['platforms.csv', 'Same as platforms.json, CSV for spreadsheets.'],
-    ['safety-verdicts.json', '"Is it safe?" verdicts (16 entries) — verdict, risk level, summary.'],
+    ['safety-verdicts.json', '"Is it safe?" verdicts — verdict, risk level, summary.'],
     ['safety-verdicts.csv', 'Same as safety-verdicts.json, CSV for spreadsheets.'],
     ['recovery-playbooks.json', 'Account-recovery playbooks (56 guides) — platform × scenario steps.'],
     ['anti-cheat-matrix.json', 'Anti-cheat compatibility matrix — Secure Boot, TPM, Linux/Deck, enforcement scope.'],
