@@ -6,24 +6,27 @@ Do these in Google Search Console (cannot be automated from the repo).
 
 Live checks after Coolify finishes the latest `main` SHA:
 
-```bash
-curl -s https://thegridnexus.com/build-id.txt
-# MUST be plain text, e.g. bust=2026-12-15-entrypoint-gate
+On **Windows PowerShell**, use `curl.exe` (plain `curl` is `Invoke-WebRequest`
+and will hang asking for `Uri:`). Run these **one line at a time**:
+
+```powershell
+curl.exe -sS https://thegridnexus.com/build-id.txt
+# MUST be plain text, e.g. bust=2026-12-15-phase2-matrix-safety
 # If you get HTML, the SPA fallback is wrong — do not Request indexing yet.
 
-curl -sI https://thegridnexus.com/games/xbox
+curl.exe -sSI https://thegridnexus.com/games/xbox
 # expect HTTP 200
 
-curl -sI https://thegridnexus.com/tools/threat-scanner
+curl.exe -sSI https://thegridnexus.com/tools/threat-scanner
 # expect 301/302 → /tools
 
-curl -sI https://thegridnexus.com/forums
+curl.exe -sSI https://thegridnexus.com/forums
 # expect redirect → /
 ```
 
-**Deploy gate PASSED (2026-12-15 ~13:04 UTC):** `bust=2026-12-15-entrypoint-gate`,
-xbox 200, forums→/, threat-scanner→/tools, CSP present. Coolify dual-Host
-orphan (`x2njvj4…`) removed — only `zwcoj7cf…` serves thegridnexus.com.
+**Deploy gate PASSED (2026-12-15):** live serves `bust=2026-12-15-phase2-matrix-safety`
+(or later), xbox 200, forums→/, threat-scanner→/tools, CSP present. Coolify
+dual-Host orphan (`x2njvj4…`) removed — only `zwcoj7cf…` serves thegridnexus.com.
 Proceed with Validate Fix + Request indexing below.
 
 ## 1. Export Coverage (required baseline)
@@ -63,16 +66,16 @@ Do **not** bulk-request the whole sitemap. Do **not** request noindex / demoted 
 
 Confirm live:
 
-```bash
-curl -s https://thegridnexus.com/build-id.txt
-# expect: bust=2026-12-15-entrypoint-gate (or later phase2 bust)
+```powershell
+curl.exe -sS https://thegridnexus.com/build-id.txt
+# expect: bust=2026-12-15-phase2-matrix-safety (or later)
 
-curl -sI https://thegridnexus.com/tools/threat-scanner
+curl.exe -sSI https://thegridnexus.com/tools/threat-scanner
 # expect: 301/302 → /tools
 
-curl -sI https://thegridnexus.com/forums
+curl.exe -sSI https://thegridnexus.com/forums
 # expect: redirect → /
 ```
 
-After the Phase-2 grades deploy, optionally also Request indexing once for
+Optionally also Request indexing once for
 `https://thegridnexus.com/games/overwatch-2` (smoke-test a new grade URL).
