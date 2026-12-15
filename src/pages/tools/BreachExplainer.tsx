@@ -596,9 +596,9 @@ export default function BreachExplainer() {
                 <p className="text-sm font-semibold mb-3">More Security Tools</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {[
-                    { href: '/tools/ioc-lookup',     icon: Search,   label: 'IOC Lookup',   sub: 'Threat analysis',    color: 'text-security hover:bg-security/10 border-security/20' },
-                    { href: '/live-threat-dashboard', icon: Activity, label: 'Live Threats', sub: 'Real-time feed',     color: 'text-destructive hover:bg-destructive/10 border-destructive/20' },
-                    { href: '/tools/zero-trust-quiz', icon: Shield,   label: 'Zero-Trust Quiz', sub: 'Org readiness',  color: 'text-tech hover:bg-tech/10 border-tech/20' },
+                    { href: '/tools/scam-check',      icon: Search,   label: 'Scam Check',   sub: 'Link & message triage', color: 'text-security hover:bg-security/10 border-security/20' },
+                    { href: '/threats',               icon: Activity, label: 'Threat Report', sub: 'Weekly player threats', color: 'text-destructive hover:bg-destructive/10 border-destructive/20' },
+                    { href: '/tools/gaming-security-checkup', icon: Shield, label: 'Security Checkup', sub: 'Account hygiene', color: 'text-tech hover:bg-tech/10 border-tech/20' },
                   ].map(t => (
                     <Link key={t.href} to={t.href} className={cn('flex flex-col gap-1 rounded-lg border p-3 transition-colors', t.color)}>
                       <t.icon className="h-4 w-4" />

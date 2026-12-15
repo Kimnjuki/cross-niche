@@ -104,7 +104,7 @@ export const threatAlerts: ThreatAlert[] = [
     affectedPlatform: 'Minecraft',
     timestamp: '2 days ago',
     description: 'Automated scanners probing public Minecraft servers for unpatched Log4Shell (CVE-2021-44228). Patch your Java runtime if you host.',
-    toolSlug: '/tools/threat-scanner',
+    toolSlug: '/threats',
   },
 ];
 
@@ -113,17 +113,17 @@ export const threatAlerts: ThreatAlert[] = [
 export const quickScanOptions: QuickScanOption[] = [
   {
     id: 'scan-account',
-    label: 'Scan My Gaming Accounts',
+    label: 'Run Account Checkup',
     icon: 'Scan',
-    description: 'Check Steam, PSN, Xbox, and Epic for compromise signs',
+    description: 'Self-report Steam, PSN, Xbox, and Epic hygiene — not a live account scan',
     toolSlug: '/tools/gaming-security-checkup',
     color: 'from-cyan-500 to-blue-600',
   },
   {
     id: 'scan-steam',
-    label: 'Scan Steam Account',
+    label: 'Steam Security Checklist',
     icon: 'Gamepad2',
-    description: 'Check login locations, API keys, and trade anomalies',
+    description: 'Self-report Steam Guard, API keys, and trade settings',
     toolSlug: '/tools/steam-scanner',
     color: 'from-blue-500 to-cyan-600',
   },
@@ -134,14 +134,6 @@ export const quickScanOptions: QuickScanOption[] = [
     description: 'Triage a URL, message, or game/mod name for scam patterns',
     toolSlug: '/tools/scam-check',
     color: 'from-amber-500 to-orange-600',
-  },
-  {
-    id: 'scan-server',
-    label: 'Scan My Game Server',
-    icon: 'Server',
-    description: 'Check domain/IP for CVEs, open ports, and misconfigurations',
-    toolSlug: '/tools/threat-scanner',
-    color: 'from-violet-500 to-purple-600',
   },
   {
     id: 'track-patch',
@@ -169,9 +161,9 @@ export const quickScanOptions: QuickScanOption[] = [
   },
   {
     id: 'ask-copilot',
-    label: 'Ask the Gaming Copilot',
+    label: 'Gaming Security FAQ',
     icon: 'Bot',
-    description: 'Get answers about game security, hardware, and CVEs',
+    description: 'Curated answers from a fixed knowledge base — not a live AI model',
     toolSlug: '/tools/gaming-copilot',
     color: 'from-emerald-500 to-teal-600',
   },
@@ -182,22 +174,6 @@ export const quickScanOptions: QuickScanOption[] = [
     description: 'Zero-trust readiness quiz for gamers',
     toolSlug: '/tools/zero-trust-quiz',
     color: 'from-cyan-500 to-blue-600',
-  },
-  {
-    id: 'analyze-game',
-    label: 'Analyze Game Reviews',
-    icon: 'MessageSquare',
-    description: 'See what players say about security in any game',
-    toolSlug: '/tools/sentiment-analyzer',
-    color: 'from-pink-500 to-rose-600',
-  },
-  {
-    id: 'track-release',
-    label: 'Track Game Releases',
-    icon: 'Calendar',
-    description: 'Signal-based launch predictions and risk signals',
-    toolSlug: '/tools/release-predictor',
-    color: 'from-violet-500 to-purple-600',
   },
 ];
 
@@ -231,11 +207,11 @@ export const toolCategories: ToolCategory[] = [
   },
   {
     name: 'Manage a Game Server',
-    description: 'Scan your server/domain for CVEs, open ports, and patch-related risks.',
+    description: 'Track patch risk and known exploitability for game-server software — document-based, not a live port scan.',
     icon: 'Server',
     tools: [
-      { slug: '/tools/threat-scanner', name: 'Real-Time Threat Scanner', tagline: 'Live threat analysis' },
       { slug: '/tools/patch-risk-tracker', name: 'Patch Risk Tracker', tagline: 'Patch vulnerability tracking' },
+      { slug: '/tools/anti-cheat-matrix', name: 'Anti-Cheat Compatibility Matrix', tagline: 'Hardware & anti-cheat readiness' },
     ],
   },
   {
@@ -251,17 +227,17 @@ export const toolCategories: ToolCategory[] = [
     description: 'Ask security questions and test your knowledge with curated content.',
     icon: 'Bot',
     tools: [
-      { slug: '/tools/gaming-copilot', name: 'Gaming Copilot AI', tagline: 'Security Q&A assistant' },
+      { slug: '/tools/gaming-copilot', name: 'Gaming Security FAQ', tagline: 'Rule-based Q&A' },
       { slug: '/tools/zero-trust-quiz', name: 'Zero-Trust Readiness Quiz', tagline: 'Test your security knowledge' },
     ],
   },
   {
     name: 'Research Games',
-    description: 'Analyze player sentiment and release signals for any game.',
+    description: 'Use document-based grades and readiness cards before you buy or install.',
     icon: 'Search',
     tools: [
-      { slug: '/tools/sentiment-analyzer', name: 'Game Sentiment Analyzer', tagline: 'Review intelligence' },
-      { slug: '/tools/release-predictor', name: 'Game Release Predictor', tagline: 'Launch risk signals' },
+      { slug: '/games', name: 'Security Grades', tagline: 'Document-based game grades' },
+      { slug: '/readiness', name: 'Security Readiness Cards', tagline: 'Day-one launch checklists' },
     ],
   },
 ];
@@ -270,12 +246,9 @@ export const toolCategories: ToolCategory[] = [
 
 export const toolUsageFallback: ToolUsageStats[] = [
   { toolSlug: '/tools/anti-cheat-matrix', toolName: 'Anti-Cheat Matrix', usageCount: 1320, category: 'Anti-Cheat Readiness' },
-  { toolSlug: '/tools/threat-scanner', toolName: 'Threat Scanner', usageCount: 1240, category: 'Manage a Game Server' },
   { toolSlug: '/tools/steam-scanner', toolName: 'Steam Scanner', usageCount: 980, category: 'Secure My Account' },
-  { toolSlug: '/tools/gaming-copilot', toolName: 'Gaming Copilot', usageCount: 760, category: 'Learn Gaming Security' },
-  { toolSlug: '/tools/sentiment-analyzer', toolName: 'Sentiment Analyzer', usageCount: 540, category: 'Research Games' },
+  { toolSlug: '/tools/gaming-copilot', toolName: 'Gaming Security FAQ', usageCount: 760, category: 'Learn Gaming Security' },
   { toolSlug: '/tools/gaming-security-checkup', toolName: 'Gaming Security Checkup', usageCount: 490, category: 'Secure My Account' },
-  { toolSlug: '/tools/release-predictor', toolName: 'Release Predictor', usageCount: 380, category: 'Research Games' },
   { toolSlug: '/tools/scam-check', toolName: 'Scam Check', usageCount: 310, category: 'Check a Link / Message' },
   { toolSlug: '/tools/patch-risk-tracker', toolName: 'Patch Risk Tracker', usageCount: 170, category: 'Manage a Game Server' },
   { toolSlug: '/tools/breach-explainer', toolName: 'Breach Explainer', usageCount: 120, category: 'Secure My Account' },

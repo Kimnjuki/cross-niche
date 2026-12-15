@@ -574,10 +574,10 @@ I can help you with:
           </div>
         </div>
         <ToolCrossLinks related={[
-            "/tools/recommendation-engine",
-            "/tools/release-predictor",
-            "/tools/threat-scanner",
-            "/tools/pc-builder",
+            "/tools/scam-check",
+            "/tools/gaming-security-checkup",
+            "/tools/anti-cheat-matrix",
+            "/tools/steam-scanner",
           ]} />
       </Layout>
     </ErrorBoundary>

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
-import { hasAdConsent } from '@/lib/adsenseConfig';
+import { hasAdConsent, isConfiguredAdSlot } from '@/lib/adsenseConfig';
 
 interface AdSenseAdProps {
   adSlot: string;
@@ -39,6 +39,12 @@ export function AdSenseAd({
   const [adBlocked, setAdBlocked] = useState(false);
 
   useEffect(() => {
+    // Never request AdSense with placeholder / unconfigured slot IDs
+    if (!isConfiguredAdSlot(adSlot)) {
+      setAdLoaded(false);
+      return;
+    }
+
     // Check if advertising cookies are allowed
     if (!hasAdConsent()) {
       setAdLoaded(false);
@@ -122,6 +128,11 @@ export function AdSenseAd({
       window.removeEventListener('cookieConsentUpdated', handleConsentChange);
     };
   }, [adSlot, adLoaded]);
+
+  // Don't render placeholder / unconfigured slots
+  if (!isConfiguredAdSlot(adSlot)) {
+    return null;
+  }
 
   // Don't render if user hasn't consented
   if (!hasAdConsent()) {

@@ -173,7 +173,7 @@ const PAGES = [
       <ol style="color:#cbd5e1;max-width:68ch;padding-left:1.5rem">
         <li style="margin-bottom:0.5rem">Download only from the official site or store.</li>
         <li style="margin-bottom:0.5rem">Compute the file's SHA-256 hash (your operating system has built-in tools, or use a reputable hash utility).</li>
-        <li style="margin-bottom:0.5rem">Check the hash against the publisher's published checksum, or look it up in the <a href="/tools/ioc-lookup" style="color:#60a5fa">IOC Lookup</a> (VirusTotal public API, non-commercial).</li>
+        <li style="margin-bottom:0.5rem">Check the hash against the publisher's published checksum, or look it up in a reputable hash database (for example VirusTotal) before you run the file.</li>
         <li style="margin-bottom:0.5rem">Check the signature — on Windows, right-click the file, Properties, then Digital Signatures.</li>
       </ol>
 

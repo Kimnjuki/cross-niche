@@ -468,8 +468,8 @@ export default function ZeroTrustQuiz() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {[
                   { href: '/tools/breach-explainer',  icon: AlertTriangle, label: 'Breach Explainer', sub: 'Incident analysis',  color: 'text-destructive hover:bg-destructive/10 border-destructive/20' },
-                  { href: '/tools/ioc-lookup',        icon: Shield,        label: 'IOC Lookup',       sub: 'Threat analysis',   color: 'text-security hover:bg-security/10 border-security/20' },
-                  { href: '/tools/ai-tool-finder',    icon: Zap,           label: 'AI Tool Finder',   sub: 'Security tools dir', color: 'text-tech hover:bg-tech/10 border-tech/20' },
+                  { href: '/tools/scam-check',        icon: Shield,        label: 'Scam Check',       sub: 'Link & message triage', color: 'text-security hover:bg-security/10 border-security/20' },
+                  { href: '/tools/gaming-security-checkup', icon: Zap,     label: 'Security Checkup', sub: 'Account hygiene', color: 'text-tech hover:bg-tech/10 border-tech/20' },
                 ].map(t => (
                   <Link key={t.href} to={t.href} className={cn('flex flex-col gap-1 rounded-lg border p-3 transition-colors', t.color)}>
                     <t.icon className="h-4 w-4" />

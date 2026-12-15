@@ -5,23 +5,26 @@
  * You can find these in your Google AdSense dashboard under Ads > By ad unit
  */
 
+const PLACEHOLDER_AD_SLOT = '1234567890';
+
 export const ADSENSE_CONFIG = {
   // Your AdSense Publisher ID (from the script tag)
   clientId: 'ca-pub-9278124025449370',
   
-  // Ad Slot IDs - Replace these with your actual ad unit IDs from AdSense
+  // Ad Slot IDs - Replace these with your actual ad unit IDs from AdSense.
+  // Placeholder slots are treated as unconfigured (ads will not render).
   adSlots: {
     // Header/Banner ads
-    header: '1234567890', // Replace with your header ad slot ID
-    footer: '1234567890', // Replace with your footer ad slot ID
+    header: PLACEHOLDER_AD_SLOT, // Replace with your header ad slot ID
+    footer: PLACEHOLDER_AD_SLOT, // Replace with your footer ad slot ID
     
     // Content ads
-    inArticle: '1234567890', // Replace with your in-article ad slot ID
-    inFeed: '1234567890', // Replace with your in-feed ad slot ID
-    betweenContent: '1234567890', // Replace with your between-content ad slot ID
+    inArticle: PLACEHOLDER_AD_SLOT, // Replace with your in-article ad slot ID
+    inFeed: PLACEHOLDER_AD_SLOT, // Replace with your in-feed ad slot ID
+    betweenContent: PLACEHOLDER_AD_SLOT, // Replace with your between-content ad slot ID
     
     // Sidebar ads
-    sidebar: '1234567890', // Replace with your sidebar ad slot ID
+    sidebar: PLACEHOLDER_AD_SLOT, // Replace with your sidebar ad slot ID
   },
   
   // Ad display settings
@@ -36,6 +39,15 @@ export const ADSENSE_CONFIG = {
     fullWidthResponsive: true,
   },
 };
+
+/** True when the slot looks like a real AdSense unit ID (not the repo placeholder). */
+export function isConfiguredAdSlot(adSlot: string | undefined | null): boolean {
+  if (!adSlot) return false;
+  const slot = String(adSlot).trim();
+  if (!slot || slot === PLACEHOLDER_AD_SLOT) return false;
+  // Real AdSense slots are numeric strings; reject obvious placeholders.
+  return /^\d{8,}$/.test(slot) && slot !== PLACEHOLDER_AD_SLOT;
+}
 
 /**
  * Check if user has consented to advertising cookies

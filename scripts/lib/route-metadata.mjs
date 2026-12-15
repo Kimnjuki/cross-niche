@@ -99,8 +99,8 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/pillar/zero-trust-architecture', label: 'Zero trust architecture' },
       { href: '/pillar/ai-threat-intelligence', label: 'AI threat intelligence' },
-      { href: '/tools/threat-scanner', label: 'Threat scanner' },
-      { href: '/live-threat-dashboard', label: 'Live threat dashboard' },
+      { href: '/threats', label: 'Gamer threat report' },
+      { href: '/tools/scam-check', label: 'Scam Checker' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -200,9 +200,9 @@ export const ROUTE_METADATA = [
     intro:
       'Actively-exploited vulnerabilities that affect gamers, triaged by gamer impact instead of raw CVSS score. Weekly updates with CVE IDs, platform tags, dates and plain-language fixes. Sourced from CISA KEV.',
     links: [
-      { href: '/tools/threat-scanner', label: 'Threat scanner' },
-      { href: '/live-threat-dashboard', label: 'Live threat dashboard' },
-      { href: '/tools/exploit-risk-meter', label: 'Exploit risk meter' },
+      { href: '/security', label: 'Gamer threat intelligence' },
+      { href: '/tools/anti-cheat-matrix', label: 'Anti-cheat matrix' },
+      { href: '/tools/scam-check', label: 'Scam Checker' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -350,7 +350,7 @@ export const ROUTE_METADATA = [
       'Newest first and never back-dated. When an early report turns out wrong we say so in the timeline instead of deleting the entry and pretending it never ran.',
     links: [
       { href: '/news', label: 'Live Wire' },
-      { href: '/live-threat-dashboard', label: 'Live threat dashboard' },
+      { href: '/threats', label: 'Gamer threat report' },
     ],
     changefreq: 'daily',
     priority: 0.8,
@@ -366,7 +366,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/security', label: 'Cybersecurity desk' },
       { href: '/ai-pulse', label: 'AI Pulse' },
-      { href: '/tools/threat-scanner', label: 'Threat scanner' },
+      { href: '/threats', label: 'Gamer threat report' },
     ],
     changefreq: 'weekly',
     priority: 0.8,
@@ -464,8 +464,8 @@ export const ROUTE_METADATA = [
       { href: '/tools/gaming-security-checkup', label: 'Gaming security checkup' },
       { href: '/tools/scam-check', label: 'Scam Checker' },
       { href: '/tools/steam-scanner', label: 'Steam security scanner' },
-      { href: '/tools/ioc-lookup', label: 'IOC lookup' },
-      { href: '/tools/gaming-copilot', label: 'Gaming copilot' },
+      { href: '/tools/anti-cheat-matrix', label: 'Anti-cheat matrix' },
+      { href: '/tools/gaming-copilot', label: 'Gaming security FAQ' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -959,7 +959,7 @@ ROUTE_METADATA.push(
       'Player-sourced threat intelligence, reviewed before publication so a mistake does not become a false accusation. Each entry records what was observed, when, and how it was verified.',
     links: [
       { href: '/security', label: 'Cybersecurity desk' },
-      { href: '/tools/ioc-lookup', label: 'IOC lookup' },
+      { href: '/tools/scam-check', label: 'Scam Checker' },
       { href: '/community-guidelines', label: 'Community guidelines' },
     ],
     changefreq: 'daily',
@@ -1297,6 +1297,7 @@ const DEMOTE_PATHS = new Set([
 
 for (const route of ROUTE_METADATA) {
   if (DEMOTE_PATHS.has(route.path)) route.indexable = false;
+  if (NON_INDEXABLE_ROUTES.includes(route.path)) route.indexable = false;
 }
 
 export const INDEXABLE_ROUTES = ROUTE_METADATA.filter((route) => route.indexable !== false);

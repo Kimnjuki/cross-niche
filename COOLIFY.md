@@ -179,6 +179,14 @@ curl -sI https://thegridnexus.com/recovery
 `build-id.txt` must show the latest `bust=…` value from `public/build-id.txt`.
 `/recovery` must be **301** → `/recover`.
 
+### SiteOne audits
+SiteOne `--http-cache-dir` can replay a poisoned cache (Dec 14–15 crawls were
+byte-identical; xbox stayed 404 in the JSON while live was 200). Before any
+audit crawl: rename/delete `Desktop/SiteOne-Crawler/http-client-cache`, use a
+fresh cache dir, and prefer no `--remove-query-params`. Never use a cached
+SiteOne JSON as the Coolify deploy gate — use `curl.exe` against
+`/build-id.txt` instead.
+
 ### Do this in Coolify UI
 1. Open the **cross-niche** application → **Deployments** (or **Advanced**).
 2. Deploy with **Force Rebuild** enabled (wording may be “Force rebuild” /

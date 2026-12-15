@@ -11,7 +11,7 @@ and will hang asking for `Uri:`). Run these **one line at a time**:
 
 ```powershell
 curl.exe -sS https://thegridnexus.com/build-id.txt
-# MUST be plain text, e.g. bust=2026-12-15-phase2-matrix-safety
+# MUST be plain text, e.g. bust=2026-12-15-gap-honesty-sitemap (or later)
 # If you get HTML, the SPA fallback is wrong — do not Request indexing yet.
 
 curl.exe -sSI https://thegridnexus.com/games/xbox
@@ -25,9 +25,18 @@ curl.exe -sSI https://thegridnexus.com/forums
 ```
 
 **Deploy gate PASSED (2026-12-15):** live serves `bust=2026-12-15-phase2-matrix-safety`
-(or later), xbox 200, forums→/, threat-scanner→/tools, CSP present. Coolify
+(or later `gap-honesty-sitemap`), xbox 200, forums→/, threat-scanner→/tools, CSP present. Coolify
 dual-Host orphan (`x2njvj4…`) removed — only `zwcoj7cf…` serves thegridnexus.com.
 Proceed with Validate Fix + Request indexing below.
+
+### SiteOne crawl caveat
+
+Do **not** trust Desktop SiteOne JSON while `http-client-cache` is poisoned.
+`20261214-234526` and `20261215-152554` were byte-identical replays (xbox 404,
+missing CSP). Cache was renamed to `http-client-cache.BAK-20261215-poisoned`.
+Re-crawl only after the deploy gate above, with a **fresh** `--http-cache-dir`
+(or no cache), and preferably without `--remove-query-params` if you care about
+GTM/Fonts status codes.
 
 ## 1. Export Coverage (required baseline)
 
