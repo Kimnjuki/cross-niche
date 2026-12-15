@@ -102,7 +102,8 @@ gate after a real build. **Never click Redeploy on an already-built SHA.**
 Use **Force Rebuild / Rebuild without cache**, or push a new commit that bumps
 `COOLIFY_BUILD_BUST` in `Dockerfile`. If the deploy log says
 `Build step skipped`, treat production as compromised until `/build-id.txt`
-shows the expected `bust=` value.
+shows the expected `bust=` value. A telltale of the bad image is homepage
+`last-modified: Thu, 26 Nov 2026` (and no `Content-Security-Policy` header).
 
 **Observed failure mode (2026-12-08):** a deploy of a fresh commit SHA still logged
 `Build step skipped` and rolled the site back to an image with
