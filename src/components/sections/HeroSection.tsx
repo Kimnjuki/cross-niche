@@ -156,7 +156,7 @@ export function HeroSection({
           <div className="absolute inset-0">
             <img
               src={coverImage}
-              alt=""
+              alt={String(title ?? 'Cover image')}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(3,5,10,0.92)] via-[rgba(3,5,10,0.2)] to-transparent" />

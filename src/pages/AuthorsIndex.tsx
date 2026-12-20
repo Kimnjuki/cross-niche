@@ -41,7 +41,7 @@ export default function AuthorsIndex() {
               >
                 <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-muted">
                   {profile.imageUrl ? (
-                    <img src={profile.imageUrl} alt="" className="h-full w-full object-cover" />
+                    <img src={profile.imageUrl} alt={profile.name} className="h-full w-full object-cover" />
                   ) : (
                     <User className="h-7 w-7 text-muted-foreground" />
                   )}
