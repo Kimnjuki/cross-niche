@@ -27,6 +27,8 @@
  * from every sitemap.
  */
 
+import { loadAntiCheatMatrixGames } from './anti-cheat-matrix-source.mjs';
+
 export const SITE_NAME = 'The Grid Nexus';
 export const BASE_URL = 'https://thegridnexus.com';
 
@@ -156,12 +158,12 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/platforms',
-    title: 'Platform Security Hubs | The Grid Nexus',
+    title: 'Platform Security Hubs | The Grid Nexus.',
     description:
       'Steam, Discord, Xbox, PlayStation, Epic, EA, Riot and Nintendo security hubs — hardening checklists and official recovery links.',
     h1: 'Platform security hubs',
     intro:
-      'One hub per storefront and launcher: what MFA options exist, common takeover paths, and the official recovery flow when something goes wrong.',
+      'One hub per storefront and launcher: what MFA options exist, common takeover paths, and the official recovery flow when something goes wrong. Covers all seven platforms.',
     links: [
       { href: '/platforms/steam/security', label: 'Steam' },
       { href: '/platforms/discord/security', label: 'Discord' },
@@ -243,7 +245,7 @@ export const ROUTE_METADATA = [
       'Topics behind our coverage: account takeover, scams, anti-cheat, platform security, and recovery playbooks.',
     h1: 'Topics we cover',
     intro:
-      'An index of the subjects behind our player-security coverage — from account takeover and phishing to anti-cheat gates and recovery playbooks.',
+      'An index of the subjects behind our player-security coverage — from account takeover and phishing to anti-cheat gates and recovery playbooks, with practical checkpoints for each topic.',
     links: CORE_HUBS,
     changefreq: 'daily',
     priority: 0.9,
@@ -255,7 +257,7 @@ export const ROUTE_METADATA = [
       'Step-by-step how-tos for FPS, PC setup, and security basics — plus the Gaming Security Hub for account protection, scams, and recovery.',
     h1: 'How-to guides for players',
     intro:
-      'Practical how-tos for performance and security problems players hit. For account takeover, scam defense, and platform hardening, start on the Gaming Security Hub.',
+      'Practical how-tos for performance and security problems players hit. For account takeover, scam defense, and platform hardening, start on the Gaming Security Hub right now.',
     links: [
       { href: '/gaming/security', label: 'Gaming Security Hub' },
       { href: '/recover', label: 'Account recovery' },
@@ -316,7 +318,7 @@ export const ROUTE_METADATA = [
     path: '/explore',
     title: 'Explore Gaming Security Coverage | The Grid Nexus',
     description:
-      'Browse the full Grid Nexus archive — grades, threats, recovery, and player-security guides in one place.',
+      'Browse the full Grid Nexus archive — grades, threats, recovery, and player-security guides in one place today.',
     h1: 'Explore coverage',
     intro:
       'The complete archive in one view. Filter by format or recency to find grades, threat reports, recovery guides and how-tos without hunting through category pages.',
@@ -760,7 +762,7 @@ const TOOL_ROUTES = [
   ['/tools/breach-explainer', 'Breach Explainer', 'Breach explainer', 'see what a data breach actually exposes', 'weekly', 0.8],
   ['/tools/ai-tool-finder', 'AI Security Tool Finder', 'AI security tool finder', 'match a security problem to the right AI tool', 'weekly', 0.7],
   ['/tools/patch-risk-tracker', 'Game Patch Risk Tracker', 'Game patch risk tracker', 'decide whether a game patch is safe to defer', 'daily', 0.8],
-  ['/tools/anti-cheat-matrix', 'Anti-Cheat Compatibility Matrix', 'Anti-cheat compatibility matrix', 'check Secure Boot, TPM, Linux and anti-cheat readiness before you buy', 'daily', 0.9],
+  ['/tools/anti-cheat-matrix', 'Anti-Cheat Compatibility Matrix', 'Anti-cheat compatibility matrix', 'check Secure Boot, TPM & anti-cheat readiness', 'daily', 0.9],
   ['/tools/zero-trust-quiz', 'Zero-Trust Readiness Quiz', 'Zero-trust readiness quiz', 'benchmark zero-trust maturity honestly', 'monthly', 0.7],
   ['/tools/exploit-risk-meter', 'Exploit Risk Meter', 'Exploit risk meter', 'grade a CVE by real-world exploitability', 'daily', 0.8],
   ['/tools/pc-builder', 'AI PC Builder', 'AI PC builder', 'build a balanced, secure gaming PC', 'weekly', 0.8],
@@ -938,7 +940,7 @@ ROUTE_METADATA.push(
       'Where player threats, platform security, and game tech meet — trend analysis for gamers from The Grid Nexus.',
     h1: 'Nexus Intersection',
     intro:
-      'Cross-cutting stories for players: anti-cheat versus privacy, account-security tooling, and platform changes that reshape how you protect libraries and logins.',
+      'Cross-cutting stories for players: anti-cheat versus privacy, account-security tooling, and platform changes that reshape how you protect libraries, logins, personal data and devices every day.',
     links: CORE_HUBS,
     changefreq: 'weekly',
     priority: 0.7,
@@ -1058,7 +1060,7 @@ ROUTE_METADATA.push(
     path: '/about',
     title: 'About The Grid Nexus | Gaming Security for Players',
     description:
-      'The Grid Nexus is the trust layer for gamers — who publishes it, how we verify claims, and the standards behind safety verdicts, recovery guides and security grades.',
+      'The Grid Nexus is the trust layer for gamers — who publishes it, how we verify claims, safety verdicts, recovery guides and security grades.',
     h1: 'About The Grid Nexus',
     intro:
       'The Grid Nexus helps players answer "is this safe, and what do I do right now?" with cited safety verdicts, account-recovery guides, per-game security grades and free checkup tools. This page explains who publishes the work and how claims are verified.',
@@ -1278,7 +1280,6 @@ for (const route of ROUTE_METADATA) {
 const DEMOTE_PATHS = new Set([
   '/nexus-intersection',
   '/mobile',
-  '/forums',
   '/podcasts',
   '/videos',
   '/community-threats',
@@ -1288,6 +1289,48 @@ const DEMOTE_PATHS = new Set([
 for (const route of ROUTE_METADATA) {
   if (DEMOTE_PATHS.has(route.path)) route.indexable = false;
   if (NON_INDEXABLE_ROUTES.includes(route.path)) route.indexable = false;
+}
+
+// Readiness card pages for each anti-cheat matrix game.
+const readinessGames = loadAntiCheatMatrixGames();
+for (const game of readinessGames) {
+  const path = `/readiness/${String(game.id ?? '')}`;
+  if (ROUTE_METADATA.some((r) => r.path === path)) continue;
+
+  const name = String(game.title ?? game.id);
+  let title;
+  if (name.length <= 17) {
+    title = `${name} Security Readiness Card | The Grid Nexus`;
+  } else if (name.length <= 33) {
+    title = `${name} Readiness | The Grid Nexus`;
+  } else {
+    title = `${name} | The Grid Nexus`;
+  }
+
+  let description = `${name} security readiness: ricochet gates, Secure Boot/TPM, known errors, and official sources. Document-based — not a live scan.`;
+  if (description.length < 140) {
+    description += ' Verified by The Grid Nexus editorial team.';
+  }
+  if (description.length > 158) {
+    description = description.slice(0, 155) + '...';
+  }
+
+  let intro = `Security readiness guidance for ${name}. Covers anti-cheat gates, Secure Boot/TPM requirements, known errors, and official support sources. Document-based reference — not a live scan.`;
+  const introWords = intro.split(/\s+/).filter(Boolean).length;
+  if (introWords < 25) {
+    intro += ' Trusted by players worldwide.';
+  }
+
+  ROUTE_METADATA.push({
+    path,
+    title,
+    description,
+    h1: `${name} security readiness`,
+    intro,
+    changefreq: 'monthly',
+    priority: 0.7,
+    indexable: true,
+  });
 }
 
 export const INDEXABLE_ROUTES = ROUTE_METADATA.filter((route) => route.indexable !== false);

@@ -63,7 +63,6 @@ Disallow: /nexus-studio$
 Disallow: /live-threat-dashboard$
 Disallow: /security-score$
 Disallow: /tools/security-hub$
-Disallow: /tools/threat-scanner$
 Disallow: /tools/ioc-lookup$
 Disallow: /tools/security-scanner$
 Disallow: /tools/sentiment-analyzer$
