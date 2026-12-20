@@ -47,6 +47,8 @@ export function unescapeJsString(raw) {
 }
 
 // Escape-aware on both the template-literal and single-quoted branches.
+/// V-06 FIX: Escape-aware regex for content body parsing
+// Fix: [^']* was truncating at first escaped quote, causing silent body truncation
 const RE = {
   id: /id:\s*'([^']+)'/,
   slug: /slug:\s*'([^']+)'/,
