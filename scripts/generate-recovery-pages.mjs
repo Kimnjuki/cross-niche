@@ -212,9 +212,10 @@ function generatePage(page) {
     },
   ];
 
-  // Scenario guides stay live for UX / internal links, but are noindex so the
-  // 56 near-duplicate templates do not dilute crawl budget (hubs stay indexed).
-  return pageShell(title, description, url, body, jsonLd, { noindex: true });
+  // Scenario guides stay live for UX / internal links. Account-stolen guides
+  // are indexable; other near-duplicate scenarios stay noindex to protect
+  // crawl budget (hubs stay indexed).
+  return pageShell(title, description, url, body, jsonLd, { noindex: playbook.scenario !== 'account-stolen' });
 }
 
 function generatePlatformHub(platform, platformPages) {

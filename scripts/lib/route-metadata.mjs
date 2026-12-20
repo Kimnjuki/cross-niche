@@ -781,16 +781,10 @@ const NOINDEX_TOOLS = new Set([
   '/tools/community-moderator',
   '/tools/ai-tool-finder',
   '/tools/vr-cyber-training',
-  '/tools/zero-trust-quiz',
   '/tools/security-scanner',
   '/tools/nexusguard',
   '/tools/security-briefing',
-  '/tools/breach-explainer',
-  '/tools/exploit-risk-meter',
-  '/tools/pc-builder',
-  '/tools/threat-scanner',
   '/tools/ioc-lookup',
-  '/tools/gaming-copilot',
 ]);
 
 const TOOL_DESC_PREFIX = (name) => `Free ${name} from The Grid Nexus. `;
@@ -1283,15 +1277,11 @@ for (const route of ROUTE_METADATA) {
 // "Crawled - currently not indexed" after Google still found the URLs.
 const DEMOTE_PATHS = new Set([
   '/nexus-intersection',
-  '/topics', // faceted browse; query variants blocked in robots.txt
-  '/live-updates',
   '/mobile',
   '/forums',
   '/podcasts',
   '/videos',
   '/community-threats',
-  '/learn/nexus-path',
-  '/pulse/nexus-pulse',
   '/nexus-studio',
 ]);
 
