@@ -313,6 +313,20 @@ test('sitemap-news.xml only lists canonical /article/ URLs', () => {
   }
 });
 
+test('nginx serves /data CSV as text/csv inside the ^~ /data/ prefix', () => {
+  const nginx = read('nginx.conf');
+  assert.match(
+    nginx,
+    /location \^~ \/data\/ \{[\s\S]*location ~\* \\.csv\$ \{[\s\S]*types \{ text\/csv csv; \}/,
+    'CSV MIME must be nested under ^~ /data/; a sibling regex location never runs'
+  );
+  assert.doesNotMatch(
+    nginx,
+    /location ~\* \^\/data\/.+\\\.csv\$/,
+    'Top-level /data CSV regex is unreachable while location ^~ /data/ exists'
+  );
+});
+
 test('sitemap-index.xml advertises the news sitemap only when it has entries', () => {
   if (!sitemapIndexXml || !sitemapNewsXml) return;
   const hasNewsUrls = locs(sitemapNewsXml).length > 0;

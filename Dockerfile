@@ -10,7 +10,7 @@ FROM node:22-alpine AS build-stage
 # 2026-12-15: container terminal proved running image lacks build-id.txt and still
 # has Clarity concat, despite Coolify "Building docker image completed". Entrypoint
 # now refuses to start without deploy proof so a stale tree cannot pass healthcheck.
-ARG COOLIFY_BUILD_BUST=2026-12-21-seo-audit-hydration
+ARG COOLIFY_BUILD_BUST=2026-12-21-csv-mime
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
 # CRITICAL: a same-SHA redeploy with "Build step skipped" has TWICE rolled
