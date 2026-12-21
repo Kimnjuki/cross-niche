@@ -313,6 +313,21 @@ test('sitemap-news.xml only lists canonical /article/ URLs', () => {
   }
 });
 
+test('nginx CSP allows Clerk JS, Frontend API, workers, and bot protection', () => {
+  const nginx = read('nginx.conf');
+  const vercel = read('vercel.json');
+  for (const [label, source] of [['nginx.conf', nginx], ['vercel.json', vercel]]) {
+    assert.match(source, /script-src[^;]*https:\/\/\*\.clerk\.accounts\.dev/, `${label} script-src must allow Clerk JS`);
+    assert.match(source, /connect-src[^;]*https:\/\/\*\.clerk\.accounts\.dev/, `${label} connect-src must allow Clerk Frontend API`);
+    assert.match(source, /worker-src 'self' blob:/, `${label} worker-src must allow Clerk blob workers`);
+    assert.match(source, /https:\/\/challenges\.cloudflare\.com/, `${label} must allow Cloudflare bot protection used by Clerk`);
+    assert.match(source, /https:\/\/\*\.protect\.clerk\.com:\*/, `${label} connect-src must allow Clerk abuse protection on non-443 ports`);
+  }
+  const cspCount = [...nginx.matchAll(/add_header Content-Security-Policy "/g)].length;
+  const clerkCspCount = [...nginx.matchAll(/script-src[^"]*https:\/\/\*\.clerk\.accounts\.dev/g)].length;
+  assert.equal(clerkCspCount, cspCount, 'every nginx CSP header must allow Clerk');
+});
+
 test('nginx serves /data CSV as text/csv inside the ^~ /data/ prefix', () => {
   const nginx = read('nginx.conf');
   assert.match(
