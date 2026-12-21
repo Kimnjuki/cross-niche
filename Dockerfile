@@ -10,7 +10,7 @@ FROM node:22-alpine AS build-stage
 # 2026-12-15: container terminal proved running image lacks build-id.txt and still
 # has Clarity concat, despite Coolify "Building docker image completed". Entrypoint
 # now refuses to start without deploy proof so a stale tree cannot pass healthcheck.
-ARG COOLIFY_BUILD_BUST=2026-12-15-gap-honesty-sitemap
+ARG COOLIFY_BUILD_BUST=2026-12-21-seo-audit-hydration
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
 # CRITICAL: a same-SHA redeploy with "Build step skipped" has TWICE rolled
@@ -116,6 +116,17 @@ RUN node scripts/generate-data-asset.mjs
 # what collapsed the site's index coverage in Sept 2026, so this step must fail
 # loudly rather than silently ship a duplicate-content site.
 RUN node scripts/generate-static-route-shells.mjs
+# Dedicated generators MUST run after shells: shells used to overwrite rich
+# /games, /recover and /platforms HTML with ~50-word thin pages.
+RUN node scripts/generate-game-pages.mjs
+RUN node scripts/generate-recovery-pages.mjs
+RUN node scripts/generate-platform-hubs.mjs
+RUN node scripts/generate-trust-pages.mjs
+RUN node scripts/generate-safety-pages.mjs
+RUN node scripts/generate-threat-page.mjs
+RUN node scripts/generate-legal-pages.mjs
+RUN node scripts/generate-data-asset.mjs
+RUN node scripts/generate-research-report.mjs
 
 # Reject stale/wrong build contexts (pre-P0 Clarity concat + missing xbox).
 RUN test -f /app/dist/games/xbox/index.html \

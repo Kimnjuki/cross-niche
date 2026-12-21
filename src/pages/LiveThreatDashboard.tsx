@@ -79,8 +79,9 @@ const LiveThreatDashboard = memo(function LiveThreatDashboard() {
   return (
     <Layout>
       <SEOHead
-        title="Live Threat Dashboard | The Grid Nexus"
-        description="Monitor trending vulnerabilities, ransomware campaigns, and active threat intelligence signals."
+        title="Live Threat Dashboard | CVEs & Alerts | The Grid Nexus"
+        description="A live cyber threat dashboard: newly exploited CVEs, active campaigns and breach alerts, filtered so you see what is being exploited rather than all noise."
+        noindex
         keywords={['live threats', 'threat intelligence', 'vulnerabilities', 'ransomware', 'cybersecurity dashboard']}
         url={typeof window !== 'undefined' ? window.location.href : '/live-threat-dashboard'}
         type="website"

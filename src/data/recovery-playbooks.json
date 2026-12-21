@@ -13,12 +13,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -87,12 +87,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -154,12 +154,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -220,12 +220,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -286,12 +286,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -351,12 +351,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -417,12 +417,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -483,12 +483,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://support.discord.com/hc/en-us/articles/216679607",
+          "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication",
+          "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
           "verifiedAt": 1792023172443
         }
       ],
@@ -544,17 +544,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -618,17 +618,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -685,17 +685,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -751,17 +751,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -817,17 +817,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -882,17 +882,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -948,17 +948,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -1014,17 +1014,17 @@
       "officialLinks": [
         {
           "purpose": "login",
-          "url": "https://www.ea.com/login",
+          "url": "https://www.ea.com/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "recovery",
-          "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/",
+          "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/",
           "verifiedAt": 1792024407636
         },
         {
           "purpose": "security",
-          "url": "https://help.ea.com/en/help/account/ea-login-verification/",
+          "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/",
           "verifiedAt": 1792024407636
         }
       ],
@@ -1085,12 +1085,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1159,12 +1159,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1226,12 +1226,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1292,12 +1292,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1358,12 +1358,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1423,12 +1423,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1489,12 +1489,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -1555,12 +1555,12 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         },
         {
           "purpose": "security",
-          "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity",
+          "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US",
           "verifiedAt": 1792023172443
         }
       ],
@@ -2693,7 +2693,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -2768,7 +2768,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -2835,7 +2835,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -2901,7 +2901,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -2967,7 +2967,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -3032,7 +3032,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -3098,7 +3098,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {
@@ -3164,7 +3164,7 @@
         },
         {
           "purpose": "recovery",
-          "url": "https://help.steampowered.com/",
+          "url": "https://help.steampowered.com/en/",
           "verifiedAt": 1792022291794
         },
         {

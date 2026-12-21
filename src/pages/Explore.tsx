@@ -65,9 +65,19 @@ export default function Explore() {
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
             <Link to="/games" className="text-primary hover:underline">Security Grades</Link>
             <span className="text-muted-foreground">·</span>
-            <Link to="/threats" className="text-primary hover:underline">Threat Report</Link>
+            <Link to="/readiness" className="text-primary hover:underline">Readiness</Link>
             <span className="text-muted-foreground">·</span>
-            <Link to="/gaming" className="text-primary hover:underline">Gaming Security</Link>
+            <Link to="/platforms" className="text-primary hover:underline">Platforms</Link>
+            <span className="text-muted-foreground">·</span>
+            <Link to="/recover" className="text-primary hover:underline">Recovery</Link>
+            <span className="text-muted-foreground">·</span>
+            <Link to="/anti-cheat" className="text-primary hover:underline">Anti-cheat</Link>
+            <span className="text-muted-foreground">·</span>
+            <Link to="/comparisons" className="text-primary hover:underline">Comparisons</Link>
+            <span className="text-muted-foreground">·</span>
+            <Link to="/best/hardware-keys" className="text-primary hover:underline">Hardware keys</Link>
+            <span className="text-muted-foreground">·</span>
+            <Link to="/threats" className="text-primary hover:underline">Threat Report</Link>
             <span className="text-muted-foreground">·</span>
             <Link to="/gaming/security" className="text-primary hover:underline flex items-center gap-1">
               Guides hub <ChevronRight className="h-4 w-4" />

@@ -7,12 +7,12 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import { Home, ArrowLeft, TrendingUp, Shield, Gamepad2, Search, ExternalLink } from 'lucide-react';
 
 const SUGGESTED_ARTICLES = [
-  { title: 'Gmail Hack Attacks Surge — Every Gamer Needs 2FA Now', slug: 'gmail-hack-attacks-surge-gamers-2fa-2026', niche: 'security' },
-  { title: 'Steam Account Takeover Protection Guide', slug: 'steam-account-takeover-protection-guide-2026', niche: 'security' },
-  { title: 'Discord Malware Alert — How to Stay Safe', slug: 'discord-malware-gamers-how-to-stay-safe', niche: 'security' },
-  { title: 'Nintendo Switch 2 Security Guide', slug: 'nintendo-switch-2-security-guide', niche: 'security' },
-  { title: 'Windows 11 Anti-Cheat Fix Guide', slug: 'windows-11-anti-cheat-broken-fix-guide', niche: 'gaming' },
-  { title: 'VPNs for Gaming — Do They Actually Protect You?', slug: 'vpn-gaming-security-latency-test-2026', niche: 'gaming' },
+  { title: 'Discord Token Theft & QR-Login Scams', slug: 'discord-token-theft-qr-login-scams', niche: 'security' },
+  { title: 'Passkeys for Gamers', slug: 'passkeys-for-gamers-platform-support', niche: 'security' },
+  { title: 'SIM Swap Attack Defense', slug: 'sim-swap-attack-defense-gaming-accounts', niche: 'security' },
+  { title: 'Fake Game Cheats & Infostealer Malware', slug: 'fake-game-cheats-infostealer-malware', niche: 'security' },
+  { title: 'Steam API Trade Scam', slug: 'steam-api-trade-scam-cs2-skins', niche: 'gaming' },
+  { title: 'Public Wi-Fi Gaming Security', slug: 'public-wifi-gaming-security-lan-events', niche: 'gaming' },
 ];
 
 const NotFound = () => {

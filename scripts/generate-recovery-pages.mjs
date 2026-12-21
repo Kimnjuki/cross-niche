@@ -74,6 +74,7 @@ const PLATFORM_OVERVIEW = {
   'riot-games': 'Riot accounts hold Valorant and League skins, ranks and payment methods.',
   playstation: 'PSN accounts hold purchases, trophies and saved payment cards.',
   xbox: 'Xbox/Microsoft accounts span purchases, Game Pass and linked services.',
+  nintendo: 'Nintendo Accounts hold eShop purchases, digital games and Switch parental controls.',
 };
 
 const CONSOLE_CSS = `
@@ -157,8 +158,10 @@ function generatePage(page) {
   const { platform, playbook, officialLinks } = page;
   const scenarioLabel = titleCase(playbook.scenario);
   const url = `${BASE_URL}/recover/${platform.slug}/${playbook.scenario}`;
-  const title = `${platform.name} Account Recovery — ${scenarioLabel} | ${SITE_NAME}`;
-  const description = `Step-by-step ${platform.name} account recovery: secure your device and email, then use the official ${platform.name} process. Verified guidance, not account recovery on your behalf.`;
+  const title = playbook.scenario === 'account-stolen'
+    ? `${platform.name} Account Stolen? Recovery Steps | ${SITE_NAME}`
+    : `${platform.name} ${scenarioLabel} recovery | ${SITE_NAME}`;
+  const description = `Step-by-step ${platform.name} account recovery: secure your device and email, then use the official process. We guide you; we never recover accounts for you.`;
 
   const steps = Array.isArray(playbook.steps?.steps) ? playbook.steps.steps : [];
   const stepsHtml = steps
@@ -179,7 +182,7 @@ function generatePage(page) {
   const body = `
     <article>
       <p style="color:#4DE3FF;font-size:0.85rem;margin:0 0 0.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase">Recovery navigator</p>
-      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 0.5rem">${esc(platform.name)} account recovery</h1>
+      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 0.5rem">${esc(platform.name)} ${esc(scenarioLabel)}: step-by-step recovery</h1>
       <p style="color:#9FB0D0">${esc(playbook.steps?.disclaimer || 'Guidance only — follow the official process.')}</p>
       <ol style="margin:1.5rem 0;padding-left:1.5rem">${stepsHtml}</ol>
       ${recoveryExtras(platform.name)}
@@ -220,8 +223,8 @@ function generatePage(page) {
 
 function generatePlatformHub(platform, platformPages) {
   const url = `${BASE_URL}/recover/${platform.slug}`;
-  const title = `${platform.name} Account Recovery — Official Guides | ${SITE_NAME}`;
-  const description = `${PLATFORM_OVERVIEW[platform.slug] ?? ''} Official ${platform.name} recovery steps for every situation — hacked, locked out, scammed, or lost 2FA.`;
+  const title = `${platform.name} Account Recovery Guide | ${SITE_NAME}`;
+  const description = `${platform.name} account recovery: official steps if you are hacked, locked out, scammed, or missing 2FA. We never ask for your password.`;
 
   // Official links (from the first guide's officialLinks, deduped).
   const seen = new Set();
@@ -248,8 +251,15 @@ function generatePlatformHub(platform, platformPages) {
   const body = `
     <article>
       <p style="color:#4DE3FF;font-size:0.85rem;margin:0 0 0.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase">Recovery navigator</p>
-      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 0.5rem">${esc(platform.name)} account recovery</h1>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 0.5rem">${esc(platform.name)} account recovery: choose your situation</h1>
       <p style="color:#9FB0D0;max-width:65ch;margin:0">${esc(PLATFORM_OVERVIEW[platform.slug] ?? '')} Pick what happened below — every path routes to ${esc(platform.name)}'s official, free recovery process.</p>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">First five minutes</h2>
+      <ol style="color:#cbd5e1;max-width:65ch">
+        <li>Secure the email inbox tied to the ${esc(platform.name)} account from a clean device.</li>
+        <li>Do not pay anyone who offers to recover the account, and do not share 2FA codes in chat.</li>
+        <li>Use only the official ${esc(platform.name)} links on this page. Lookalike login pages are the most common follow-up scam.</li>
+        <li>After you regain access, revoke unknown sessions, change the password, and turn on the strongest 2FA the platform offers.</li>
+      </ol>
 
       <div style="margin-top:1.5rem">
         <strong style="color:#EAF1FF">Official ${esc(platform.name)} links</strong>
@@ -299,7 +309,9 @@ function generateIndex(pages) {
       const meta = SCENARIO_META[s];
       const links = (byScenario[s] ?? []).map((p) =>
         `<a href="/recover/${esc(p.platform.slug)}/${esc(s)}">${esc(p.platform.name)}</a>`
-      ).join('');
+      ).join('') + (s === 'account-stolen' && !(byScenario[s] ?? []).some((p) => p.platform.slug === 'nintendo')
+        ? `<a href="/recover/nintendo/account-stolen">Nintendo</a>`
+        : '');
       const searchable = `${meta.label} ${SYNONYMS[s] ?? ''}`.toLowerCase();
       return `
       <details class="rec-details" data-group="${g.id}" data-search="${esc(searchable)}">
@@ -310,9 +322,15 @@ function generateIndex(pages) {
     return `<div class="rec-group"><h3 style="font-size:1.05rem;margin:0 0 0.25rem;color:${g.color}">${esc(g.label)}</h3><p style="color:#6F82A6;font-size:0.85rem;margin:0 0 0.6rem">${esc(g.desc)}</p>${items}</div>`;
   }).join('');
 
+  if (!byPlatform.nintendo) {
+    byPlatform.nintendo = [{ platform: { slug: 'nintendo', name: 'Nintendo' }, playbook: { scenario: 'account-stolen' } }];
+  }
+
   const platformCards = Object.keys(byPlatform).map((slug) => {
     const pl = byPlatform[slug][0].platform;
-    const links = byPlatform[slug].map((p) => {
+    const links = slug === 'nintendo'
+      ? `<a href="/recover/nintendo/account-stolen">Someone took over my account</a><a href="/recover/nintendo">Nintendo recovery hub</a>`
+      : byPlatform[slug].map((p) => {
       const s = p.playbook.scenario;
       const meta = SCENARIO_META[s];
       return `<a href="/recover/${esc(slug)}/${esc(s)}">${esc(meta?.label ?? titleCase(s))}</a>`;
@@ -433,6 +451,80 @@ function main() {
     fs.mkdirSync(hubDir, { recursive: true });
     fs.writeFileSync(path.join(hubDir, 'index.html'), generatePlatformHub(platformPages[0].platform, platformPages), 'utf-8');
     urls.push(`${BASE_URL}/recover/${slug}`);
+  }
+
+  if (!byPlatform.nintendo) {
+    const nintendoDir = path.join(outDir, 'nintendo');
+    fs.mkdirSync(nintendoDir, { recursive: true });
+    const nintendoUrl = `${BASE_URL}/recover/nintendo`;
+    const nintendoBody = `
+    <article>
+      <p style="color:#4DE3FF;font-size:0.85rem;margin:0 0 0.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase">Recovery navigator</p>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 0.5rem">Nintendo account recovery: choose your situation</h1>
+      <p style="color:#9FB0D0;max-width:65ch">Nintendo Accounts hold eShop purchases, digital games and parental controls. If the account is stolen, locked, or the email changed, start with Nintendo’s official password reset and support pages. Recovery is free. We never ask for your password or 2FA codes, and we never recover accounts on your behalf.</p>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">First steps</h2>
+      <ol style="color:#cbd5e1;max-width:65ch">
+        <li>Secure the email inbox tied to the Nintendo Account and change that password from a clean device.</li>
+        <li>Use Nintendo’s official password reset. Do not enter credentials on lookalike “account recovery” sites.</li>
+        <li>Turn on two-step verification after you regain access, then review recent sign-ins and linked consoles.</li>
+        <li>If a used Switch may be banned, check the console before you buy — a factory reset does not lift an online ban.</li>
+      </ol>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">Official Nintendo links</h2>
+      <p><a href="https://accounts.nintendo.com/password/forgot" rel="noopener noreferrer">Nintendo Account password reset</a></p>
+      <p><a href="https://www.nintendo.com/us/support/" rel="noopener noreferrer">Nintendo Support</a></p>
+      <p style="margin-top:1rem"><a href="/recover/nintendo/account-stolen">Nintendo Account stolen: step-by-step recovery →</a></p>
+      <p style="margin-top:1.5rem">Also see the <a href="/games/nintendo-switch-online">Nintendo Switch Online security grade</a> and <a href="/recover">all recovery hubs</a>.</p>
+      <div style="margin-top:1.5rem;padding:1rem;border:1px solid rgba(255,92,122,0.4);border-radius:0.85rem;background:rgba(255,92,122,0.08)">
+        <strong style="color:#FF5C7A">Never pay a third party to recover your account.</strong>
+        <p style="color:#9FB0D0;margin:0.5rem 0 0">Anyone offering paid recovery, or asking for your password or codes, is a scammer.</p>
+      </div>
+    </article>`;
+    fs.writeFileSync(
+      path.join(nintendoDir, 'index.html'),
+      pageShell(
+        `Nintendo Account Recovery Guide | ${SITE_NAME}`,
+        'Recover a hacked Nintendo Account with official support links. Steps for stolen, locked or compromised Nintendo accounts.',
+        nintendoUrl,
+        nintendoBody,
+        { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nintendo account recovery', url: nintendoUrl },
+      ),
+      'utf-8',
+    );
+    urls.push(nintendoUrl);
+
+    const nintendoStolenDir = path.join(nintendoDir, 'account-stolen');
+    fs.mkdirSync(nintendoStolenDir, { recursive: true });
+    const nintendoStolenUrl = `${BASE_URL}/recover/nintendo/account-stolen`;
+    const nintendoStolenBody = `
+    <article>
+      <p style="color:#4DE3FF;font-size:0.85rem;margin:0 0 0.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase">Account stolen</p>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 0.5rem">Nintendo Account Stolen: step-by-step recovery</h1>
+      <p style="color:#9FB0D0;max-width:65ch">If someone else is signing in to your Nintendo Account, act quickly. Secure the email inbox first, reset the Nintendo password from a clean device, then turn on two-step verification. Recovery is free through Nintendo. We never ask for your password or 2FA codes.</p>
+      <h2 style="font-size:1.15rem;margin:1.5rem 0 0.5rem">Official recovery page</h2>
+      <p><a href="https://accounts.nintendo.com/password/forgot" rel="noopener noreferrer">Nintendo Account password reset ↗</a></p>
+      <p><a href="https://www.nintendo.com/us/support/" rel="noopener noreferrer">Nintendo Support ↗</a></p>
+      <h2 style="font-size:1.15rem;margin:1.5rem 0 0.5rem">Steps</h2>
+      <ol style="color:#cbd5e1;max-width:65ch">
+        <li>Change the password on the email address linked to the Nintendo Account and enable 2FA on that inbox.</li>
+        <li>Use Nintendo’s official password reset. Ignore emails or DMs that ask you to “verify” the account on another site.</li>
+        <li>After you regain access, enable Nintendo two-step verification and sign out unknown devices or consoles.</li>
+        <li>Review eShop purchase history and linked payment methods. Contact Nintendo Support if charges look wrong.</li>
+      </ol>
+      ${recoveryExtras('Nintendo')}
+      <p style="margin-top:1.5rem"><a href="/recover/nintendo">Back to Nintendo recovery hub</a> · <a href="/games/nintendo-switch-online">Nintendo Switch Online security grade</a></p>
+    </article>`;
+    fs.writeFileSync(
+      path.join(nintendoStolenDir, 'index.html'),
+      pageShell(
+        `Nintendo Account Stolen? Recovery Steps | ${SITE_NAME}`,
+        'Nintendo Account stolen? Secure the linked email, reset the password with Nintendo’s official process, then turn on two-step verification.',
+        nintendoStolenUrl,
+        nintendoStolenBody,
+        { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Nintendo Account stolen recovery', url: nintendoStolenUrl },
+      ),
+      'utf-8',
+    );
+    urls.push(nintendoStolenUrl);
   }
 
   // Guides.

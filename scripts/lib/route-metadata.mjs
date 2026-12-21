@@ -18,7 +18,7 @@
  *
  * Contract enforced by scripts/route-shells.test.mjs:
  *   - title:       40-60 chars, unique
- *   - description: 140-158 chars, unique
+ *   - description: 140-155 chars, unique
  *   - h1:          unique per route and never a copy of the title
  *   - intro:       >= 25 words of unique, route-specific crawlable copy
  *
@@ -52,7 +52,13 @@ const CORE_HUBS = [
   { href: '/tools/gaming-security-checkup', label: 'Security Checkup' },
   { href: '/recover', label: 'Recovery' },
   { href: '/games', label: 'Security Grades' },
+  { href: '/readiness', label: 'Readiness cards' },
+  { href: '/platforms', label: 'Platform hubs' },
+  { href: '/explore', label: 'Explore coverage' },
   { href: '/threats', label: 'Gamer Threat Report' },
+  { href: '/anti-cheat', label: 'Anti-cheat transparency' },
+  { href: '/comparisons', label: 'Comparisons' },
+  { href: '/best/hardware-keys', label: 'Hardware keys' },
   { href: '/data', label: 'Open data' },
 ];
 
@@ -140,6 +146,8 @@ export const ROUTE_METADATA = [
       { href: '/recover/playstation', label: 'PlayStation recovery' },
       { href: '/recover/epic-games', label: 'Epic Games recovery' },
       { href: '/recover/ea', label: 'EA recovery' },
+      { href: '/recover/riot-games', label: 'Riot Games recovery' },
+      { href: '/recover/nintendo', label: 'Nintendo recovery' },
     ],
     changefreq: 'weekly',
     priority: 0.95,
@@ -158,9 +166,9 @@ export const ROUTE_METADATA = [
   },
   {
     path: '/platforms',
-    title: 'Platform Security Hubs | The Grid Nexus.',
+    title: 'Platform Security Hubs for Gamers | The Grid Nexus',
     description:
-      'Steam, Discord, Xbox, PlayStation, Epic, EA, Riot and Nintendo security hubs — hardening checklists and official recovery links.',
+      'Steam, Discord, Xbox, PlayStation, Epic, EA, Riot and Nintendo security hubs with hardening checklists and official recovery links.',
     h1: 'Platform security hubs',
     intro:
       'One hub per storefront and launcher: what MFA options exist, common takeover paths, and the official recovery flow when something goes wrong. Covers all seven platforms.',
@@ -197,7 +205,7 @@ export const ROUTE_METADATA = [
     path: '/threats',
     title: 'Gamer Threat Report | Weekly Threats | The Grid Nexus',
     description:
-      'Weekly gamer threat report: exploited CVEs affecting Windows, Chrome, GPU drivers and game platforms, ranked by player impact with plain-language fixes.',
+      'Weekly gamer threat report covering exploited CVEs in Windows, Chrome, GPU drivers and game platforms, ranked by player impact.',
     h1: 'Gamer threat report — threats that affect players',
     intro:
       'Actively-exploited vulnerabilities that affect gamers, triaged by gamer impact instead of raw CVSS score. Weekly updates with CVE IDs, platform tags, dates and plain-language fixes. Sourced from CISA KEV.',
@@ -230,7 +238,7 @@ export const ROUTE_METADATA = [
     path: '/blog',
     title: 'Long-Form Features & Analysis | The Grid Nexus',
     description:
-      'Long-form features, investigations and opinion across technology, cybersecurity and gaming — the stories that need more than a headline, with sources cited.',
+      'Long-form features, investigations and opinion across technology, cybersecurity and gaming — stories that need more than a headline, with sources cited.',
     h1: 'Features and analysis',
     intro:
       'Series, essays and deep dives that follow a thread over weeks rather than minutes. Ideal if you want the reasoning behind a conclusion, not only the conclusion.',
@@ -337,7 +345,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/pillar/ai-threat-intelligence', label: 'AI threat intelligence' },
       { href: '/tech', label: 'Technology desk' },
-      { href: '/tools/ai-tool-finder', label: 'AI tool finder' },
+      { href: '/tools', label: 'Free tools' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -346,7 +354,7 @@ export const ROUTE_METADATA = [
     path: '/live-updates',
     title: 'Live Updates: Breaking Coverage | The Grid Nexus',
     description:
-      'Chronological live coverage of developing security incidents, outages and product launches — timestamped updates with corrections noted as the story changes.',
+      'Chronological live coverage of developing security incidents, outages and product launches — timestamped updates with corrections as the story changes.',
     h1: 'Live updates',
     intro:
       'Newest first and never back-dated. When an early report turns out wrong we say so in the timeline instead of deleting the entry and pretending it never ran.',
@@ -431,8 +439,10 @@ export const ROUTE_METADATA = [
       'Decision tables built from hands-on testing: pricing, performance impact, privacy terms and support quality, with the scoring method published alongside the result. Where a vendor will not publish a term we rely on, the comparison says so in the footnotes.',
     links: [
       { href: '/reviews', label: 'Reviews' },
-      { href: '/tools', label: 'Free tools' },
-      { href: '/security', label: 'Cybersecurity desk' },
+      { href: '/compare/nordvpn-vs-expressvpn', label: 'NordVPN vs ExpressVPN' },
+      { href: '/compare/bitdefender-vs-norton', label: 'Bitdefender vs Norton' },
+      { href: '/compare/steam-guard-vs-authenticator', label: 'Steam Guard vs authenticator' },
+      { href: '/best/hardware-keys', label: 'Best hardware keys' },
     ],
     changefreq: 'weekly',
     priority: 0.7,
@@ -458,7 +468,7 @@ export const ROUTE_METADATA = [
     path: '/tools',
     title: 'Free Gaming Security Tools Catalog | The Grid Nexus',
     description:
-      'Free gaming security tools: Anti-Cheat Compatibility Matrix, Scam Checker, Gaming Security Checkup, Steam Scanner, and more. Protect your accounts in minutes.',
+      'Free gaming security tools: Anti-Cheat Compatibility Matrix, Scam Checker, Gaming Security Checkup, Steam Scanner and more. Protect accounts in minutes.',
     h1: 'Gaming Security Tools Catalog',
     intro:
       'Interactive utilities that run in your browser: score your account hygiene, audit a Steam profile, triage a suspicious link, or look up an indicator. No sign-up and no data retention.',
@@ -468,6 +478,7 @@ export const ROUTE_METADATA = [
       { href: '/tools/steam-scanner', label: 'Steam security scanner' },
       { href: '/tools/anti-cheat-matrix', label: 'Anti-cheat matrix' },
       { href: '/tools/gaming-copilot', label: 'Gaming security FAQ' },
+      { href: '/tools/download-check', label: 'Download check' },
     ],
     changefreq: 'daily',
     priority: 0.9,
@@ -479,7 +490,7 @@ export const ROUTE_METADATA = [
     title: 'Steam Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Steam account with official Steam Guard and Steam Support links. Step-by-step guide for stolen, locked or compromised Steam accounts.',
-    h1: 'Steam account recovery',
+    h1: 'Steam account recovery: choose your situation',
     intro:
       'If your Steam account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Steam Support and Steam Guard pages only — recovery is always free through Valve.',
     links: [
@@ -495,7 +506,7 @@ export const ROUTE_METADATA = [
     title: 'Discord Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Discord account with official Discord support links. Step-by-step guide for stolen, locked or compromised Discord accounts.',
-    h1: 'Discord account recovery',
+    h1: 'Discord account recovery: choose your situation',
     intro:
       'If your Discord account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Discord support pages only — recovery is always free.',
     links: [
@@ -511,7 +522,7 @@ export const ROUTE_METADATA = [
     title: 'Xbox Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Xbox/Microsoft account with official account recovery links. Step-by-step guide for stolen, locked or compromised Xbox accounts.',
-    h1: 'Xbox account recovery',
+    h1: 'Xbox account recovery: choose your situation',
     intro:
       'If your Xbox or Microsoft account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Microsoft account recovery pages only.',
     links: [
@@ -527,7 +538,7 @@ export const ROUTE_METADATA = [
     title: 'PlayStation Account Recovery | Hacked PSN | The Grid Nexus',
     description:
       'Recover a hacked PlayStation Network account with official PlayStation support links. Step-by-step guide for stolen, locked or compromised PSN accounts.',
-    h1: 'PlayStation account recovery',
+    h1: 'PlayStation account recovery: choose your situation',
     intro:
       'If your PlayStation Network account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official PlayStation support pages and never ask for your password or payment details.',
     links: [
@@ -543,7 +554,7 @@ export const ROUTE_METADATA = [
     title: 'Epic Games Account Recovery | The Grid Nexus',
     description:
       'Recover a hacked Epic Games account with official Epic support links. Step-by-step guide for stolen, locked or compromised Epic accounts.',
-    h1: 'Epic Games account recovery',
+    h1: 'Epic Games account recovery: choose your situation',
     intro:
       'If your Epic Games account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Epic Games support pages only.',
     links: [
@@ -559,7 +570,7 @@ export const ROUTE_METADATA = [
     title: 'EA Account Recovery Guide 2026 | The Grid Nexus',
     description:
       'Recover a hacked EA account with official EA Help links. Step-by-step guide for stolen, locked or compromised EA accounts.',
-    h1: 'EA account recovery',
+    h1: 'EA account recovery: choose your situation',
     intro:
       'If your EA account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official EA Help pages and never ask for your password or payment details.',
     links: [
@@ -575,7 +586,7 @@ export const ROUTE_METADATA = [
     title: 'Riot Games Account Recovery | The Grid Nexus',
     description:
       'Recover a hacked Riot Games account with official Riot support links. Step-by-step guide for stolen, locked or compromised Riot accounts.',
-    h1: 'Riot Games account recovery',
+    h1: 'Riot Games account recovery: choose your situation',
     intro:
       'If your Riot Games account has been stolen or hacked, follow our verified step-by-step recovery guide. We link to official Riot Games support pages only.',
     links: [
@@ -591,7 +602,7 @@ export const ROUTE_METADATA = [
     title: 'Nintendo Account Recovery Guide | The Grid Nexus',
     description:
       'Recover a hacked Nintendo Account with official Nintendo support links. Step-by-step guide for stolen, locked or compromised Nintendo accounts.',
-    h1: 'Nintendo account recovery',
+    h1: 'Nintendo account recovery: choose your situation',
     intro:
       'If your Nintendo Account has been stolen or hacked, follow our verified step-by-step recovery guide. We link only to official Nintendo support pages and never ask for your password.',
     links: [
@@ -625,13 +636,14 @@ export const ROUTE_METADATA = [
     path: '/best/password-managers',
     title: 'Best Password Manager for Gamers 2026 | The Grid Nexus',
     description:
-      'Compare the best password managers for gamers — 2FA support, autofill on gaming sites, and cross-platform sync. Tested methodology with pros, cons, pricing.',
+      'Compare the best password managers for gamers — 2FA support, autofill on gaming sites, and cross-platform sync. Tested method with pros, cons, pricing.',
     h1: 'Best password manager for gamers',
     intro:
       'We tested password managers for gaming use cases: autofill on Steam, Epic, and other launchers, 2FA code storage, cross-platform sync, and price. See which password manager wins for PC, console and mobile gamers.',
     links: [
       { href: '/comparisons', label: 'All comparisons' },
       { href: '/tools/gaming-security-checkup', label: 'Security checkup' },
+      { href: '/compare/bitdefender-vs-norton', label: 'Bitdefender vs Norton' },
     ],
     changefreq: 'monthly',
     priority: 0.8,
@@ -647,6 +659,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/comparisons', label: 'All comparisons' },
       { href: '/best/password-managers', label: 'Password managers' },
+      { href: '/compare/nordvpn-vs-expressvpn', label: 'NordVPN vs ExpressVPN' },
     ],
     changefreq: 'monthly',
     priority: 0.8,
@@ -662,6 +675,7 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/comparisons', label: 'All comparisons' },
       { href: '/best/password-managers', label: 'Password managers' },
+      { href: '/compare/steam-guard-vs-authenticator', label: 'Steam Guard vs authenticator' },
     ],
     changefreq: 'monthly',
     priority: 0.8,
@@ -677,6 +691,9 @@ export const ROUTE_METADATA = [
     links: [
       { href: '/comparisons', label: 'All comparisons' },
       { href: '/best/authenticator-apps', label: 'Authenticator apps' },
+      { href: '/compare/nordvpn-vs-expressvpn', label: 'NordVPN vs ExpressVPN' },
+      { href: '/compare/bitdefender-vs-norton', label: 'Bitdefender vs Norton' },
+      { href: '/compare/steam-guard-vs-authenticator', label: 'Steam Guard vs authenticator' },
     ],
     changefreq: 'monthly',
     priority: 0.8,
@@ -787,6 +804,7 @@ const NOINDEX_TOOLS = new Set([
   '/tools/nexusguard',
   '/tools/security-briefing',
   '/tools/ioc-lookup',
+  '/tools/threat-scanner',
 ]);
 
 const TOOL_DESC_PREFIX = (name) => `Free ${name} from The Grid Nexus. `;
@@ -801,9 +819,18 @@ const DESCRIPTION_PADS = [
 
 export function fitDescription(text) {
   let out = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (out.length > 155) {
+    const window = out.slice(0, 155);
+    const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('? '), window.lastIndexOf('! '));
+    if (sentence >= 110) out = window.slice(0, sentence + 1);
+    else {
+      const cut = window.lastIndexOf(' ');
+      out = (cut > 100 ? window.slice(0, cut) : window).replace(/[.,;:\s]+$/, '');
+    }
+  }
   for (const pad of DESCRIPTION_PADS) {
     if (out.length >= 140) break;
-    if (out.length + pad.length <= 158) out += pad;
+    if (out.length + pad.length <= 155) out += pad;
   }
   return out;
 }
@@ -850,10 +877,19 @@ ROUTE_METADATA.push(
     title: 'Free Security Score Checker | The Grid Nexus',
     description:
       'Score your personal or small-business security posture in a few minutes: passwords, two-factor, backups, patching and device hygiene, with fixes ranked.',
-    h1: 'Security score checker',
+    h1: 'Security Score Checker',
     intro:
       'Answer a short questionnaire and get a weighted score across the controls attackers actually exploit, plus the two or three changes that would move the number most.',
-    links: [TOOL_HUB, { href: '/guides', label: 'Remediation guides' }],
+    bodyHtml: `
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">What the score covers</h2>
+      <p style="color:#cbd5e1;max-width:60rem">The checker asks about two-factor authentication, unique passwords, a password manager, breach exposure, patch hygiene, public Wi-Fi, a separate gaming email, recovery codes, device lock, and whether you reuse the same login on more than one platform. Each answer is weighted toward the controls that stop account takeover, not toward cosmetics.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">How to use the result</h2>
+      <p style="color:#cbd5e1;max-width:60rem">A low score is a to-do list, not a grade of you as a player. Start with the authenticator app on the email that recovers Steam, Discord, Xbox, PlayStation or Epic, then change reused passwords. The page never asks for those passwords. Answers stay in the browser unless you choose to save a signed-in checkup.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Privacy and limits</h2>
+      <p style="color:#cbd5e1;max-width:60rem">This is a self-assessment. It cannot see your accounts, scan your PC, or recover a stolen login. For a stolen account, use the official recovery guide for that platform. For a suspicious download, use Download Check. The interactive questions load after this explanation so crawlers and readers without JavaScript still get the method.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Related player tools</h2>
+      <p style="color:#cbd5e1;max-width:60rem">Pair the score with the <a href="/tools/gaming-security-checkup" style="color:#60a5fa">gaming security checkup</a>, <a href="/recover" style="color:#60a5fa">account recovery</a>, and <a href="/guides/2fa-setup-every-gaming-platform" style="color:#60a5fa">2FA setup guide</a>.</p>`,
+    links: [TOOL_HUB, { href: '/guides', label: 'Remediation guides' }, { href: '/tools/gaming-security-checkup', label: 'Gaming security checkup' }],
     changefreq: 'monthly',
     priority: 0.8,
   },
@@ -861,7 +897,7 @@ ROUTE_METADATA.push(
     path: '/breach-sim',
     title: 'Breach Simulator | Free Security Training | The Grid Nexus',
     description:
-      'Run a breach simulation to see how an attacker chains phishing, credential reuse and privilege escalation — and where your defences would have stopped them.',
+      'Run a breach simulation to see how an attacker chains phishing, credential reuse and privilege escalation, and where your defences would have stopped them.',
     h1: 'Breach simulator',
     intro:
       'A guided, non-destructive scenario for security training and tabletop exercises. Each step explains the attacker\'s options and the control that would have broken the chain.',
@@ -874,13 +910,23 @@ ROUTE_METADATA.push(
     title: 'Live Threat Dashboard | CVEs & Alerts | The Grid Nexus',
     description:
       'A live cyber threat dashboard: newly exploited CVEs, active campaigns and breach alerts, filtered so you see what is being exploited rather than all noise.',
-    h1: 'Live threat dashboard',
+    h1: 'Live Threat Dashboard',
     intro:
       'Continuously updated view of exploited vulnerabilities and active campaigns, prioritised by exploitation evidence instead of raw CVSS score alone. Figures refresh throughout the day and every alert links to the vendor advisory that triggered it.',
+    bodyHtml: `
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">What this dashboard is for</h2>
+      <p style="color:#cbd5e1;max-width:60rem">Players and small teams need a short list of threats that are being exploited now, not a dump of every CVE published this week. The dashboard groups exploited vulnerabilities, ransomware names and campaign tags so you can decide whether a patch, a password change, or no action is the right next step.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">How alerts are chosen</h2>
+      <p style="color:#cbd5e1;max-width:60rem">Items rise when there is exploitation evidence, a vendor advisory, or a confirmed campaign — not because a CVSS number is high on paper. Each alert should point at the advisory that triggered it. If a feed is down, the page says so rather than inventing a live incident.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">What players should do</h2>
+      <p style="color:#cbd5e1;max-width:60rem">If a listed CVE affects a game launcher, GPU driver, router or Windows component you run, install the official update. If the item is an enterprise product you do not use, ignore it. Gaming-account incidents belong on the <a href="/threats" style="color:#60a5fa">Gamer Threat Report</a> and <a href="/recover" style="color:#60a5fa">recovery guides</a>.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Following a CVE</h2>
+      <p style="color:#cbd5e1;max-width:60rem">Signed-in visitors can follow a CVE or tag and receive later updates. Following is optional. The crawlable explanation on this page stays available without an account. Use the <a href="/tools/exploit-risk-meter" style="color:#60a5fa">exploit risk meter</a> when you need a single CVE graded by exploitability.</p>`,
     links: [
       { href: '/security', label: 'Cybersecurity desk' },
       { href: '/tools/exploit-risk-meter', label: 'Exploit risk meter' },
       { href: '/tools/patch-risk-tracker', label: 'Patch risk tracker' },
+      { href: '/threats', label: 'Gamer Threat Report' },
     ],
     changefreq: 'daily',
     priority: 0.8,
@@ -1044,7 +1090,7 @@ ROUTE_METADATA.push(
     path: '/author',
     title: 'Authors & Contributors Directory | The Grid Nexus',
     description:
-      'Meet the writers behind The Grid Nexus: named bylines, expertise areas and links to every article, guide and threat brief published under each author profile.',
+      'Meet the writers behind The Grid Nexus: named bylines, expertise areas and links to every article, guide and threat brief under each author profile.',
     h1: 'Authors and contributors',
     intro:
       'Every article on The Grid Nexus carries a real byline. Use this index to open an author profile, read their bio and expertise, and browse the full set of pieces published under that name — including corrections and updates after publication.',
@@ -1079,7 +1125,7 @@ ROUTE_METADATA.push(
     path: '/contact',
     title: 'Contact The Grid Nexus | Editorial & Press',
     description:
-      'Contact The Grid Nexus for corrections, editorial tips, press enquiries, partnerships or advertising. Response targets and secure tip routes are listed here.',
+      'Contact The Grid Nexus for corrections, editorial tips, press enquiries, partnerships or advertising. Response targets and secure tip routes are listed.',
     h1: 'Contact us',
     intro:
       'Reach the right desk directly: corrections, news tips, press requests, partnership and advertising. We answer correction requests first and publish fixes with a dated note.',
@@ -1196,8 +1242,8 @@ ROUTE_METADATA.push(
     intro:
       'The rules that keep discussion useful: bring evidence, argue the point not the person, never post personal data, and expect moderation to be consistent and explained.',
     links: [
-      { href: '/forums', label: 'Community forums' },
-      { href: '/community-threats', label: 'Threat reports' },
+      { href: '/contact', label: 'Contact the editors' },
+      { href: '/threats', label: 'Threat reports' },
       { href: '/content-policy', label: 'Content policy' },
     ],
     changefreq: 'monthly',
@@ -1311,8 +1357,8 @@ for (const game of readinessGames) {
   if (description.length < 140) {
     description += ' Verified by The Grid Nexus editorial team.';
   }
-  if (description.length > 158) {
-    description = description.slice(0, 155) + '...';
+  if (description.length > 155) {
+    description = fitDescription(description);
   }
 
   let intro = `Security readiness guidance for ${name}. Covers anti-cheat gates, Secure Boot/TPM requirements, known errors, and official support sources. Document-based reference — not a live scan.`;
@@ -1348,6 +1394,8 @@ export function isRecoverScenarioPath(pathname) {
 
 export function isNonIndexable(pathname) {
   const base = String(pathname ?? '').replace(/\/+$/, '') || '/';
+  const meta = getRouteMetadata(base);
+  if (meta && meta.indexable === false) return true;
   return NON_INDEXABLE_ROUTES.includes(base) || isRecoverScenarioPath(base);
 }
 

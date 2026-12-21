@@ -2,6 +2,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { Link, useParams } from 'react-router-dom';
+import playbookData from '@/data/recovery-playbooks.json';
 
 const SCENARIO_SLUGS = [
   { slug: 'account-stolen', label: 'Account stolen' },
@@ -21,14 +22,14 @@ const PLATFORM_INFO: Record<
   steam: {
     name: 'Steam',
     description: 'Recover a hacked Steam account with official Steam Guard and Steam Support links.',
-    supportUrl: 'https://help.steampowered.com/',
+    supportUrl: 'https://help.steampowered.com/en/',
     supportLabel: 'Go to official Steam support',
     gradeHref: '/games/steam',
   },
   discord: {
     name: 'Discord',
     description: 'Recover a hacked Discord account with official Discord support links.',
-    supportUrl: 'https://support.discord.com/hc/en-us/articles/216679607',
+    supportUrl: 'https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised',
     supportLabel: 'Go to official Discord support',
     gradeHref: '/games/discord',
   },
@@ -49,14 +50,14 @@ const PLATFORM_INFO: Record<
   'epic-games': {
     name: 'Epic Games',
     description: 'Recover a hacked Epic Games account with official Epic support links.',
-    supportUrl: 'https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity',
+    supportUrl: 'https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US',
     supportLabel: 'Go to official Epic Games support',
     gradeHref: '/games/fortnite',
   },
   ea: {
     name: 'EA',
     description: 'Recover a hacked EA account with official EA Help links.',
-    supportUrl: 'https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/',
+    supportUrl: 'https://help.ea.com/en/help/account/secure-hacked-ea-account/',
     supportLabel: 'Go to official EA Help',
     gradeHref: '/games/apex-legends',
   },
@@ -79,6 +80,13 @@ const PLATFORM_INFO: Record<
 export default function RecoveryPlatform() {
   const { platform } = useParams();
   const info = PLATFORM_INFO[platform ?? ''];
+  const availableScenarios = SCENARIO_SLUGS.filter((s) =>
+    platform === 'nintendo'
+      ? s.slug === 'account-stolen'
+      : playbookData.pages.some(
+          (page) => page.platform.slug === platform && page.playbook.scenario === s.slug,
+        ),
+  );
 
   if (!info) {
     return (
@@ -96,7 +104,7 @@ export default function RecoveryPlatform() {
   return (
     <Layout>
       <SEOHead
-        title={`${info.name} Account Recovery | Hacked ${info.name} Account Help | The Grid Nexus`}
+        title={`${info.name} Account Recovery Guide | The Grid Nexus`}
         description={info.description}
         url={`https://thegridnexus.com/recover/${platform}`}
         type="website"
@@ -112,14 +120,14 @@ export default function RecoveryPlatform() {
           <span className="text-sm font-medium">{info.name}</span>
         </div>
 
-        <h1 className="font-display font-bold text-4xl mb-4">{info.name} account recovery</h1>
+        <h1 className="font-display font-bold text-4xl mb-4">{info.name} account recovery: choose your situation</h1>
         <p className="text-xl text-muted-foreground mb-8">{info.description}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="border border-border rounded-xl p-6">
             <h3 className="font-bold text-lg mb-4">Common scenarios</h3>
             <ul className="space-y-3">
-              {SCENARIO_SLUGS.map((s) => (
+              {availableScenarios.map((s) => (
                 <li key={s.slug}>
                   <a
                     href={`/recover/${platform}/${s.slug}`}

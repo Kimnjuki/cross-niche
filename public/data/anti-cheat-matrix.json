@@ -5,7 +5,7 @@
     "attribution": "The Grid Nexus",
     "url": "https://thegridnexus.com/tools/anti-cheat-matrix",
     "dataUrl": "https://thegridnexus.com/data/anti-cheat-matrix.json",
-    "generatedAt": "2026-12-04",
+    "generatedAt": "2026-12-21",
     "note": "Document-based, versioned requirements — not a live device scan or safety certification."
   },
   "games": [
@@ -2358,14 +2358,15 @@
       "antiCheatProfiles": [
         {
           "vendor": "publisher_native",
-          "displayName": "Rockstar anti-cheat / recovery systems",
+          "displayName": "Publisher-native anti-cheat",
           "kernelComponent": "unverified",
-          "secureBoot": "unverified",
-          "tpm20": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
           "remoteAttestation": "unverified",
           "dmaDetection": "unverified",
           "vmCompatibility": "case_by_case",
-          "lastVerified": "2026-12-04",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
           "sources": []
         }
       ],
@@ -2380,6 +2381,948 @@
       ],
       "accountAdvice": [],
       "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "world-of-warcraft",
+      "title": "World of Warcraft",
+      "publisher": "Blizzard Entertainment",
+      "releaseStatus": "released",
+      "genre": "mmo",
+      "launchers": [
+        "Battle.net"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Gold seller malware",
+        "Battle.net phishing",
+        "Addon supply-chain abuse"
+      ],
+      "recommendedActions": [
+        "Enable Blizzard Authenticator",
+        "Install addons only from CurseForge / Wago / official sources",
+        "Never run “gold seller” clients"
+      ],
+      "accountAdvice": [
+        "Unique Battle.net password",
+        "Save authenticator recovery codes offline"
+      ],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "diablo-4",
+      "title": "Diablo IV",
+      "publisher": "Blizzard Entertainment",
+      "releaseStatus": "released",
+      "genre": "arpg",
+      "launchers": [
+        "Battle.net",
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Seasonal RMT phishing",
+        "Battle.net credential stuffing",
+        "Boost sellers asking for login"
+      ],
+      "recommendedActions": [
+        "Enable Blizzard Authenticator",
+        "Decline any seller requesting account access"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "final-fantasy-xiv",
+      "title": "Final Fantasy XIV",
+      "publisher": "Square Enix",
+      "releaseStatus": "released",
+      "genre": "mmo",
+      "launchers": [
+        "Steam",
+        "Publisher"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "RMT gil sellers",
+        "Square Enix account phishing",
+        "Fake OTP apps"
+      ],
+      "recommendedActions": [
+        "Enable Square Enix One-Time Password (OTP)",
+        "Never buy gil from third parties"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "path-of-exile-2",
+      "title": "Path of Exile 2",
+      "publisher": "Grinding Gear Games",
+      "releaseStatus": "released",
+      "genre": "arpg",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Trade Discord phishing",
+        "Lookalike currency sites",
+        "Account sharing for “mirrors”"
+      ],
+      "recommendedActions": [
+        "Enable Steam Guard / console 2FA",
+        "Trade only in-client with known partners"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "warframe",
+      "title": "Warframe",
+      "publisher": "Digital Extremes",
+      "releaseStatus": "released",
+      "genre": "tps",
+      "launchers": [
+        "Steam",
+        "Epic",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "“Free platinum” malware",
+        "Cross-save account blast radius",
+        "Trade chat phishing"
+      ],
+      "recommendedActions": [
+        "Enable platform 2FA before linking cross-save",
+        "Ignore free platinum links"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "genshin-impact",
+      "title": "Genshin Impact",
+      "publisher": "miHoYo / HoYoverse",
+      "releaseStatus": "released",
+      "genre": "action-rpg",
+      "launchers": [
+        "Publisher",
+        "Epic",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        },
+        "mobile": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Account sellers",
+        "Fake top-up sites",
+        "HoYoverse credential phishing"
+      ],
+      "recommendedActions": [
+        "Enable HoYoverse account security options",
+        "Top up only via official channels"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "roblox",
+      "title": "Roblox",
+      "publisher": "Roblox Corporation",
+      "releaseStatus": "released",
+      "genre": "ugc",
+      "launchers": [
+        "Publisher"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "not_required",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        },
+        "mobile": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Item / Robux phishing",
+        "Malicious “executor” clients",
+        "Account cookie theft"
+      ],
+      "recommendedActions": [
+        "Enable 2FA on the Roblox account",
+        "Never download “executors” or free Robux tools",
+        "Use PIN lock on account settings"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "minecraft",
+      "title": "Minecraft",
+      "publisher": "Microsoft / Mojang",
+      "releaseStatus": "released",
+      "genre": "sandbox",
+      "launchers": [
+        "Xbox app",
+        "Publisher"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "not_required",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          },
+          "notes": "Java edition via launcher / third-party"
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        },
+        "mobile": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Malicious mods / launchers",
+        "Microsoft account phishing",
+        "Cracked client malware"
+      ],
+      "recommendedActions": [
+        "Enable Microsoft account 2FA",
+        "Install mods only from Nexus / CurseForge / Modrinth",
+        "Avoid cracked launchers"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "sea-of-thieves",
+      "title": "Sea of Thieves",
+      "publisher": "Rare / Xbox Game Studios",
+      "releaseStatus": "released",
+      "genre": "adventure",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "title_dependent"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          },
+          "proton": {
+            "value": "conditional"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Xbox / Steam phishing",
+        "Malicious overlays",
+        "Account sharing for “tall tales”"
+      ],
+      "recommendedActions": [
+        "Enable Microsoft / Steam 2FA",
+        "Verify EAC / Proton status before Linux play"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "publisher": "Bandai Namco / FromSoftware",
+      "releaseStatus": "released",
+      "genre": "action-rpg",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "eac"
+      ],
+      "enforcementScope": "all_online",
+      "enforcementNotes": "EAC applies to online play; offline/single-player expectations differ by patch — verify current notes before assuming.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          },
+          "tpm": {
+            "status": "title_dependent"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "conditional",
+            "status": "community-reported"
+          },
+          "proton": {
+            "value": "conditional"
+          },
+          "notes": "Online Linux support depends on current EAC + Proton compatibility."
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "eac",
+          "displayName": "Easy Anti-Cheat (Windows)",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Windows requirements are title-dependent. Never merge with EAC Linux v2.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Easy Anti-Cheat",
+              "url": "https://www.easy.ac/",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Save-file malware shares",
+        "Steam phishing around DLC",
+        "Cheat engine adjacent tools"
+      ],
+      "recommendedActions": [
+        "Enable Steam Guard",
+        "Avoid random “seamless coop” builds from unknown hosts"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "monster-hunter-wilds",
+      "title": "Monster Hunter Wilds",
+      "publisher": "Capcom",
+      "releaseStatus": "released",
+      "genre": "action",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Mod malware",
+        "Capcom / Steam phishing",
+        "Gray-market keys"
+      ],
+      "recommendedActions": [
+        "Enable Steam / Xbox 2FA",
+        "Prefer official storefronts for keys"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "naraka-bladepoint",
+      "title": "NARAKA: BLADEPOINT",
+      "publisher": "NetEase Games",
+      "releaseStatus": "released",
+      "genre": "battle-royale",
+      "launchers": [
+        "Steam",
+        "Xbox app"
+      ],
+      "antiCheat": [
+        "nprotect",
+        "publisher_native"
+      ],
+      "enforcementScope": null,
+      "enforcementNotes": null,
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "unverified"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          }
+        },
+        "console": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "nprotect",
+          "displayName": "nProtect GameGuard",
+          "kernelComponent": "possible",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "title_dependent",
+          "notes": "Kernel-capable client used by several NetEase and Asian-market titles. Driver conflicts are common; verify per title.",
+          "lastVerified": "2026-12-15",
+          "sources": [
+            {
+              "label": "nProtect GameGuard",
+              "url": "https://www.nprotect.com/",
+              "verifiedAt": "2026-12-15",
+              "status": "verified"
+            }
+          ]
+        },
+        {
+          "vendor": "publisher_native",
+          "displayName": "Publisher-native anti-cheat",
+          "kernelComponent": "unverified",
+          "secureBoot": "title_dependent",
+          "tpm20": "title_dependent",
+          "remoteAttestation": "unverified",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "case_by_case",
+          "notes": "Catch-all for title-specific stacks (Blizzard, Square Enix, Rockstar, HoYoverse, etc.). Always verify per-game notes — do not invent Secure Boot/TPM gates.",
+          "lastVerified": "2026-12-15",
+          "sources": []
+        }
+      ],
+      "riskSignals": [
+        "Kernel anti-cheat driver conflicts",
+        "Account phishing",
+        "Cheat client malware"
+      ],
+      "recommendedActions": [
+        "Review kernel-driver conflicts before install",
+        "Enable Steam 2FA"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
+    },
+    {
+      "id": "teamfight-tactics",
+      "title": "Teamfight Tactics",
+      "publisher": "Riot Games",
+      "releaseStatus": "released",
+      "genre": "auto-battler",
+      "launchers": [
+        "Riot Client"
+      ],
+      "antiCheat": [
+        "vanguard"
+      ],
+      "enforcementScope": "all_online",
+      "enforcementNotes": "Shares Riot account + Vanguard stack with League; confirm current client requirements before purchase of related cosmetics.",
+      "errorCodes": [],
+      "platformRequirements": {
+        "windows": {
+          "minimumOs": {
+            "value": "Windows 10 / Windows 11",
+            "status": "verified"
+          },
+          "secureBoot": {
+            "value": "title_dependent",
+            "status": "community-reported"
+          },
+          "tpm": {
+            "status": "title_dependent"
+          }
+        },
+        "linux": {
+          "support": {
+            "value": "unverified_or_not_supported",
+            "status": "unverified"
+          }
+        },
+        "mobile": {
+          "support": {
+            "value": true,
+            "status": "verified"
+          }
+        }
+      },
+      "antiCheatProfiles": [
+        {
+          "vendor": "vanguard",
+          "displayName": "Riot Vanguard",
+          "kernelComponent": "yes",
+          "secureBoot": "required",
+          "tpm20": "required",
+          "remoteAttestation": "used",
+          "dmaDetection": "unverified",
+          "vmCompatibility": "not_supported",
+          "notes": "High-sensitivity Windows profile with explicit pre-launch Secure Boot / TPM / VBS checks.",
+          "lastVerified": "2026-12-04",
+          "sources": [
+            {
+              "label": "Riot Support — Vanguard",
+              "url": "https://support-valorant.riotgames.com/hc/en-us/articles/360046160933",
+              "verifiedAt": "2026-12-04",
+              "status": "verified"
+            }
+          ]
+        }
+      ],
+      "riskSignals": [
+        "Riot account phishing",
+        "Fake RP sites",
+        "Shared-PC Vanguard policy surprises"
+      ],
+      "recommendedActions": [
+        "Enable Riot 2FA",
+        "Read Vanguard system requirements before shared-PC installs"
+      ],
+      "accountAdvice": [],
+      "lastUpdated": "2026-12-15"
     }
   ]
 }

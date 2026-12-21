@@ -50,8 +50,6 @@ Disallow: /subscription/
 Disallow: /bookmarks
 Disallow: /original-index
 Disallow: /notifications
-Disallow: /forums$
-Disallow: /forums/
 Disallow: /podcasts$
 Disallow: /podcasts/
 Disallow: /mobile$
@@ -60,8 +58,6 @@ Disallow: /videos$
 Disallow: /videos/
 Disallow: /community-threats$
 Disallow: /nexus-studio$
-Disallow: /live-threat-dashboard$
-Disallow: /security-score$
 Disallow: /tools/security-hub$
 Disallow: /tools/ioc-lookup$
 Disallow: /tools/security-scanner$

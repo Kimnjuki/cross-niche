@@ -150,6 +150,7 @@ const GamingSecurityHub = lazy(() => import("./pages/GamingSecurityHub"));
 // Recovery hub routes (canonical /recover)
 const RecoveryHub = lazy(() => import("./pages/RecoveryHub"));
 const RecoveryPlatform = lazy(() => import("./pages/RecoveryPlatform"));
+const RecoveryPlaybook = lazy(() => import("./pages/RecoveryPlaybook"));
 
 // Security grade routes (canonical /games)
 const GamesHub = lazy(() => import("./pages/GamesHub"));
@@ -157,7 +158,18 @@ const GameGradeDetail = lazy(() => import("./pages/GameGradeDetail"));
 
 // Static hub SPAs (navbar Links hit these; nginx still serves crawlable shells on full load)
 const PlatformsHub = lazy(() => import("./pages/PlatformsHub"));
+const PlatformSecurityDetail = lazy(() => import("./pages/PlatformSecurityDetail"));
 const SafetyHub = lazy(() => import("./pages/SafetyHub"));
+const SafetyVerdictDetail = lazy(() => import("./pages/SafetyVerdictDetail"));
+const DataHub = lazy(() => import("./pages/DataHub"));
+const PrivacyTools = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.PrivacyTools })));
+const EditorialStandards = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.EditorialStandards })));
+const Corrections = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.Corrections })));
+const SecurityDisclosure = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.SecurityDisclosure })));
+const AntiCheatTransparency = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.AntiCheatTransparency })));
+const DownloadCheck = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.DownloadCheck })));
+const ReportThreat = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.ReportThreat })));
+const ParentsGuide = lazy(() => import("./pages/TrustPages").then((m) => ({ default: m.ParentsGuide })));
 
 // Threat report routes
 const GamerThreatReport = lazy(() => import("./pages/GamerThreatReport"));
@@ -229,7 +241,7 @@ const App = () => (
                     {/* P0 honesty: shells redirect — no fake product surfaces in the primary graph */}
                     <Route path="/subscription" element={<Navigate to="/newsletter" replace />} />
                      <Route path="/subscription/management" element={<Navigate to="/newsletter" replace />} />
-                     <Route path="/forums" element={<Navigate to="/" replace />} />
+                     <Route path="/forums" element={<Navigate to="/404" replace />} />
                     <Route path="/tools/security-scanner" element={<Navigate to="/tools" replace />} />
                     <Route path="/tools" element={<ToolsHub />} />
                     <Route path="/tools/security-hub" element={<Navigate to="/tools" replace />} />
@@ -313,10 +325,20 @@ const App = () => (
                     <Route path="/tools/release-predictor" element={<Navigate to="/tools" replace />} />
                     <Route path="/security-profile" element={<Navigate to="/tools/gaming-security-checkup" replace />} />
                     <Route path="/community-threats" element={<Navigate to="/threats" replace />} />
+                    <Route path="/article/sim-swapping-gaming-accounts-protection" element={<Navigate to="/article/sim-swap-attack-defense-gaming-accounts" replace />} />
+                    <Route path="/article/twitch-streamer-security-guide-doxxing-swatting" element={<Navigate to="/article/doxxing-swatting-protection-streamers" replace />} />
+                    <Route path="/article/fake-game-cheats-malware-account-stealer" element={<Navigate to="/article/fake-game-cheats-infostealer-malware" replace />} />
+                    <Route path="/article/roblox-parents-guide-account-security-safety" element={<Navigate to="/article/roblox-account-security-parental-controls" replace />} />
+                    <Route path="/article/discord-malware-gamers-how-to-stay-safe" element={<Navigate to="/article/discord-token-theft-qr-login-scams" replace />} />
+                    <Route path="/article/game-account-security-anti-phishing-2026-gaming-platforms" element={<Navigate to="/article/ultimate-guide-steam-xbox-playstation-discord-security" replace />} />
+                    <Route path="/article/akzonobel-data-breach-targets-us-operations-supply-chain-cyberattacks-and-zero-trust-security-in-the" element={<Navigate to="/article/akzonobel-data-breach-zero-trust" replace />} />
+                    <Route path="/article/crimson-collective-steals-570gb-from-red-hat-gitlab-nsa-and-dod-credentials-exposed-in-massive-repos" element={<Navigate to="/article/crimson-collective-red-hat-gitlab" replace />} />
+                    <Route path="/article/icewarp-rce-vulnerability-cve-2025-14500-over-1200-email-servers-exposed-to-unauthenticated-remote-c" element={<Navigate to="/article/icewarp-rce-cve-2025-14500" replace />} />
                     <Route path="/nexus-studio" element={<Navigate to="/" replace />} />
 
                     {/* Recovery Hub Routes (canonical /recover) */}
                     <Route path="/recover" element={<RecoveryHub />} />
+                    <Route path="/recover/:platform/:scenario" element={<RecoveryPlaybook />} />
                     <Route path="/recover/:platform" element={<RecoveryPlatform />} />
                     <Route path="/recovery" element={<Navigate to="/recover" replace />} />
                     <Route path="/recovery/:platform" element={<RedirectWithParam toPrefix="/recover" param="platform" />} />
@@ -329,7 +351,19 @@ const App = () => (
 
                     {/* Platform + safety hubs (fixes GA4 SPA 404s from navbar Links) */}
                     <Route path="/platforms" element={<PlatformsHub />} />
+                    <Route path="/platforms/:platform/security" element={<PlatformSecurityDetail />} />
                     <Route path="/safety" element={<SafetyHub />} />
+                    <Route path="/safety/:slug" element={<SafetyVerdictDetail />} />
+                    <Route path="/data" element={<DataHub />} />
+                    <Route path="/privacy/tools" element={<PrivacyTools />} />
+                    <Route path="/editorial-standards" element={<EditorialStandards />} />
+                    <Route path="/corrections" element={<Corrections />} />
+                    <Route path="/security-disclosure" element={<SecurityDisclosure />} />
+                    <Route path="/anti-cheat" element={<AntiCheatTransparency />} />
+                    <Route path="/tools/download-check" element={<DownloadCheck />} />
+                    <Route path="/report" element={<ReportThreat />} />
+                    <Route path="/parents" element={<ParentsGuide />} />
+                    <Route path="/compare" element={<Navigate to="/comparisons" replace />} />
 
                     {/* Threat Report Routes */}
                     <Route path="/threats" element={<GamerThreatReport />} />
@@ -338,7 +372,7 @@ const App = () => (
 
                     {/* Comparison Routes */}
                     <Route path="/best/:category" element={<BestCategory />} />
-                    <Route path="/compare/:itemA-vs-:itemB" element={<CompareHeadToHead />} />
+                    <Route path="/compare/:comparisonSlug" element={<CompareHeadToHead />} />
 
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                   <Route path="*" element={<NotFound />} />

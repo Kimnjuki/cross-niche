@@ -20,7 +20,7 @@ const COMPARISON_DATA: Record<string, {
   'nordvpn-vs-expressvpn': {
     title: 'NordVPN vs ExpressVPN for Gaming 2026',
     subtitle: 'Which VPN wins for gaming?',
-    description: 'NordVPN vs ExpressVPN compared head-to-head for gaming use: latency impact, DDoS protection, server locations near gaming servers, and pricing. See which VPN delivers better gaming performance.',
+    description: 'NordVPN vs ExpressVPN for gaming: latency, DDoS protection, server locations and pricing compared so you can pick a VPN for LAN events and travel.',
     itemA: { name: 'NordVPN', url: '/best/vpn-gaming' },
     itemB: { name: 'ExpressVPN', url: '/best/vpn-gaming' },
     categories: [
@@ -61,7 +61,7 @@ const COMPARISON_DATA: Record<string, {
   'bitdefender-vs-norton': {
     title: 'Bitdefender vs Norton 360 for Gaming 2026',
     subtitle: 'Which antivirus wins for gamers?',
-    description: 'Bitdefender vs Norton 360 compared head-to-head for gaming: FPS impact, gaming mode effectiveness, malware detection, and system resource usage. See which antivirus is lighter on your PC.',
+    description: 'Bitdefender vs Norton 360 for gaming: FPS impact, gaming mode, malware detection and resource use compared so you can pick the lighter antivirus.',
     itemA: { name: 'Bitdefender', url: '/best/password-managers' },
     itemB: { name: 'Norton 360', url: '/best/password-managers' },
     categories: [
@@ -102,7 +102,7 @@ const COMPARISON_DATA: Record<string, {
   'steam-guard-vs-authenticator': {
     title: 'Steam Guard vs Authenticator App 2026',
     subtitle: 'Which protects your Steam account best?',
-    description: 'Steam Guard vs authenticator app compared for Steam account security: mobile authenticator vs TOTP apps vs hardware keys. See which 2FA method offers the best protection against account theft.',
+    description: 'Steam Guard vs authenticator app for Steam 2FA: mobile authenticator, TOTP apps and hardware keys compared for account-theft protection on Steam.',
     itemA: { name: 'Steam Guard Mobile Authenticator', url: '/best/authenticator-apps' },
     itemB: { name: 'Authenticator App (TOTP)', url: '/best/authenticator-apps' },
     categories: [
@@ -143,12 +143,14 @@ const COMPARISON_DATA: Record<string, {
 };
 
 export default function CompareHeadToHead() {
-  const { itemA, itemB } = useParams();
+  const { comparisonSlug = '' } = useParams();
+  const key = comparisonSlug;
+  const data = COMPARISON_DATA[key];
 
-  if (!itemA || !itemB) {
+  if (!key) {
     return (
       <Layout>
-        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/comparisons" type="website" />
+        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/comparisons" type="website" noindex />
         <div className="container mx-auto px-4 py-12 max-w-3xl">
           <h1 className="font-display font-bold text-4xl mb-4">Comparison not found</h1>
           <p className="text-muted-foreground">The head-to-head comparison you requested is not available.</p>
@@ -158,13 +160,11 @@ export default function CompareHeadToHead() {
     );
   }
 
-  const key = `${itemA}-vs-${itemB}`;
-  const data = COMPARISON_DATA[key];
 
   if (!data) {
     return (
       <Layout>
-        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/comparisons" type="website" />
+        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/comparisons" type="website" noindex />
         <div className="container mx-auto px-4 py-12 max-w-3xl">
           <h1 className="font-display font-bold text-4xl mb-4">Comparison not found</h1>
           <p className="text-muted-foreground">The head-to-head comparison you requested is not available.</p>
@@ -177,7 +177,7 @@ export default function CompareHeadToHead() {
   return (
     <Layout>
       <SEOHead
-        title={data.title}
+        title={`${data.title} | The Grid Nexus`}
         description={data.description}
         url={`https://thegridnexus.com/compare/${key}`}
         type="website"

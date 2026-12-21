@@ -92,7 +92,7 @@ export function HeroCommandCenter() {
               <Link to="/games" className="block border border-[#27272A] p-4 hover:border-[#00F0FF] transition-colors">
                 <div className="flex justify-between items-center">
                   <span className="text-zinc-200 text-sm font-medium">Security grades</span>
-                  <span className="font-mono text-[#39FF14] text-sm">15 titles</span>
+                  <span className="font-mono text-[#39FF14] text-sm">30 titles</span>
                 </div>
                 <p className="text-zinc-500 text-xs mt-1">Document-based grades on account controls and breach history.</p>
               </Link>

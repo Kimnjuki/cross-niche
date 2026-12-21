@@ -392,7 +392,7 @@ export default function SecurityHub() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link to="/tools/threat-scanner" className="flex items-center gap-2">
+              <Link to="/tools/gaming-security-checkup" className="flex items-center gap-2">
                 <Server className="h-4 w-4" /> Scan a Server
               </Link>
             </Button>

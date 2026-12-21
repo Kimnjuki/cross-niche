@@ -478,7 +478,7 @@ export default function NewsPersonalizer() {
         </div>
         <ToolCrossLinks related={[
             "/tools/sentiment-analyzer",
-            "/tools/threat-scanner",
+            "/tools/scam-check",
             "/tools/release-predictor",
             "/tools/gaming-copilot",
           ]} />

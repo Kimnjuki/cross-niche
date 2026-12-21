@@ -23,58 +23,58 @@ export interface MetaDescriptionFormula {
 export const titleFormulas = {
   keywordFirst: (keyword: string, benefit: string, brand: string = 'The Grid Nexus'): string => {
     const title = `${keyword} | ${benefit} | ${brand}`;
-    return title.length > 60 ? title.substring(0, 57) + '...' : title;
+    return title.length > 60 ? title.slice(0, 60).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '') : title;
   },
   
   numberDriven: (number: string, keyword: string, benefit: string, year: string = '2026', brand: string = 'The Grid Nexus'): string => {
     const title = `${number} ${keyword} ${benefit} (${year}) | ${brand}`;
-    return title.length > 60 ? title.substring(0, 57) + '...' : title;
+    return title.length > 60 ? title.slice(0, 60).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '') : title;
   },
   
   questionBased: (question: string, answerTease: string, brand: string = 'The Grid Nexus'): string => {
     const title = `${question}? ${answerTease} | ${brand}`;
-    return title.length > 60 ? title.substring(0, 57) + '...' : title;
+    return title.length > 60 ? title.slice(0, 60).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '') : title;
   },
   
   urgency: (keyword: string, action: string, benefit: string, brand: string = 'The Grid Nexus'): string => {
     const title = `${keyword}: ${action} - ${benefit} | ${brand}`;
-    return title.length > 60 ? title.substring(0, 57) + '...' : title;
+    return title.length > 60 ? title.slice(0, 60).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '') : title;
   },
   
   comparison: (itemA: string, itemB: string, winner: string, year: string = '2026', brand: string = 'The Grid Nexus'): string => {
     const title = `${itemA} vs ${itemB}: ${winner} (${year}) | ${brand}`;
-    return title.length > 60 ? title.substring(0, 57) + '...' : title;
+    return title.length > 60 ? title.slice(0, 60).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '') : title;
   }
 };
 
 /**
  * Meta Description Optimization Formulas
- * Max length: 160 characters, Optimal: 150-158 characters
+ * Max length: 155 characters (Screaming Frog), Optimal: 140-155 characters
  */
 export const metaDescriptionFormulas = {
   problemSolutionCTA: (problem: string, solution: string, benefit: string, cta: string): string => {
     const desc = `${problem} ${solution}. ${benefit}. ${cta}`;
-    return desc.length > 160 ? desc.substring(0, 157) + '...' : desc;
+    return desc.length > 155 ? desc.substring(0, 155).replace(/\s+\S*$/, '').replace(/[,\s]+$/, '') : desc;
   },
   
   valueProposition: (actionVerb: string, keyword: string, benefit: string, additionalValue: string, cta: string): string => {
     const desc = `${actionVerb} ${keyword} ${benefit}. ${additionalValue}. ${cta}`;
-    return desc.length > 160 ? desc.substring(0, 157) + '...' : desc;
+    return desc.length > 155 ? desc.substring(0, 155).replace(/\s+\S*$/, '').replace(/[,\s]+$/, '') : desc;
   },
   
   newsBreaking: (breaking: string, keyword: string, details: string, cta: string): string => {
     const desc = `${breaking}: ${keyword}. ${details}. ${cta}`;
-    return desc.length > 160 ? desc.substring(0, 157) + '...' : desc;
+    return desc.length > 155 ? desc.substring(0, 155).replace(/\s+\S*$/, '').replace(/[,\s]+$/, '') : desc;
   },
   
   comparisonValue: (itemA: string, itemB: string, differentiator: string, expertOpinion: string, cta: string): string => {
     const desc = `Compare ${itemA} vs ${itemB}. ${differentiator}. ${expertOpinion}. ${cta}`;
-    return desc.length > 160 ? desc.substring(0, 157) + '...' : desc;
+    return desc.length > 155 ? desc.substring(0, 155).replace(/\s+\S*$/, '').replace(/[,\s]+$/, '') : desc;
   },
   
   listPreview: (number: string, keyword: string, topic: string, teaser: string, cta: string): string => {
     const desc = `Discover ${number} ${keyword} ${topic}. Including ${teaser}. ${cta}`;
-    return desc.length > 160 ? desc.substring(0, 157) + '...' : desc;
+    return desc.length > 155 ? desc.substring(0, 155).replace(/\s+\S*$/, '').replace(/[,\s]+$/, '') : desc;
   }
 };
 
@@ -113,17 +113,17 @@ export function optimizeTitle(title: string, maxLength: number = 60): string {
 }
 
 /**
- * Optimize meta description (140–158 chars ideal, 160 hard max)
+ * Optimize meta description (140–155 chars ideal, 155 hard max)
  * Truncates at a sentence or word boundary.
  */
-export function optimizeMetaDescription(description: string, maxLength: number = 160): string {
+export function optimizeMetaDescription(description: string, maxLength: number = 155): string {
   if (description.length <= maxLength) return description;
   // Try to break at sentence end
   const sentenceEnd = description.lastIndexOf('. ', maxLength - 1);
   if (sentenceEnd > maxLength * 0.7) return description.substring(0, sentenceEnd + 1);
   const wordEnd = description.lastIndexOf(' ', maxLength - 1);
   const pos = wordEnd > maxLength * 0.7 ? wordEnd : maxLength - 1;
-  return description.substring(0, pos).replace(/[,\s]+$/, '') + '\u2026';
+  return description.substring(0, pos).replace(/[,\s]+$/, '');
 }
 
 /** Current year for freshness signals (CTR boost) */
@@ -209,7 +209,7 @@ export function generateArticleTitle(article: {
 /**
  * Generate SEO-friendly meta description for article.
  * Prioritises the article excerpt (most unique signal) and appends
- * a niche-aware CTA. Produces 140-158 chars of unique, descriptive copy.
+ * a niche-aware CTA. Produces 140-155 chars of unique, descriptive copy.
  */
 export function generateArticleMetaDescription(article: {
   excerpt: string;
@@ -222,7 +222,7 @@ export function generateArticleMetaDescription(article: {
   // Use the excerpt as primary signal if it's substantive
   const clean = (excerpt || '').trim().replace(/\s+/g, ' ');
   if (clean.length >= 100) {
-    return optimizeMetaDescription(clean, 158);
+    return optimizeMetaDescription(clean, 155);
   }
 
   // Fallback: build from excerpt + niche CTA
@@ -232,7 +232,7 @@ export function generateArticleMetaDescription(article: {
     : 'technology';
   const cta = `Read the full analysis on ${nicheLabel} at The Grid Nexus.`;
   const combined = clean ? `${clean} ${cta}` : cta;
-  return optimizeMetaDescription(combined, 158);
+  return optimizeMetaDescription(combined, 155);
 }
 
 

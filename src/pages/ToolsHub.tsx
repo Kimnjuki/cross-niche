@@ -43,6 +43,17 @@ const tools = [
     iconColor: 'text-gaming',
   },
   {
+    href: '/tools/download-check',
+    icon: Download,
+    name: 'Download Check',
+    tagline: 'Verify a file before you run it',
+    description:
+      'Check the official distributor, SHA-256 hash, code signature and update channel. Unknown files are never labelled clean.',
+    badge: 'Guide',
+    badgeVariant: 'outline' as const,
+    iconColor: 'text-gaming',
+  },
+  {
     href: '/tools/anti-cheat-matrix',
     icon: Shield,
     name: 'Anti-Cheat Compatibility Matrix',

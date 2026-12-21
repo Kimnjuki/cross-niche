@@ -20,8 +20,8 @@ export default function RecoveryHub() {
   return (
     <Layout>
       <SEOHead
-        title="Hacked Account Recovery | Steam, Discord, Xbox, PlayStation | The Grid Nexus"
-        description="Step-by-step recovery guides for hacked Steam, Discord, Xbox, PlayStation, Epic, EA and Riot accounts. Official links only — we never ask for your password."
+        title="Steam, Discord & Xbox Account Recovery | The Grid Nexus"
+        description="Recovery guides for hacked Steam, Discord, Xbox, PlayStation, Epic, EA, Riot and Nintendo accounts. Official links only — we never ask for your password."
         url="https://thegridnexus.com/recover"
         type="website"
         section="recovery"

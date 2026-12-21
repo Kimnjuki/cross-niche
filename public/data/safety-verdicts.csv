@@ -15,3 +15,13 @@ cracked-game-downloads,Cracked and pirated game downloads,avoid,4,Pirated game d
 mod-apk-sites,Third-party mod APK sites,avoid,4,Modded APK files from outside official app stores are a common way to install mobile malware.,2026-10-20
 minecraft-private-servers,Third-party Minecraft servers and launchers,cautious,2,"Private servers and custom launchers are common and mostly fine, but they bypass official moderation and some bundle malware.",2026-10-20
 steam-account-phishing,Fake Steam login pages and trade offers,avoid,4,Phishing pages that imitate Steam's login to steal your credentials and Steam Guard codes.,2026-10-20
+roblox-robux-generators,Free Robux / item generators,avoid,4,Sites and apps promising free Robux or limited items almost always steal accounts or install malware.,2026-12-15
+epic-games-phishing,Fake Epic Games Store login pages,avoid,4,"Phishing pages that copy the Epic login to steal Fortnite, Rocket League, and Epic account credentials.",2026-12-15
+discord-nitro-phishing,Fake Discord Nitro / QR login scams,avoid,4,Fake Nitro gifts and QR login prompts that hand attackers your Discord session.,2026-12-15
+playstation-support-impersonation,Fake PlayStation Support messages,avoid,4,Attackers impersonate PlayStation Support to steal PSN credentials or 2FA codes.,2026-12-15
+xbox-gift-card-scams,Xbox / Microsoft gift card payment scams,avoid,4,"Anyone demanding Xbox or Microsoft gift cards as payment for support, bans, or recovery is running a scam.",2026-12-15
+twitch-affiliate-phishing,Fake Twitch affiliate / panel links,avoid,3,Phishing links that imitate Twitch login or claim affiliate flows to steal streamer accounts.,2026-12-15
+telegram-cheat-channels,Telegram free-cheat channels,avoid,4,Telegram channels offering free aimbots or unlocks are a primary distribution path for stealers.,2026-12-15
+facebook-marketplace-consoles,Used consoles on social marketplaces,cautious,2,"Buying used consoles is fine if you check for bans and factory-reset, but marketplace listings hide banned hardware and scams.",2026-12-15
+tiktok-free-vbucks,TikTok / short-video free V-Bucks offers,avoid,4,Viral free V-Bucks videos funnel viewers to phishing sites and malware APKs.,2026-12-15
+cloud-save-credential-sharing,Sharing cloud-gaming or family account logins,cautious,2,"Sharing full account passwords for Game Pass, PS Plus, or cloud gaming breaks 2FA hygiene and often violates terms.",2026-12-15

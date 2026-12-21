@@ -18,6 +18,7 @@ import { test } from 'node:test';
 
 import {
   ROUTE_METADATA,
+  INDEXABLE_ROUTES,
   NON_INDEXABLE_ROUTES,
   isRecoverScenarioPath,
 } from './lib/route-metadata.mjs';
@@ -51,11 +52,11 @@ test('every indexable route has a unique 40-60 character title', () => {
   }
 });
 
-test('every indexable route has a unique 140-158 character description', () => {
+test('every indexable route has a unique 140-155 character description', () => {
   const seen = new Map();
   for (const route of ROUTE_METADATA) {
     assert.ok(
-      route.description.length >= 140 && route.description.length <= 158,
+      route.description.length >= 140 && route.description.length <= 155,
       `${route.path} description is ${route.description.length} chars`
     );
     assert.ok(
@@ -85,7 +86,7 @@ test('every route ships at least 25 words of unique intro copy', () => {
 });
 
 test('indexable and non-indexable route lists are exclusive', () => {
-  const indexable = new Set(ROUTE_METADATA.map((r) => r.path));
+  const indexable = new Set(INDEXABLE_ROUTES.map((r) => r.path));
   for (const route of NON_INDEXABLE_ROUTES) {
     assert.ok(!indexable.has(route), `${route} is listed as both indexable and non-indexable`);
   }

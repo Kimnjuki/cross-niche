@@ -97,6 +97,20 @@ export function footerHtml() {
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <a href="/recover">Recovery</a>
+        <a href="/readiness">Readiness</a>
+        <a href="/platforms">Platforms</a>
+        <a href="/explore">Explore</a>
+        <a href="/anti-cheat">Anti-cheat</a>
+        <a href="/comparisons">Comparisons</a>
+        <a href="/best/hardware-keys">Hardware keys</a>
+        <a href="/tools/download-check">Download check</a>
+        <a href="/recover/nintendo">Nintendo recovery</a>
+        <a href="/recover/riot-games">Riot recovery</a>
+        <a href="/roadmap">Roadmap</a>
+        <a href="/startups">Startups</a>
+        <a href="/media">Media</a>
+        <a href="/editorial-standards">Editorial standards</a>
+        <a href="/security-disclosure">Security disclosure</a>
       </div>
     </div>
   </footer>`;

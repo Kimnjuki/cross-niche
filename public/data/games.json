@@ -1,6 +1,23 @@
 {
   "games": [
     {
+      "slug": "xbox",
+      "name": "Xbox",
+      "grade": "A",
+      "platforms": [
+        "Xbox",
+        "PC"
+      ],
+      "genres": [
+        "platform"
+      ],
+      "publisher": "Microsoft",
+      "developer": "Microsoft",
+      "releaseYear": 2002,
+      "securityNotes": "Microsoft accounts support authenticator apps, passwordless sign-in, and hardware keys. Strong recovery tooling when 2FA is enabled.",
+      "updatedAt": "2026-10-13"
+    },
+    {
       "slug": "playstation-network",
       "name": "PlayStation Network",
       "grade": "A",
@@ -249,6 +266,284 @@
       "releaseYear": 2003,
       "securityNotes": "Steam Guard Mobile Authenticator (TOTP) and Steam Guard email codes. No passkey or hardware-key support yet — the mobile authenticator is the strongest option.",
       "updatedAt": "2026-10-13"
+    },
+    {
+      "slug": "overwatch-2",
+      "name": "Overwatch 2",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "fps",
+        "hero-shooter"
+      ],
+      "publisher": "Blizzard",
+      "developer": "Blizzard Entertainment",
+      "releaseYear": 2022,
+      "securityNotes": "Uses Battle.net account security (authenticator app available). Account takeovers usually come from reused passwords and phishing for Battle.net credentials — enable the Blizzard Authenticator.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "destiny-2",
+      "name": "Destiny 2",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "fps",
+        "mmo"
+      ],
+      "publisher": "Bungie",
+      "developer": "Bungie",
+      "releaseYear": 2017,
+      "securityNotes": "Bungie accounts support Steam/Epic/console linking. Cross-save means a compromise on one platform can expose progress elsewhere — unique passwords and Steam Guard / console 2FA matter.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "world-of-warcraft",
+      "name": "World of Warcraft",
+      "grade": "A",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "mmo",
+        "rpg"
+      ],
+      "publisher": "Blizzard",
+      "developer": "Blizzard Entertainment",
+      "releaseYear": 2004,
+      "securityNotes": "Long history of gold-seller malware and credential phishing. Blizzard Authenticator (app or hardware) plus a unique Battle.net password is the baseline; treat random gold websites as malware delivery.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "escape-from-tarkov",
+      "name": "Escape from Tarkov",
+      "grade": "C",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "fps",
+        "extraction"
+      ],
+      "publisher": "Battlestate Games",
+      "developer": "Battlestate Games",
+      "releaseYear": 2017,
+      "securityNotes": "High-value inventories drive account theft and RMT scams. Battlestate support for recovery is limited compared to Steam — enable any available 2FA, never share screenshots of inventory with traders, and avoid third-party “cheap stash” sites.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "rust",
+      "name": "Rust",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "survival"
+      ],
+      "publisher": "Facepunch Studios",
+      "developer": "Facepunch Studios",
+      "releaseYear": 2018,
+      "securityNotes": "PC copies sit on Steam (use Steam Guard Mobile Authenticator). Console editions follow Microsoft/Sony account security. Cheating communities and Discord “admin” scams are common attack vectors.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "path-of-exile-2",
+      "name": "Path of Exile 2",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "arpg"
+      ],
+      "publisher": "Grinding Gear Games",
+      "developer": "Grinding Gear Games",
+      "releaseYear": 2024,
+      "securityNotes": "GGG accounts and Steam/console links hold valuable currency. Enable account security options, treat trade Discord DMs as phishing risk, and never enter credentials on lookalike trade sites.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "final-fantasy-xiv",
+      "name": "Final Fantasy XIV",
+      "grade": "A",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "mmo",
+        "rpg"
+      ],
+      "publisher": "Square Enix",
+      "developer": "Square Enix",
+      "releaseYear": 2013,
+      "securityNotes": "Square Enix One-Time Password (OTP) via app is essential. RMT and phishing for SE accounts are persistent; never buy gil from third parties and lock the account with OTP before linking payment methods.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "warframe",
+      "name": "Warframe",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "tps",
+        "looter"
+      ],
+      "publisher": "Digital Extremes",
+      "developer": "Digital Extremes",
+      "releaseYear": 2013,
+      "securityNotes": "Cross-platform save linking increases blast radius of a single compromised platform account. Enable 2FA where offered and treat “free platinum” links as malware.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "diablo-4",
+      "name": "Diablo IV",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "arpg"
+      ],
+      "publisher": "Blizzard",
+      "developer": "Blizzard Entertainment",
+      "releaseYear": 2023,
+      "securityNotes": "Battle.net account is the control plane. Seasonal RMT and phishing spike around launches — Blizzard Authenticator plus unique password; ignore “boost / carry” sellers asking for login.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "pubg",
+      "name": "PUBG: Battlegrounds",
+      "grade": "C",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "battle-royale",
+        "fps"
+      ],
+      "publisher": "Krafton",
+      "developer": "Krafton",
+      "releaseYear": 2017,
+      "securityNotes": "Long-running cheat ecosystem and account markets. Steam Guard on PC is mandatory; avoid gray-market keys and “recoil script” downloads that are often stealer malware.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "rocket-league",
+      "name": "Rocket League",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "sports"
+      ],
+      "publisher": "Epic Games",
+      "developer": "Psyonix",
+      "releaseYear": 2015,
+      "securityNotes": "Now Epic-account centric. Enable Epic 2FA; item trading and “blueprint” Discord deals are frequent phishing vectors.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "dead-by-daylight",
+      "name": "Dead by Daylight",
+      "grade": "C",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "horror",
+        "asym"
+      ],
+      "publisher": "Behaviour Interactive",
+      "developer": "Behaviour Interactive",
+      "releaseYear": 2016,
+      "securityNotes": "Cosmetic and account markets attract credential stuffing. Use platform 2FA (Steam/Epic/console) and avoid “free auric cells” sites.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "lost-ark",
+      "name": "Lost Ark",
+      "grade": "C",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "mmo",
+        "arpg"
+      ],
+      "publisher": "Amazon Games",
+      "developer": "Smilegate RPG",
+      "releaseYear": 2019,
+      "securityNotes": "RMT and phishing are elevated in ARPG-MMO economies. Steam Guard + unique password; treat gold sellers and “bus” services as account-theft risks.",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "elder-scrolls-online",
+      "name": "The Elder Scrolls Online",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "mmo",
+        "rpg"
+      ],
+      "publisher": "Bethesda Softworks",
+      "developer": "ZeniMax Online Studios",
+      "releaseYear": 2014,
+      "securityNotes": "ESO Plus and crown store value make accounts targets. Enable Bethesda/Steam/console 2FA and never share account for “power leveling.”",
+      "updatedAt": "2026-12-15"
+    },
+    {
+      "slug": "helldivers-2",
+      "name": "Helldivers 2",
+      "grade": "B",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "tps",
+        "coop"
+      ],
+      "publisher": "Sony Interactive Entertainment",
+      "developer": "Arrowhead Game Studios",
+      "releaseYear": 2024,
+      "securityNotes": "PC via Steam (Steam Guard) or PSN linking depending on region/policy changes. Watch for phishing around “friend invite / warbond” scams on Discord and Reddit.",
+      "updatedAt": "2026-12-15"
     }
   ],
   "_note": "Game security grades. Document-based, not a certification. CC BY 4.0.",

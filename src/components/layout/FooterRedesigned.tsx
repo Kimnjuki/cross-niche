@@ -14,11 +14,17 @@ const coverageLinks = [
   { label: 'Gamer Threat Report', href: '/threats', external: false },
   { label: 'Account Recovery', href: '/recover', external: false },
   { label: 'Platform Security', href: '/platforms', external: false },
+  { label: 'Readiness cards', href: '/readiness', external: false },
+  { label: 'Explore coverage', href: '/explore', external: false },
+  { label: 'Roadmap', href: '/roadmap', external: false },
+  { label: 'Startups', href: '/startups', external: false },
 ];
 
 const toolsLinks = [
   { label: 'Tool catalog', href: '/tools', badge: null },
   { label: 'Anti-Cheat Matrix', href: '/tools/anti-cheat-matrix', badge: 'New' },
+  { label: 'Download check', href: '/tools/download-check', badge: null },
+  { label: 'Anti-cheat transparency', href: '/anti-cheat', badge: null },
   { label: 'Scam Checker', href: '/tools/scam-check', badge: null },
   { label: 'Security Checkup', href: '/tools/gaming-security-checkup', badge: null },
   { label: 'Steam Scanner', href: '/tools/steam-scanner', badge: null },
@@ -28,6 +34,8 @@ const companyLinks = [
   { label: 'About', href: '/about', external: false },
   { label: 'Methodology', href: '/methodology', external: false },
   { label: 'Editorial policy', href: '/editorial', external: false },
+  { label: 'Editorial standards', href: '/editorial-standards', external: false },
+  { label: 'Security disclosure', href: '/security-disclosure', external: false },
   { label: 'Contact', href: '/contact', external: false },
   { label: 'Media & press kit', href: '/media', external: false },
 ];
@@ -37,6 +45,8 @@ const resourcesLinks = [
   { label: 'Open data (CC BY 4.0)', href: '/data', external: true },
   { label: 'Guides', href: '/gaming/security', external: false },
   { label: 'Gaming security pillar', href: '/pillar/gaming-security', external: false },
+  { label: 'Hardware keys', href: '/best/hardware-keys', external: false },
+  { label: 'Comparisons', href: '/comparisons', external: false },
   { label: 'Newsletter', href: '/newsletter', external: false },
   { label: 'RSS feed', href: '/feed.xml', external: true },
   { label: 'Sitemap', href: '/sitemap', external: false },

@@ -37,7 +37,7 @@ const STEAM: Platform = {
   slug: "steam",
   name: "Steam",
   links: [
-    { purpose: "recovery", url: "https://help.steampowered.com/" },
+    { purpose: "recovery", url: "https://help.steampowered.com/en/" },
     { purpose: "security", url: "https://store.steampowered.com/twofactor/manage" },
     { purpose: "login", url: "https://store.steampowered.com/login/" },
   ],
@@ -62,8 +62,8 @@ const DISCORD: Platform = {
   slug: "discord",
   name: "Discord",
   links: [
-    { purpose: "recovery", url: "https://support.discord.com/hc/en-us/articles/216679607" },
-    { purpose: "security", url: "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication" },
+    { purpose: "recovery", url: "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised" },
+    { purpose: "security", url: "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication" },
     { purpose: "login", url: "https://discord.com/login" },
   ],
   playbooks: [
@@ -87,8 +87,8 @@ const EPIC: Platform = {
   slug: "epic-games",
   name: "Epic Games",
   links: [
-    { purpose: "recovery", url: "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity" },
-    { purpose: "security", url: "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity" },
+    { purpose: "recovery", url: "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US" },
+    { purpose: "security", url: "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US" },
     { purpose: "login", url: "https://dev.epicgames.com/" },
   ],
   playbooks: [
@@ -112,9 +112,9 @@ const EA: Platform = {
   slug: "ea",
   name: "EA",
   links: [
-    { purpose: "recovery", url: "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/" },
-    { purpose: "security", url: "https://help.ea.com/en/help/account/ea-login-verification/" },
-    { purpose: "login", url: "https://www.ea.com/login" },
+    { purpose: "recovery", url: "https://help.ea.com/en/help/account/secure-hacked-ea-account/" },
+    { purpose: "security", url: "https://help.ea.com/en/help/account/how-to-maintain-account-security/" },
+    { purpose: "login", url: "https://www.ea.com/" },
   ],
   playbooks: [
     {

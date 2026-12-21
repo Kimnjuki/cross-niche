@@ -110,8 +110,8 @@ const cards = threats.slice(0, MAX).map((t) => {
     </div>`;
 }).join('');
 
-const title = `Gamer Threat Report — Which Exploits Affect Players | ${SITE_NAME}`;
-const description = 'Actively-exploited vulnerabilities that affect players, ranked by gamer impact with CVE IDs, platform tags, dates and plain-language fixes. Sourced from CISA KEV.';
+const title = `Gamer Threat Report: Exploits That Hit Players`;
+const description = 'Actively exploited vulnerabilities that affect players, ranked by gamer impact with CVE IDs, platform tags and plain-language fixes.';
 const canonical = `${BASE_URL}/threats`;
 
 const body = `

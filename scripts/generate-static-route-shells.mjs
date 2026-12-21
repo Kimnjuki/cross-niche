@@ -72,7 +72,7 @@ function escapeHtml(str) {
     .replace(/</g, amp + 'lt;')
     .replace(/>/g, amp + 'gt;')
     .replace(/"/g, amp + 'quot;')
-    .replace(/'/g, '#39;');
+    .replace(/'/g, '&#39;');
 }
 
 function escapeAttr(str) {
@@ -82,6 +82,66 @@ function escapeAttr(str) {
 /** Absolute canonical URL for a route path. */
 function canonicalFor(routePath) {
   return routePath === '/' ? `${BASE_URL}/` : `${BASE_URL}${routePath}`;
+}
+
+const READINESS_TO_GAME = {
+  valorant: 'valorant',
+  'league-of-legends': 'league-of-legends',
+  fortnite: 'fortnite',
+  'apex-legends': 'apex-legends',
+  pubg: 'pubg',
+  'escape-from-tarkov': 'escape-from-tarkov',
+  'destiny-2': 'destiny-2',
+  rust: 'rust',
+  'lost-ark': 'lost-ark',
+  'overwatch-2': 'overwatch-2',
+  'rocket-league': 'rocket-league',
+  'helldivers-2': 'helldivers-2',
+  'gta-online': 'gta-online',
+  cs2: 'counter-strike-2',
+  warzone: 'call-of-duty',
+  'cod-bo7': 'call-of-duty',
+  'cod-mw4': 'call-of-duty',
+};
+
+function fitReadinessTitle(gameTitle) {
+  const suffix = ` | ${SITE_NAME}`;
+  const full = `${gameTitle} Security Readiness Card${suffix}`;
+  if (full.length <= 60) return full;
+  const short = `${gameTitle} Readiness${suffix}`;
+  if (short.length <= 60) return short;
+  return `${gameTitle} Readiness`.slice(0, 60).replace(/\s+\S*$/, '');
+}
+
+/** Routes overwritten by dedicated generators that ship full HTML, not a thin shell. */
+function isDedicatedRoute(routePath) {
+  if (routePath === '/' || routePath === '/games' || routePath === '/recover' || routePath === '/platforms' || routePath === '/safety' || routePath === '/threats') {
+    return true;
+  }
+  if (
+    routePath.startsWith('/games/') ||
+    routePath.startsWith('/recover/') ||
+    routePath.startsWith('/platforms/') ||
+    routePath.startsWith('/safety/')
+  ) {
+    return true;
+  }
+  return [
+    '/terms',
+    '/privacy',
+    '/about',
+    '/contact',
+    '/editorial-standards',
+    '/security-disclosure',
+    '/anti-cheat',
+    '/tools/download-check',
+    '/privacy/tools',
+    '/corrections',
+    '/report',
+    '/parents',
+    '/data',
+    '/research/state-of-gaming-security-2026',
+  ].includes(routePath);
 }
 
 /**
@@ -151,6 +211,9 @@ function buildRouteJsonLd(route, canonical) {
       description: route.description,
       isPartOf: { '@id': `${BASE_URL}/#website` },
       inLanguage: 'en-US',
+      ...(route.aboutId
+        ? { about: { '@id': route.aboutId } }
+        : {}),
     },
   ];
 
@@ -171,6 +234,31 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
     </script>`;
 }
 
+/** Extra crawlable copy so hub/tool shells are not 50-word stubs. */
+function coverageHtml(route) {
+  const isTool = String(route.path || '').startsWith('/tools/');
+  if (isTool) {
+    return `
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">What this tool checks</h2>
+      <p style="color:#cbd5e1;max-width:60rem">${escapeHtml(route.description || route.intro)}</p>
+      <p style="color:#cbd5e1;max-width:60rem">The interactive widget appears after this explanation. Treat the result as a triage aid for players, not as a live scan of your accounts or a promise that a file, link or device is safe. If an account is already locked or purchases look wrong, skip the widget and use the matching recovery hub.</p>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">How to use it</h2>
+      <ol style="color:#cbd5e1;max-width:60rem">
+        <li>Read this page first so you know what the tool can and cannot prove.</li>
+        <li>Use the on-page controls only after the page has loaded in your browser.</li>
+        <li>Compare the result with the matching guide, game grade, readiness card or platform security page.</li>
+        <li>If the tool flags a scam, stop. Do not sign in, pay, or download anything from the suspicious page.</li>
+        <li>Never type a password, 2FA code, backup code or recovery key into any Grid Nexus tool.</li>
+      </ol>
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Privacy</h2>
+      <p style="color:#cbd5e1;max-width:60rem">These tools are built to run in the browser where possible. See <a href="/privacy/tools" style="color:#60a5fa">tool privacy</a> for what is collected. We do not recover accounts on your behalf and we never ask for credentials.</p>`;
+  }
+  return `
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">How to use this page</h2>
+      <p style="color:#cbd5e1;max-width:60rem">${escapeHtml(route.description || '')}</p>
+      <p style="color:#cbd5e1;max-width:60rem">This hub is written for players. Use the related links to move to the matching security grade, recovery path, platform page or free tool. Guidance is document-based: official domains, two-factor options, scam patterns and recovery steps. The Grid Nexus never asks for passwords or 2FA codes, and we never recover accounts on your behalf.</p>`;
+}
+
 /** Route-specific crawlable <main> content, replacing the shared shell body. */
 function buildMain(route, latestArticles) {
   const isHome = route.path === '/';
@@ -186,8 +274,8 @@ function buildMain(route, latestArticles) {
 
   const linksBlock = links.length
     ? `
-      <section aria-labelledby="related-sections" style="margin-top:2rem">
-        <h2 id="related-sections" style="font-size:1.25rem;color:#f8fafc;margin-bottom:0.75rem">Where to go next</h2>
+      <nav aria-label="Related links" style="margin-top:2rem">
+        <p id="related-sections" style="font-size:1.25rem;color:#f8fafc;margin-bottom:0.75rem;font-weight:600">Related links</p>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0.75rem">
           ${links
             .map(
@@ -196,7 +284,7 @@ function buildMain(route, latestArticles) {
             )
             .join('\n          ')}
         </ul>
-      </section>`
+      </nav>`
     : '';
 
   const latestBlock =
@@ -276,7 +364,7 @@ function buildMain(route, latestArticles) {
 
   return `<main id="main-content" style="max-width:80rem;margin:0 auto;padding:2rem 1.5rem">${breadcrumb}
     <h1 style="font-size:2rem;line-height:1.2;margin-bottom:0.75rem;color:#f8fafc">${escapeHtml(route.h1)}</h1>
-    <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:1.5rem;max-width:60rem">${escapeHtml(route.intro)}</p>${linksBlock}${latestBlock}${teamBlock}${allToolsBlock}${allGuidesBlock}
+    <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:1.5rem;max-width:60rem">${escapeHtml(route.intro)}</p>${route.bodyHtml || coverageHtml(route)}${linksBlock}${latestBlock}${teamBlock}${allToolsBlock}${allGuidesBlock}
   </main>`;
 }
 
@@ -415,14 +503,21 @@ function buildPage(template, { path: routePath, title, description, h1, canonica
   return html;
 }
 
-/** Trim a description to the SERP window at a word boundary, then pad it. */
+/** Trim a description to the SERP window at a word or sentence boundary, then pad it. */
 function clampDescription(text) {
   let out = String(text ?? '').replace(/\s+/g, ' ').trim();
-  if (out.length > 158) {
-    out = out.slice(0, 157);
-    const cut = out.lastIndexOf(' ');
-    if (cut > 100) out = out.slice(0, cut);
-    out = out.replace(/[.,;:\s]+$/, '') + '.';
+  if (out.length > 155) {
+    const window = out.slice(0, 155);
+    const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('? '), window.lastIndexOf('! '));
+    if (sentence >= 110) {
+      out = window.slice(0, sentence + 1);
+    } else {
+      out = out.slice(0, 154);
+      const cut = out.lastIndexOf(' ');
+      if (cut > 100) out = out.slice(0, cut);
+      out = out.replace(/\b(and|or|the|a|an|to|for|of|with|in)$/i, '').trim();
+      out = out.replace(/[.,;:\s]+$/, '') + '.';
+    }
   }
   return fitDescription(out);
 }
@@ -491,24 +586,79 @@ function buildAuthorRoutes() {
 function buildGuideRoutes() {
   return loadHowToGuides().map((guide) => {
     const suffix = ` | ${SITE_NAME}`;
-    const rawTitle = `${guide.title}${suffix}`;
-    const title = rawTitle.length <= 60 ? rawTitle : `${guide.title.slice(0, 55 - suffix.length).trim()}…${suffix}`;
+    const GUIDE_TITLES = {
+      'valorant-van-9005-fix': 'Fix Valorant VAN 9005: UEFI, TPM & VBS',
+      'fortnite-secure-boot-tpm-requirements': 'Fortnite Secure Boot & TPM Requirements',
+    };
+    const shortTitle = GUIDE_TITLES[guide.id] || guide.title;
+    const rawTitle = `${shortTitle}${suffix}`;
+    let title = rawTitle;
+    if (title.length > 60) {
+      const room = 60 - suffix.length;
+      const shortened = guide.title.length <= room
+        ? guide.title
+        : guide.title.slice(0, room).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '');
+      title = `${shortened}${suffix}`;
+      if (title.length > 60) title = shortened;
+    }
     const words = guide.description.split(/\s+/).filter(Boolean);
     const intro =
       words.length >= 25
         ? guide.description
         : `${guide.description} This ${guide.category} how-to walks through each step with prerequisites, tools and rollback notes so you can follow it on a live machine without guessing.`;
+    const stepsHtml = (guide.steps || []).length
+      ? `<h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Steps</h2><ol style="color:#cbd5e1;padding-left:1.25rem">${guide.steps
+          .map(
+            (step) =>
+              `<li style="margin-bottom:0.75rem"><strong style="color:#e2e8f0">${escapeHtml(step.title)}.</strong> ${escapeHtml(step.description)}${
+                step.tip ? ` Tip: ${escapeHtml(step.tip)}` : ''
+              }</li>`,
+          )
+          .join('')}</ol>`
+      : '';
+    const extras = [
+      guide.uniqueTrick
+        ? `<p style="color:#cbd5e1;max-width:60rem"><strong style="color:#e2e8f0">What to do differently:</strong> ${escapeHtml(guide.uniqueTrick)}</p>`
+        : '',
+      (guide.prerequisites || []).length
+        ? `<h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Before you start</h2><ul style="color:#cbd5e1">${guide.prerequisites
+            .map((item) => `<li>${escapeHtml(item)}</li>`)
+            .join('')}</ul>`
+        : '',
+      (guide.tools || []).length
+        ? `<h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Tools used</h2><ul style="color:#cbd5e1">${guide.tools
+            .map((item) => `<li>${escapeHtml(item)}</li>`)
+            .join('')}</ul>`
+        : '',
+      stepsHtml,
+    ].join('');
 
     return {
       path: `/guides/${guide.id}`,
       title,
       description: clampDescription(guide.description),
-      h1: guide.title.replace(/\s*\(20\d{2}\)\s*$/, '').trim() || guide.title,
+      h1: (GUIDE_TITLES[guide.id] || guide.title).replace(/\s*\(20\d{2}\)\s*$/, '').trim() || guide.title,
       intro,
+      bodyHtml: extras,
       links: [
         { href: '/guides', label: 'All guides' },
         { href: '/gaming/security', label: 'Gaming security guides' },
         { href: '/tools', label: 'Free tools' },
+        ...(guide.id.includes('gaming-pc-security')
+          ? [{ href: '/article/gaming-pc-security-hardening-guide', label: 'Full hardening article' }]
+          : []),
+        ...(guide.id.includes('mobile-gaming-security')
+          ? [{ href: '/article/mobile-gaming-security-guide', label: 'Full mobile security article' }]
+          : []),
+        ...(guide.id.includes('valorant') || guide.id.includes('secure-boot') || guide.id.includes('tpm')
+          ? [{ href: '/tools/anti-cheat-matrix', label: 'Anti-cheat matrix' }]
+          : []),
+        ...(guide.id.includes('cheat') || guide.id.includes('download')
+          ? [{ href: '/tools/download-check', label: 'Download Check' }]
+          : []),
+        ...(guide.matrixGameId
+          ? [{ href: `/tools/anti-cheat-matrix?game=${encodeURIComponent(guide.matrixGameId)}`, label: guide.matrixCtaLabel || 'Anti-cheat matrix' }]
+          : []),
       ],
     };
   });
@@ -520,14 +670,41 @@ function buildReadinessCardRoutes() {
     const description = clampDescription(
       `${game.title} security readiness: ${ac} gates, Secure Boot/TPM, known errors, and official sources. Document-based — not a live scan.`,
     );
+    const windows = game.platformRequirements?.windows || {};
+    const errors = Array.isArray(game.errorCodes) ? game.errorCodes : [];
+    const gameSlug = READINESS_TO_GAME[game.id];
+    const bodyHtml = `
+      ${game.enforcementNotes ? `<p style="color:#cbd5e1;max-width:60rem">${escapeHtml(game.enforcementNotes)}</p>` : ''}
+      <h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Windows gates</h2>
+      <ul style="color:#cbd5e1">
+        <li>Anti-cheat: ${escapeHtml(ac)}</li>
+        ${windows.minimumOs?.value ? `<li>Minimum OS: ${escapeHtml(windows.minimumOs.value)}</li>` : ''}
+        ${windows.secureBoot?.value ? `<li>Secure Boot: ${escapeHtml(String(windows.secureBoot.value))}${windows.secureBoot.notes ? ` — ${escapeHtml(windows.secureBoot.notes)}` : ''}</li>` : ''}
+        ${windows.tpm?.version ? `<li>TPM: ${escapeHtml(String(windows.tpm.version))} (${escapeHtml(String(windows.tpm.status || 'see notes'))})</li>` : ''}
+        ${windows.bootMode?.value ? `<li>Boot mode: ${escapeHtml(String(windows.bootMode.value))}</li>` : ''}
+      </ul>
+      ${
+        errors.length
+          ? `<h2 style="font-size:1.25rem;color:#f8fafc;margin:1.5rem 0 0.75rem">Known error codes</h2><ul style="color:#cbd5e1">${errors
+              .map((err) => `<li><strong style="color:#e2e8f0">${escapeHtml(err.code)}</strong> — ${escapeHtml(err.meaning || '')}</li>`)
+              .join('')}</ul>`
+          : ''
+      }
+      ${game.platformRequirements?.linux?.notes ? `<p style="color:#cbd5e1;max-width:60rem">Linux: ${escapeHtml(game.platformRequirements.linux.notes)}</p>` : ''}
+      ${game.platformRequirements?.steamDeck?.notes ? `<p style="color:#cbd5e1;max-width:60rem">Steam Deck: ${escapeHtml(game.platformRequirements.steamDeck.notes)}</p>` : ''}
+      <p style="color:#94a3b8;max-width:60rem">This card is a document-based summary, not a live scan of your PC. Confirm firmware settings with the publisher, then use the Anti-Cheat Compatibility Matrix if you want a machine-specific checklist. Pair it with the matching game security grade and the TPM / Secure Boot guide before you change firmware.</p>
+      <p style="color:#94a3b8;max-width:60rem">Account theft is separate from anti-cheat gates. Enable the platform authenticator, ignore unsolicited trade or admin DMs, and use the recovery hub if the login email has already changed.</p>`;
     return {
       path: `/readiness/${game.id}`,
-      title: `${game.title} Security Readiness Card | ${SITE_NAME}`.slice(0, 60),
+      title: fitReadinessTitle(game.title),
       description,
       h1: `${game.title} security readiness`,
       intro: description,
+      bodyHtml,
+      aboutId: gameSlug ? `${BASE_URL}/games/${gameSlug}#game` : undefined,
       links: [
         { href: '/readiness', label: 'All readiness cards' },
+        ...(gameSlug ? [{ href: `/games/${gameSlug}`, label: `${game.title} security grade` }] : []),
         { href: `/tools/anti-cheat-matrix?game=${encodeURIComponent(game.id)}`, label: 'Matrix scan' },
         { href: '/guides/enable-tpm-2-0-and-secure-boot-gaming-pc', label: 'TPM / Secure Boot guide' },
       ],
@@ -552,6 +729,13 @@ async function main() {
   const guideRoutes = buildGuideRoutes();
   const readinessRoutes = buildReadinessCardRoutes();
   const authorRoutes = buildAuthorRoutes();
+  const readinessHub = ROUTE_METADATA.find((route) => route.path === '/readiness');
+  if (readinessHub) {
+    readinessHub.links = [
+      ...(readinessHub.links ?? []),
+      ...readinessRoutes.map((route) => ({ href: route.path, label: route.h1 })),
+    ];
+  }
 
   const groups = [
     { label: 'indexable content routes', routes: INDEXABLE_ROUTES, directive: INDEX_DIRECTIVE },
@@ -577,7 +761,7 @@ async function main() {
     },
     {
       label: 'private / non-indexable routes',
-      routes: NON_INDEXABLE_ROUTES.map((routePath) => ({
+      routes: NON_INDEXABLE_ROUTES.filter((routePath) => !ROUTE_METADATA.some((route) => route.path === routePath)).map((routePath) => ({
         path: routePath,
         title: `${humanise(routePath)} | ${SITE_NAME}`,
         description: `${humanise(routePath)} on The Grid Nexus — a signed-in experience that is deliberately excluded from search results.`,
@@ -594,6 +778,9 @@ async function main() {
 
   for (const group of groups) {
     for (const route of group.routes) {
+      if (isDedicatedRoute(route.path)) {
+        continue;
+      }
       const canonical = canonicalFor(route.path);
       const html = buildPage(template, {
         path: route.path,
@@ -603,7 +790,7 @@ async function main() {
         canonical,
         directive: group.directive,
         jsonLd: buildRouteJsonLd(route, canonical),
-        mainHtml: route.intro ? buildMain(route, latestArticles) : buildUtilityMain(route.path),
+        mainHtml: route.intro || route.bodyHtml ? buildMain(route, latestArticles) : buildUtilityMain(route.path),
       });
 
       // Sanity check: every emitted file must self-canonicalise. A homepage

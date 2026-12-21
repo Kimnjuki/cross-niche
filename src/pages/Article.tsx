@@ -6,6 +6,7 @@ import { findMockArticleBySlug, filterMockByNiche } from '@/lib/findMockArticle'
 import { useContentBySlug, useContentByFeed, usePublishedContent, useRelatedContent } from '@/hooks/useContent';
 import type { ContentItem } from '@/hooks/useContent';
 import { mapContentToArticle, mapContentToArticles } from '@/lib/contentMapper';
+import { articleDisplayH1, articleInBrief } from '@/data/article-seo-overrides';
 import { NexusScrollBridge } from '@/components/nexus/NexusScrollBridge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -332,7 +333,7 @@ export default function Article() {
 
         <header className="max-w-4xl mb-8">
           <h1 className="font-display font-bold text-4xl md:text-5xl mb-4 text-foreground">
-            {article.title || 'Untitled Article'}
+            {articleDisplayH1(article.slug ?? '', article.title || 'Untitled Article')}
           </h1>
           <div className="flex flex-wrap gap-2 mb-4">
             <Badge className={styles.badge}>{nicheLabels[safeNiche]}</Badge>
@@ -384,6 +385,17 @@ export default function Article() {
           profile={getAuthorProfile(article.author ?? '')}
           className="max-w-4xl mx-auto"
         />
+
+        {articleInBrief(article.slug ?? '').length > 0 && (
+          <section className="max-w-4xl mb-8 rounded-lg border border-white/10 p-4" aria-labelledby="in-brief">
+            <h2 id="in-brief" className="font-display text-xl font-semibold mb-2">In brief</h2>
+            <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
+              {articleInBrief(article.slug ?? '').map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="max-w-4xl mb-8">
           <LazyImage

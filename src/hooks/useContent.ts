@@ -4,12 +4,16 @@ import { useConvexDisabled } from '@/components/SafeConvexProvider';
 import { articlesToContentItems, articleToContentItem } from '@/lib/contentMapper';
 import { mockArticles } from '@/data/mockData';
 import { contentCache } from './useContentCache';
+import { publicArticleSlug, sourceArticleSlug } from '@/lib/articleSlugAliases';
+import { selfHostedImageUrl, selfHostedImagesInText } from '@/lib/selfHostedImages';
+import { articleDisplayDescription, articleDisplayTitle } from '@/data/article-seo-overrides';
 
 // ContentItem type – compatible with Convex content query results
 export interface ContentItem {
   id: string;
   title: string;
   metaTitle?: string;
+  seoDescription?: string;
   slug: string;
   body: string | null;
   excerpt: string | null;
@@ -59,17 +63,41 @@ function toContentItem(row: Record<string, unknown> | null): ContentItem | null 
   return {
     id: String(row.id ?? row._id ?? ''),
     title: String(row.title ?? ''),
-    metaTitle: row.metaTitle != null ? String(row.metaTitle) : undefined,
-    slug: String(row.slug ?? ''),
-    body: row.body != null ? String(row.body) : null,
-    excerpt: row.excerpt != null ? String(row.excerpt) : null,
+    metaTitle: articleDisplayTitle(
+      String(row.slug ?? ''),
+      row.metaTitle != null ? String(row.metaTitle) : String(row.title ?? ''),
+    ),
+    seoDescription: articleDisplayDescription(
+      String(row.slug ?? ''),
+      row.seoDescription != null ? String(row.seoDescription) : '',
+    ) || (row.seoDescription != null ? String(row.seoDescription) : undefined),
+    slug: publicArticleSlug(String(row.slug ?? '')),
+    body: row.body != null ? selfHostedImagesInText(String(row.body)) : null,
+    excerpt:
+      articleDisplayDescription(
+        String(row.slug ?? ''),
+        row.seoDescription != null
+          ? String(row.seoDescription)
+          : row.excerpt != null
+            ? String(row.excerpt)
+            : '',
+      ) ||
+      (row.seoDescription != null
+        ? String(row.seoDescription)
+        : row.excerpt != null
+          ? String(row.excerpt)
+          : null),
     summary: row.summary != null ? String(row.summary) : null,
     status: String(row.status ?? 'draft'),
     published_at: publishedAtStr,
     created_at: createdAtStr,
     updated_at: row.updated_at != null ? String(row.updated_at) : null,
-    featured_image_url:
-      row.featured_image_url != null ? String(row.featured_image_url) : row.featuredImageUrl != null ? String(row.featuredImageUrl) : null,
+    featured_image_url: (() => {
+      const raw =
+        row.featured_image_url != null ? String(row.featured_image_url) : row.featuredImageUrl != null ? String(row.featuredImageUrl) : null;
+      if (!raw) return null;
+      return selfHostedImageUrl(raw);
+    })(),
     read_time_minutes:
       typeof row.read_time_minutes === 'number'
         ? row.read_time_minutes
@@ -296,8 +324,9 @@ export function useContentBySlug(slugOrId: string, options?: { enabled?: boolean
   const enabled = (options?.enabled !== undefined ? options.enabled : !!slugOrId) && slugOrId.length > 0;
   // Hooks must always be called (React Rules of Hooks) — but we wrap in skip
   // so Convex doesn't actually hang for mock-backed articles.
-  const row = useQuery(api.content.getContentBySlug, isDisabled || !enabled ? 'skip' : { slug: slugOrId });
-  const bySlugOrId = mockArticles.find((a) => (a.slug ?? a.id) === slugOrId);
+  const lookupSlug = sourceArticleSlug(slugOrId);
+  const row = useQuery(api.content.getContentBySlug, isDisabled || !enabled ? 'skip' : { slug: lookupSlug });
+  const bySlugOrId = mockArticles.find((a) => (a.slug ?? a.id) === slugOrId || (a.slug ?? a.id) === lookupSlug);
   const fromMock = bySlugOrId ? articleToContentItem(bySlugOrId) : null;
   // Prefer mock when available — don't wait for Convex to hang
   // (return value mirrors what a resolved hook shape would give)

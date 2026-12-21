@@ -22,6 +22,7 @@ import { isOnNicheArticle } from './lib/off-niche-articles.mjs';
 import { normalizeArticleHtml, repairMojibake } from './lib/normalize-article-html.mjs';
 import { markdownToHtml } from './lib/markdown-to-html.mjs';
 import { navHtml, footerHtml, chromeCss } from './lib/static-chrome.mjs';
+import { rewriteDescription, rewriteH1, rewriteInBrief, rewriteTitle } from './lib/seo-rewrites.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,7 +64,7 @@ function stripTags(html) {
 }
 
 const TITLE_MAX = 60;
-const DESCRIPTION_MAX = 158;
+const DESCRIPTION_MAX = 155;
 
 /**
  * Trim to <= maxLength chars at a word boundary (adds an ellipsis when cut).
@@ -90,7 +91,8 @@ function truncateAtWord(str, maxLength) {
  * deterministic, distinct suffix from slug/date instead of repeating the brand.
  */
 function buildTitle(article) {
-  const base = String(article.metaTitle || article.title || 'Untitled').trim();
+  const rewritten = rewriteTitle(article.sourceSlug || article.slug);
+  const base = String(rewritten || article.metaTitle || article.title || 'Untitled').trim();
   const brand = ` | ${SITE_NAME}`;
   // Brand only when the query still fits in a SERP title. Reserving the brand
   // first was cutting "Security for Online Gaming" and "Stolen" out of live
@@ -124,8 +126,12 @@ function buildDescription(article) {
   // Only the summary/body fallback is truncated (as a safety net).
   // NOTE: content-source maps seoDescription -> article.description (the field is
   // renamed in fromConvexDoc), so we read `article.description` here.
+  const rewritten = rewriteDescription(article.sourceSlug || article.slug);
+  if (rewritten) return rewritten.length <= DESCRIPTION_MAX ? rewritten : truncateAtWord(rewritten, DESCRIPTION_MAX);
   const description = typeof article.description === 'string' ? repairMojibake(article.description) : '';
-  if (description.trim().length >= 50) return description;
+  if (description.trim().length >= 50) {
+    return description.length <= DESCRIPTION_MAX ? description : truncateAtWord(description, DESCRIPTION_MAX);
+  }
   return truncateAtWord(chosen || fallback || fallbackDescription(article), DESCRIPTION_MAX);
 }
 
@@ -430,6 +436,48 @@ function buildRelatedLists(articles) {
   return lists;
 }
 
+function buildContextLinksHtml(article) {
+  const hay = `${article.slug} ${article.title} ${(article.tags || []).join(' ')}`.toLowerCase();
+  const links = [];
+  if (/(vpn|nordvpn|expressvpn|public-wifi)/.test(hay)) {
+    links.push(['/compare/nordvpn-vs-expressvpn', 'NordVPN vs ExpressVPN for gaming']);
+    links.push(['/best/vpn-gaming', 'Best VPN for gaming']);
+  }
+  if (/(antivirus|bitdefender|norton|malware)/.test(hay)) {
+    links.push(['/compare/bitdefender-vs-norton', 'Bitdefender vs Norton for gaming']);
+  }
+  if (/(steam-guard|steam guard|authenticator|2fa|passkey)/.test(hay)) {
+    links.push(['/compare/steam-guard-vs-authenticator', 'Steam Guard vs authenticator app']);
+  }
+  if (/(discord)/.test(hay)) {
+    links.push(['/games/discord', 'Discord security grade']);
+    links.push(['/recover/discord/account-stolen', 'Discord account stolen recovery']);
+  }
+  if (/(steam)/.test(hay)) {
+    links.push(['/games/steam', 'Steam security grade']);
+    links.push(['/recover/steam/account-stolen', 'Steam account stolen recovery']);
+  }
+  if (/(pirat|emulator|download-check|fake-game-cheat|cheat)/.test(hay)) {
+    links.push(['/tools/download-check', 'Download Check']);
+  }
+  if (!links.length) return '';
+  const unique = [];
+  const seen = new Set();
+  for (const [href, label] of links) {
+    if (seen.has(href)) continue;
+    seen.add(href);
+    unique.push([href, label]);
+  }
+  return `
+    <nav aria-label="Related player pages" style="margin-top:2rem">
+      <p style="font-size:1.15rem;font-weight:700;margin-bottom:0.6rem;color:#f8fafc">Related player pages</p>
+      <ul style="list-style:none;padding:0;margin:0;color:#cbd5e1">${unique
+        .slice(0, 5)
+        .map(([href, label]) => `<li style="margin-bottom:0.4rem"><a href="${href}" style="color:#00F0FF;text-decoration:none">${escapeHtml(label)}</a></li>`)
+        .join('')}</ul>
+    </nav>`;
+}
+
 function buildRelatedHtml(article, relatedList) {
   const scored = (relatedList && relatedList.length)
     ? relatedList
@@ -563,7 +611,7 @@ ${jsonLd}
             <span>${escapeHtml(repairMojibake(article.title))}</span>
           </nav>
           <article>
-            <h1 style="font-size:2.25rem;line-height:1.2;margin-bottom:1rem;color:#f8fafc">${escapeHtml(repairMojibake(article.title))}</h1>
+            <h1 style="font-size:2.25rem;line-height:1.2;margin-bottom:1rem;color:#f8fafc">${escapeHtml(repairMojibake(rewriteH1(article.sourceSlug || article.slug, article.title)))}</h1>
             <div style="display:flex;flex-wrap:wrap;gap:1rem;font-size:0.875rem;color:#94a3b8;margin-bottom:1.5rem">
               <span>By ${(() => {
                 const authorName = article.authorName || 'Kim Njuki';
@@ -580,9 +628,18 @@ ${jsonLd}
               <span>${article.readTime} min read</span>
             </div>
             <p style="font-size:1.125rem;color:#cbd5e1;line-height:1.6;margin-bottom:1.5rem">${escapeHtml(repairMojibake(article.excerpt))}</p>
+            ${(() => {
+              const bullets = rewriteInBrief(article.sourceSlug || article.slug);
+              if (!bullets.length) return '';
+              return `<section aria-labelledby="in-brief" style="margin:0 0 1.5rem;padding:1rem 1.1rem;border:1px solid rgba(148,163,184,0.2);border-radius:0.5rem">
+              <h2 id="in-brief" style="font-size:1.15rem;margin:0 0 0.6rem;color:#f8fafc">In brief</h2>
+              <ul style="margin:0;padding-left:1.2rem;color:#cbd5e1">${bullets.map((item) => `<li style="margin-bottom:0.35rem">${escapeHtml(item)}</li>`).join('')}</ul>
+            </section>`;
+            })()}
             <div style="color:#cbd5e1;line-height:1.7;font-size:1.0625rem">
               ${normalizeArticleHtml(article.body)}
             </div>
+            ${buildContextLinksHtml(article)}
             ${securityMetaCard}
             ${tagsHtml}
             ${pillarHtml}

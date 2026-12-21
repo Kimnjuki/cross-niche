@@ -95,9 +95,9 @@ function buildSafetyCsv(verdicts) {
 
 function generateDataPage(stats) {
   const url = `${BASE_URL}/data`;
-  const title = `Gaming Security Data — Grades, Verdicts & Recovery | The Grid Nexus`;
+  const title = `Gaming Security Data: Grades, Verdicts & Recovery`;
   const description =
-    'Free, machine-readable gaming security data: game security grades, "is it safe?" verdicts, platform security, and recovery playbooks. CC BY 4.0 — cite The Grid Nexus.';
+    'Free, machine-readable gaming security data: game security grades, "is it safe?" verdicts and recovery playbooks. CC BY 4.0, cite The Grid Nexus.';
 
   const fileList = [
     ['games.json', 'Game security grades (14 games) — slug, grade, platforms, publisher, notes.'],

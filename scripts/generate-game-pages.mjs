@@ -33,6 +33,48 @@ const PLATFORM_SECURITY = JSON.parse(
 ).platforms || [];
 const PLATFORM_BY_SLUG = Object.fromEntries(PLATFORM_SECURITY.map((p) => [p.slug, p]));
 
+const GAME_TO_READINESS = {
+  'counter-strike-2': 'cs2',
+  'call-of-duty': 'warzone',
+  valorant: 'valorant',
+  'league-of-legends': 'league-of-legends',
+  fortnite: 'fortnite',
+  'apex-legends': 'apex-legends',
+  pubg: 'pubg',
+  'escape-from-tarkov': 'escape-from-tarkov',
+  'destiny-2': 'destiny-2',
+  rust: 'rust',
+  'lost-ark': 'lost-ark',
+  'overwatch-2': 'overwatch-2',
+  'rocket-league': 'rocket-league',
+  'helldivers-2': 'helldivers-2',
+  'gta-online': 'gta-online',
+  'genshin-impact': 'genshin-impact',
+  roblox: 'roblox',
+  minecraft: 'minecraft',
+  'world-of-warcraft': 'world-of-warcraft',
+  'path-of-exile-2': 'path-of-exile-2',
+  'final-fantasy-xiv': 'final-fantasy-xiv',
+  warframe: 'warframe',
+  'diablo-4': 'diablo-4',
+};
+
+const GAME_META = JSON.parse(
+  fs.readFileSync(path.join(projectRoot, 'src', 'data', 'seo-rewrites-2026-12-21.json'), 'utf8'),
+).games || {};
+
+function clampDescription(text, max = 155) {
+  const value = String(text || '').replace(/\s+/g, ' ').trim();
+  if (value.length <= max) return value;
+  return value.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '');
+}
+
+function gameDescription(game) {
+  return clampDescription(
+    GAME_META[game.slug] || game.securityNotes || `${game.name} security grade ${game.securityGrade}.`,
+  );
+}
+
 const GAME_TO_PLATFORM = {
   steam: 'steam',
   discord: 'discord',
@@ -43,6 +85,8 @@ const GAME_TO_PLATFORM = {
   'apex-legends': 'ea',
   fortnite: 'epic-games',
   'counter-strike-2': 'steam',
+  minecraft: 'xbox',
+  'nintendo-switch-online': 'nintendo',
 };
 
 function esc(s) {
@@ -68,7 +112,8 @@ function videoGameJsonLd(game, url) {
   const meta = gradeMeta(game.securityGrade);
   return {
     '@context': 'https://schema.org',
-    '@type': 'VideoGame',
+    '@type': ['VideoGame', 'SoftwareApplication'],
+    '@id': `${url}#game`,
     name: game.name,
     url,
     description: game.securityNotes || '',
@@ -76,6 +121,13 @@ function videoGameJsonLd(game, url) {
     gamePlatform: (game.platforms || []).join(', '),
     publisher: game.publisher ? { '@type': 'Organization', name: game.publisher } : undefined,
     datePublished: game.releaseYear ? String(game.releaseYear) : undefined,
+    applicationCategory: 'GameApplication',
+    operatingSystem: (game.platforms || []).join(', ') || 'Windows',
+    offers: {
+      '@type': 'Offer',
+      price: typeof game.approximateCostUSD === 'number' ? game.approximateCostUSD : 0,
+      priceCurrency: 'USD',
+    },
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Nexus Security Grade', value: meta.label },
       { '@type': 'PropertyValue', name: 'Assessment basis', value: 'Documented security controls and breach history — not a safety certification' },
@@ -195,7 +247,7 @@ function gameFaqHtml(game) {
 function generateDetail(game) {
   const url = `${BASE_URL}/games/${game.slug}`;
   const title = `${game.name} Security Grade ${game.securityGrade} | ${SITE_NAME}`;
-  const description = game.securityNotes || `${game.name} security grade ${game.securityGrade}.`;
+  const description = gameDescription(game);
   const meta = gradeMeta(game.securityGrade);
 
   const platforms = (game.platforms || []).join(', ');
@@ -221,7 +273,16 @@ function generateDetail(game) {
       ${scorecardHtml(game)}
       ${protectChecklistHtml(game)}
       ${gameFaqHtml(game)}
-      <p style="margin-top:1.5rem"><a href="/tools/gaming-security-checkup" style="color:#60a5fa">Check your own gaming security →</a></p>
+      ${GAME_TO_READINESS[game.slug] ? `<p style="margin-top:1.5rem"><a href="/readiness/${esc(GAME_TO_READINESS[game.slug])}" style="color:#60a5fa">${esc(game.name)} pre-play readiness card →</a></p>` : ''}
+      ${(() => {
+        const platformSlug = GAME_TO_PLATFORM[game.slug];
+        if (!platformSlug) return '';
+        const recoverHub = `/recover/${platformSlug}`;
+        const stolen = platformSlug === 'nintendo' ? '/recover/nintendo/account-stolen' : `/recover/${platformSlug}/account-stolen`;
+        const security = platformSlug === 'nintendo' ? '' : ` · <a href="/platforms/${esc(platformSlug)}/security" style="color:#60a5fa">${esc(platformSlug)} security hub →</a>`;
+        return `<p style="margin-top:0.5rem"><a href="${recoverHub}" style="color:#60a5fa">${esc(platformSlug)} account recovery →</a> · <a href="${stolen}" style="color:#60a5fa">Account stolen recovery →</a>${security}</p>`;
+      })()}
+      <p style="margin-top:0.5rem"><a href="/tools/gaming-security-checkup" style="color:#60a5fa">Check your own gaming security →</a></p>
     </article>`;
 
   return pageShell(title, description, url, body, videoGameJsonLd(game, url));
@@ -235,11 +296,16 @@ function generateIndex(games) {
   const rows = games
     .map((g) => {
       const meta = gradeMeta(g.securityGrade);
+      const readinessId = GAME_TO_READINESS[g.slug];
+      const readinessCell = readinessId
+        ? `<a href="/readiness/${esc(readinessId)}" style="color:#60a5fa;text-decoration:none">${esc(g.name)} readiness card</a>`
+        : '—';
       return `<tr>
         <td style="padding:0.6rem 0.5rem;border-bottom:1px solid rgba(148,163,184,0.15)"><a href="/games/${esc(g.slug)}" style="color:#60a5fa;text-decoration:none">${esc(g.name)}</a></td>
         <td style="padding:0.6rem 0.5rem;border-bottom:1px solid rgba(148,163,184,0.15)">${esc((g.platforms || []).join(', '))}</td>
         <td style="padding:0.6rem 0.5rem;border-bottom:1px solid rgba(148,163,184,0.15);text-align:center"><span style="display:inline-block;background:${meta.color};color:#0f172a;font-weight:800;padding:0.1rem 0.6rem;border-radius:9999px">${meta.label}</span></td>
         <td style="padding:0.6rem 0.5rem;border-bottom:1px solid rgba(148,163,184,0.15);color:#94a3b8">${esc(meta.verdict)}</td>
+        <td style="padding:0.6rem 0.5rem;border-bottom:1px solid rgba(148,163,184,0.15)">${readinessCell}</td>
       </tr>`;
     })
     .join('');
@@ -254,6 +320,7 @@ function generateIndex(games) {
           <th style="padding:0.6rem 0.5rem">Platforms</th>
           <th style="padding:0.6rem 0.5rem;text-align:center">Grade</th>
           <th style="padding:0.6rem 0.5rem">Verdict</th>
+          <th style="padding:0.6rem 0.5rem">Readiness</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>

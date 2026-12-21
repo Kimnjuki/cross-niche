@@ -53,7 +53,17 @@ function platformFaqHtml(platform) {
 
 function generateHub(platform) {
   const url = `${BASE_URL}/platforms/${platform.slug}/security`;
-  const title = `${platform.name} account security — official domains, 2FA & recovery | ${SITE_NAME}`;
+  const TITLE_BY_SLUG = {
+    discord: 'Discord Account Security & 2FA Guide',
+    ea: 'EA Account Security & 2FA Guide',
+    'epic-games': 'Epic Games Account Security & 2FA',
+    playstation: 'PlayStation Account Security & 2FA',
+    steam: 'Steam Account Security & 2FA Guide',
+    xbox: 'Xbox Account Security & 2FA Guide',
+    'riot-games': 'Riot Games Account Security & 2FA',
+    nintendo: 'Nintendo Account Security & 2FA Guide',
+  };
+  const title = `${TITLE_BY_SLUG[platform.slug] || `${platform.name} Account Security & 2FA`} | ${SITE_NAME}`;
   const description = `${platform.name} account security: official domains, two-factor authentication, account recovery, and the scam patterns that target ${platform.name} players.`;
 
   const domainsHtml = platform.officialDomains
@@ -141,6 +151,8 @@ function generateIndex(platforms) {
       <p style="color:#60a5fa;font-size:0.9rem;margin:0 0 0.5rem">Platform security hubs</p>
       <h1 style="font-size:2rem;margin:0 0 0.75rem">Platform security hubs</h1>
       <p style="color:#e2e8f0;max-width:60ch">A platform-by-platform directory of official domains, two-factor authentication, recovery workflows, and the scam patterns that target players. Verified guidance — never account credentials.</p>
+      <p style="color:#cbd5e1;max-width:65ch">Start with the platform that holds your library, then open the matching recovery hub if the account is already compromised. Each hub lists the domains you should actually sign in on, the 2FA method the platform documents, and the recovery path that does not involve paying a third party. Pair this directory with the game security grades and readiness cards when a title also has anti-cheat or firmware gates.</p>
+      <p style="color:#cbd5e1;max-width:65ch">Never share a 2FA code, authenticator seed, or Steam Guard code with anyone who messages you first. Official support will not recover an account through Discord DMs, and The Grid Nexus never asks for your password.</p>
       <ul style="margin-top:1.5rem;list-style:none;padding:0">${items}</ul>
     </article>`;
 

@@ -56,6 +56,6 @@ export function generateMetaTags(config: SEOConfig): {
     'twitter:title': config.title,
     'twitter:description': config.description,
     canonical,
-    robots: config.noindex ? 'noindex, nofollow' : 'index, follow',
+    robots: config.noindex ? 'noindex, follow' : 'index, follow',
   };
 }

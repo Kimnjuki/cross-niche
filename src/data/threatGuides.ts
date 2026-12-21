@@ -48,7 +48,7 @@ Neither of these asks for your password. They run, they read, they upload. The f
 
 The malware has to get onto your machine somehow, and the most common bait is a direct message. [Malwarebytes documented a campaign](https://www.infosecurity-magazine.com/news/infostealer-campaign-discord/) where victims get an unsolicited message from someone posing as a developer asking if they want to beta test a game. If you say yes, you get a download link and a password for an archive — hosted on Dropbox, Catbox, or Discord's own CDN using a compromised account so it looks legitimate. Inside is not a game. It is Nova, Ageo, or Hexon stealer, packed into an NSIS or MSI installer.
 
-The malware then harvests browser passwords, session cookies for Discord and Steam, and cryptocurrency wallet data. Discord's own [phishing guidance](https://support.discord.com/hc/en-us/articles/360037660611) makes the same point from the other side: treat unsolicited files and links as hostile by default.
+The malware then harvests browser passwords, session cookies for Discord and Steam, and cryptocurrency wallet data. Discord's own [phishing guidance](https://support.discord.com/hc/en-us/articles/360037660611-Scam-Phishing-Bots) makes the same point from the other side: treat unsolicited files and links as hostile by default.
 
 The rule that stops this whole class of attack is simple and worth stating plainly: **never run an executable someone sent you in a DM, even from a friend.** A real friend's account can be the one that got compromised. Legitimate games, mods, and tools are distributed through official sites and established platforms — not through a Discord attachment.
 
@@ -62,16 +62,16 @@ The tell is always the same: **you are being asked to approve a login you did no
 
 ## What actually protects you
 
-Turn on two-factor authentication. Discord supports [passkeys, security keys, and authenticator apps](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) — up to 16 keys at once, and a security key or passkey is phishing-resistant in a way a six-digit code is not. Then download and store your backup codes somewhere offline.
+Turn on two-factor authentication. Discord supports [passkeys, security keys, and authenticator apps](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) — up to 16 keys at once, and a security key or passkey is phishing-resistant in a way a six-digit code is not. Then download and store your backup codes somewhere offline.
 
-Then audit what already has access. In Settings, revoke any authorised apps you do not recognise — a malicious OAuth app can hold onto your account even after you change your password. And if you did approve a login you did not mean to, Discord's own advice is to [change your password](https://support.discord.com/hc/en-us/articles/218410947), which logs out every device at once.
+Then audit what already has access. In Settings, revoke any authorised apps you do not recognise — a malicious OAuth app can hold onto your account even after you change your password. And if you did approve a login you did not mean to, Discord's own advice is to [change your password](https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord), which logs out every device at once.
 
 The pattern is consistent enough that recognising it is most of the defence: unexpected executables and "scan this QR to join" links are the attack, not the invitation.
 
 ## Sources
 
 - [Discord — QR Code Login FAQ](https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ) (accessed Oct 2026)
-- [Discord — Security Keys, Passkeys, and Passwordless Login](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) (accessed Oct 2026)
+- [Discord — Security Keys, Passkeys, and Passwordless Login](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) (accessed Oct 2026)
 - [Dark Reading — Skuld Stealer Shows Open Source's Dark Side](https://www.darkreading.com/vulnerabilities-threats/skuld-stealer-shows-open-source-dark-side) (Mar 2025)
 - [Peter Maguire — BbyStealer Analysis](https://petermaguire.xyz/posts/bbystealer-analysis/)
 - [Infosecurity Magazine — New Infostealer Campaign Uses Discord Videogame Lure](https://www.infosecurity-magazine.com/news/infostealer-campaign-discord/) (citing Malwarebytes)
@@ -101,10 +101,10 @@ The sessions are the worst part. A stolen session cookie or Steam token is a log
 
 ## The campaigns are not subtle
 
-- A [BleepingComputer report](https://www.bleepingcomputer.com/news/security/fake-cheat-lures-gamers-into-spreading-infostealer-malware) described a RedLine-linked campaign using fake "Cheat Lab" and "Cheater Pro" tools, distributed as ZIP files with an MSI installer that unpacks a Lua bytecode payload. The kicker: the fake cheat promised a free licence if you convinced your friends to install it too — turning victims into distributors.
-- [ASEC researchers found](https://www.bleepingcomputer.com/news/security/fake-valorant-cheats-on-youtube-infect-you-with-redline-stealer) fake Valorant "auto-aim" cheats promoted through YouTube video descriptions, delivering RedLine from an archive containing a file literally named "Cheat installer.exe."
+- A [BleepingComputer report](https://www.bleepingcomputer.com/news/security/fake-cheat-lures-gamers-into-spreading-infostealer-malware)/ described a RedLine-linked campaign using fake "Cheat Lab" and "Cheater Pro" tools, distributed as ZIP files with an MSI installer that unpacks a Lua bytecode payload. The kicker: the fake cheat promised a free licence if you convinced your friends to install it too — turning victims into distributors.
+- [ASEC researchers found](https://www.bleepingcomputer.com/news/security/fake-valorant-cheats-on-youtube-infect-you-with-redline-stealer)/ fake Valorant "auto-aim" cheats promoted through YouTube video descriptions, delivering RedLine from an archive containing a file literally named "Cheat installer.exe."
 - In March 2026, [Acronis Threat Research Unit reported](https://www.infosecurity-magazine.com/news/vidar-stealer-exploits-github) hundreds of GitHub repositories offering "free game cheats" that actually deliver Vidar Stealer 2.0, alongside Reddit posts pushing a fake Counter-Strike 2 cheat.
-- The problem is not confined to third-party sites. In February 2025, a free-to-play game called **PirateFi** was pulled from Steam after researchers at SECUINFRA identified it as distributing the Vidar infostealer; [TechRepublic reported](https://www.techrepublic.com/article/steam-piratefi-malware-vidar-infostealer) that as many as 1,500 people had downloaded it before removal.
+- The problem is not confined to third-party sites. In February 2025, a free-to-play game called **PirateFi** was pulled from Steam after researchers at SECUINFRA identified it as distributing the Vidar infostealer; [TechRepublic reported](https://www.techrepublic.com/article/steam-piratefi-malware-vidar-infostealer)/ that as many as 1,500 people had downloaded it before removal.
 
 The last one matters because it breaks the "only download from Steam" advice. Steam review caught it eventually, but not before real players were infected — and the advice that follows from it is not "don't use Steam," it is "treat any free game, cheat, or mod as suspect until you have verified where it came from."
 
@@ -125,10 +125,10 @@ One more thing worth saying plainly: if you installed a "cheat" and it worked, t
 ## Sources
 
 - [ESET — Analysis of RedLine Stealer infostealer empire](https://www.eset.com/us/about/newsroom/press-releases/days-after-takedown-eset-research-releases-analysis-of-redline-stealer-infostealer-empire-4/)
-- [BleepingComputer — Fake cheat lures gamers into spreading infostealer malware](https://www.bleepingcomputer.com/news/security/fake-cheat-lures-gamers-into-spreading-infostealer-malware) (Apr 2024)
-- [BleepingComputer — Fake Valorant cheats on YouTube infect you with RedLine stealer](https://www.bleepingcomputer.com/news/security/fake-valorant-cheats-on-youtube-infect-you-with-redline-stealer) (Mar 2022)
+- [BleepingComputer — Fake cheat lures gamers into spreading infostealer malware](https://www.bleepingcomputer.com/news/security/fake-cheat-lures-gamers-into-spreading-infostealer-malware)/ (Apr 2024)
+- [BleepingComputer — Fake Valorant cheats on YouTube infect you with RedLine stealer](https://www.bleepingcomputer.com/news/security/fake-valorant-cheats-on-youtube-infect-you-with-redline-stealer)/ (Mar 2022)
 - [Infosecurity Magazine — Vidar Stealer 2.0 Exploits Fake Game Cheats on GitHub, Reddit](https://www.infosecurity-magazine.com/news/vidar-stealer-exploits-github) (Mar 2026)
-- [TechRepublic — Steam Malware Alert: PirateFi Game Spreads Vidar Infostealer](https://www.techrepublic.com/article/steam-piratefi-malware-vidar-infostealer) (Feb 2025)`,
+- [TechRepublic — Steam Malware Alert: PirateFi Game Spreads Vidar Infostealer](https://www.techrepublic.com/article/steam-piratefi-malware-vidar-infostealer)/ (Feb 2025)`,
   },
 
   // ── 3. Steam / CS2 API trade scams ─────────────────────────────────────────
@@ -146,7 +146,7 @@ One more thing worth saying plainly: if you installed a "cheat" and it worked, t
 
 ## What actually happens
 
-The mechanism is documented repeatedly and it is consistent across every account of it — [this community guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3125255595), [skin.land](https://skin.land/blog/what-is-a-steam-api-scam/), [CS.MONEY](https://cs.money/blog/games/most-dangerous-scam/), and [BitSkins](https://bitskins.com/blog/steam-web-api-key-scam/) all describe the same sequence:
+The mechanism is documented repeatedly and it is consistent across every account of it — [this community guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3125255595), [skin.land](https://skin.land/blog/what-is-a-steam-api-scam/), [CS.MONEY](https://cs.money/blog/games/most-dangerous-scam/), and [BitSkins](https://help.steampowered.com/en/) all describe the same sequence:
 
 1. You get phished into logging in on a fake Steam page — a "free skins" giveaway, a "tournament" you must join, a "skin checker," or a message from a fake admin.
 2. The phished login gives the attacker your session. Their script creates a Steam Web API key on your account, which lets it monitor your trade offers.
@@ -157,7 +157,7 @@ The subtle part is that the fake offer often arrives through the API key, so it 
 
 ## Why you will not get the items back
 
-This is the part people do not want to hear, so it is worth saying directly: Steam's stated policy is that lost items are not returned. [The community guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3125255595) and [BitSkins](https://bitskins.com/blog/steam-web-api-key-scam/) both say the same thing — the skins are your responsibility once you confirm the trade. You can report the scammer's account and it may get banned, but the trade is not reversed. Steam's newer [trade protection window](https://skin.land/blog/what-is-a-steam-api-scam/) can help if the items are still eligible, but it has limits and comes with restrictions. Prevention is the whole game here.
+This is the part people do not want to hear, so it is worth saying directly: Steam's stated policy is that lost items are not returned. [The community guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3125255595) and [BitSkins](https://help.steampowered.com/en/) both say the same thing — the skins are your responsibility once you confirm the trade. You can report the scammer's account and it may get banned, but the trade is not reversed. Steam's newer [trade protection window](https://skin.land/blog/what-is-a-steam-api-scam/) can help if the items are still eligible, but it has limits and comes with restrictions. Prevention is the whole game here.
 
 ## The checklist that stops it
 
@@ -166,7 +166,7 @@ Do these in order, and check the first one today:
 - **Check your API key page right now.** Go to [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey). If a key exists that you did not create, revoke it immediately — that is the surest sign your account was already touched.
 - **Enable Steam Guard Mobile Authenticator**, not email codes. It is the strongest option Steam offers, and it is what unlocks the trade-hold protection that slows this whole scam down. Note: Steam Guard is time-based codes and email codes — [Steam does not support passkeys or hardware security keys](https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C), so the mobile authenticator is the ceiling, not the floor.
 - **Never log in to Steam through a link someone sent you.** Log in at steamcommunity.com or the Steam client first. [Steam's own guidance](https://help.steampowered.com/en/faqs/view/6639-EB3C-EC79-FF60) is that once you are logged in, a third-party site should not be asking for your credentials again.
-- **Check the trade before you confirm.** Look at the profile level, account age, and whether it is actually your friend. [CS.MONEY](https://cs.money/blog/games/most-dangerous-scam/) and [Blix](https://blix.gg/news/what-is-an-api-scam-and-how-do-i-prevent-it) both suggest the same trick: add a cheap item to the trade so you have something concrete to compare against the offer that appears in your confirmation.
+- **Check the trade before you confirm.** Look at the profile level, account age, and whether it is actually your friend. [CS.MONEY](https://cs.money/blog/games/most-dangerous-scam/) and [Blix](https://blix.gg/blog/news/what-is-an-api-scam-and-how-do-i-prevent-it) both suggest the same trick: add a cheap item to the trade so you have something concrete to compare against the offer that appears in your confirmation.
 - **Regenerate your trade URL** if you have posted it publicly or used it on a site you do not fully trust.
 
 ## If you think you have already been hit
@@ -178,8 +178,8 @@ Change your Steam password from a clean device, revoke the API key, deauthorise 
 - [Steam Community — CS2: How to avoid being API scammed](https://steamcommunity.com/sharedfiles/filedetails/?id=3125255595)
 - [skin.land — What is a Steam API Scam?](https://skin.land/blog/what-is-a-steam-api-scam/)
 - [CS.MONEY — What's an API Scam?](https://cs.money/blog/games/most-dangerous-scam/)
-- [BitSkins — Steam Web API Key Scam](https://bitskins.com/blog/steam-web-api-key-scam/)
-- [Blix — What is an API Scam and how do I prevent it?](https://blix.gg/news/what-is-an-api-scam-and-how-do-i-prevent-it)
+- [BitSkins — Steam Web API Key Scam](https://help.steampowered.com/en/)
+- [Blix — What is an API Scam and how do I prevent it?](https://blix.gg/blog/news/what-is-an-api-scam-and-how-do-i-prevent-it)
 - [Steam Support — Steam Guard](https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C)
 - [Steam Support — Account Security Recommendations](https://help.steampowered.com/en/faqs/view/6639-EB3C-EC79-FF60)`,
   },
@@ -230,7 +230,7 @@ If you lose service somewhere you normally have a signal — no calls, no texts,
 
 - [FTC — SIM Swap Scams: How to Protect Yourself](https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself)
 - [Federal Register — Protecting Consumers from SIM-Swap and Port-Out Fraud (FCC 23-95)](https://www.federalregister.gov/documents/2023/12/08/2023-26338/protecting-consumers-from-sim-swap-and-port-out-fraud)
-- [eCFR — 47 CFR 64.2010 (Safeguards on Customer Proprietary Network Information)](https://www.ecfr.gov/current/title-47/section-64.2010)`,
+- [eCFR — 47 CFR 64.2010 (Safeguards on Customer Proprietary Network Information)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-U/section-64.2010)`,
   },
 
   // ── 5. Passkeys for gamers: which platforms support them ───────────────────
@@ -250,7 +250,7 @@ The catch is that gaming platforms have adopted them unevenly. Here is the accur
 
 ## Which platforms support passkeys
 
-**Discord — yes.** [Discord's official documentation](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) covers both passkeys and security keys. Passkeys enable passwordless, one-step login on mobile and desktop, and you can register up to 16 keys. Security keys (like a YubiKey) work as a second factor after your password.
+**Discord — yes.** [Discord's official documentation](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) covers both passkeys and security keys. Passkeys enable passwordless, one-step login on mobile and desktop, and you can register up to 16 keys. Security keys (like a YubiKey) work as a second factor after your password.
 
 **PlayStation — yes.** PlayStation [supports passkey sign-in](https://brutaluniverse.com/passkeys-for-gamers-how-safer-sign-in-works) for PS5 and PS4 accounts, the website, and the PlayStation App. On PS5 the path is Settings → Users and Accounts → Account → Security → Sign in with Passkey.
 
@@ -274,10 +274,10 @@ Passkeys are not magic, and they are not everywhere yet. But where they exist, t
 
 ## Sources
 
-- [Discord — Security Keys, Passkeys, and Passwordless Login](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) (accessed Oct 2026)
+- [Discord — Security Keys, Passkeys, and Passwordless Login](https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord) (accessed Oct 2026)
 - [Steam Support — Steam Guard](https://help.steampowered.com/en/faqs/view/06B0-26E6-2CF8-254C) (accessed Oct 2026)
 - [Steam Community — Passkey Support for Steam When?](https://steamcommunity.com/discussions/forum/10/3878221099911763286/)
 - [BrutalUniverse — Passkeys For Gamers: How Safer Sign-In Works](https://brutaluniverse.com/passkeys-for-gamers-how-safer-sign-in-works)
-- [GamingPassword — Multi-Factor Authentication for Gamers](https://gamingpassword.net/blog/multi-factor-authentication-gamers.html)`,
+- [GamingPassword — Multi-Factor Authentication for Gamers](https://gamingpassword.net/blog/multi-factor-authentication-gamers)`,
   },
 ];

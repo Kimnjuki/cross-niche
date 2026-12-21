@@ -8,7 +8,7 @@
       "mfaNote": "Steam Guard Mobile Authenticator (time-based codes) and Steam Guard email codes. Steam does not support passkeys or FIDO2 hardware keys — the mobile authenticator is the strongest option.",
       "recoveryPath": "/recover/steam/account-stolen",
       "links": [
-        { "label": "Account recovery", "url": "https://help.steampowered.com/" },
+        { "label": "Account recovery", "url": "https://help.steampowered.com/en/" },
         { "label": "Steam Guard (2FA)", "url": "https://store.steampowered.com/twofactor/manage" },
         { "label": "Sign in", "url": "https://store.steampowered.com/login/" }
       ],
@@ -27,8 +27,8 @@
       "mfaNote": "Discord supports two-factor authentication via an authenticator app, plus passkeys (passwordless login) and hardware security keys (FIDO2).",
       "recoveryPath": "/recover/discord/account-stolen",
       "links": [
-        { "label": "Account recovery", "url": "https://support.discord.com/hc/en-us/articles/216679607" },
-        { "label": "Two-factor authentication", "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Two-Factor-Authentication" },
+        { "label": "Account recovery", "url": "https://support.discord.com/hc/en-us/articles/24160905919511-My-Discord-Account-was-Hacked-or-Compromised" },
+        { "label": "Two-factor authentication", "url": "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication" },
         { "label": "Sign in", "url": "https://discord.com/login" }
       ],
       "scamPatterns": [
@@ -46,8 +46,8 @@
       "mfaNote": "Epic supports two-factor authentication via authenticator app, email, or SMS.",
       "recoveryPath": "/recover/epic-games/account-stolen",
       "links": [
-        { "label": "Account security", "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-AccountSecurity" },
-        { "label": "Account recovery", "url": "https://www.epicgames.com/help/en-US/c-Category_EpicAccount/c-EpicAccountSecurity" },
+        { "label": "Account security", "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-AccountSecurity?lang=en-US" },
+        { "label": "Account recovery", "url": "https://www.epicgames.com/help/c-Category_EpicAccount/c-EpicAccountSecurity?lang=en-US" },
         { "label": "Sign in", "url": "https://dev.epicgames.com/" }
       ],
       "scamPatterns": [
@@ -64,9 +64,9 @@
       "mfaNote": "EA supports login verification via authenticator app or email.",
       "recoveryPath": "/recover/ea/account-stolen",
       "links": [
-        { "label": "Hacked account help", "url": "https://help.ea.com/en/help/account/i-think-someone-hacked-my-ea-account/" },
-        { "label": "Login verification (2FA)", "url": "https://help.ea.com/en/help/account/ea-login-verification/" },
-        { "label": "Sign in", "url": "https://www.ea.com/login" }
+        { "label": "Hacked account help", "url": "https://help.ea.com/en/help/account/secure-hacked-ea-account/" },
+        { "label": "Login verification (2FA)", "url": "https://help.ea.com/en/help/account/how-to-maintain-account-security/" },
+        { "label": "Sign in", "url": "https://www.ea.com/" }
       ],
       "scamPatterns": [
         "FUT coins or in-game currency scams",

@@ -4,23 +4,15 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlayerFunnelStrip } from '@/components/navigation/PlayerFunnelStrip';
 import { MoneyHubLinks } from '@/components/navigation/MoneyHubLinks';
 import { Link } from 'react-router-dom';
+import gameLibrary from '@/data/game-library.json';
+import { getReadinessCard } from '@/lib/antiCheat/readinessCards';
 
-const GAMES = [
-  { slug: 'steam', name: 'Steam', grade: 'A', platforms: ['PC'] },
-  { slug: 'discord', name: 'Discord', grade: 'B', platforms: ['PC', 'Mobile'] },
-  { slug: 'fortnite', name: 'Fortnite', grade: 'A', platforms: ['PC', 'PlayStation', 'Xbox', 'Switch', 'Mobile'] },
-  { slug: 'valorant', name: 'Valorant', grade: 'A', platforms: ['PC'] },
-  { slug: 'minecraft', name: 'Minecraft', grade: 'B', platforms: ['PC', 'PlayStation', 'Xbox', 'Switch', 'Mobile'] },
-  { slug: 'roblox', name: 'Roblox', grade: 'B', platforms: ['PC', 'Xbox', 'Mobile'] },
-  { slug: 'call-of-duty', name: 'Call of Duty', grade: 'C', platforms: ['PC', 'PlayStation', 'Xbox'] },
-  { slug: 'gta-online', name: 'GTA Online', grade: 'C', platforms: ['PC', 'PlayStation', 'Xbox'] },
-  { slug: 'apex-legends', name: 'Apex Legends', grade: 'B', platforms: ['PC', 'PlayStation', 'Xbox', 'Switch'] },
-  { slug: 'league-of-legends', name: 'League of Legends', grade: 'A', platforms: ['PC'] },
-  { slug: 'genshin-impact', name: 'Genshin Impact', grade: 'B', platforms: ['PC', 'PlayStation', 'Mobile'] },
-  { slug: 'nintendo-switch-online', name: 'Nintendo Switch Online', grade: 'B', platforms: ['Switch'] },
-  { slug: 'playstation-network', name: 'PlayStation Network', grade: 'A', platforms: ['PlayStation'] },
-  { slug: 'xbox', name: 'Xbox', grade: 'A', platforms: ['Xbox', 'PC'] },
-];
+const GAMES = (gameLibrary.games as Array<{ slug: string; name: string; securityGrade: string; platforms: string[] }>).map((g) => ({
+  slug: g.slug,
+  name: g.name,
+  grade: g.securityGrade,
+  platforms: g.platforms ?? [],
+}));
 
 const GRADE_COLORS: Record<string, string> = {
   A: '#22c55e',
@@ -34,7 +26,7 @@ export default function GamesHub() {
   return (
     <Layout>
       <SEOHead
-        title="Security Grades | Steam, Discord, Fortnite & More | The Grid Nexus"
+        title="Security Grades | Steam, Discord, Fortnite | The Grid Nexus"
         description="Per-game security grades for Steam, Discord, Fortnite, Minecraft, Roblox and Valorant. Documented controls and breach history — not a safety certification."
         url="https://thegridnexus.com/games"
         type="website"
@@ -60,6 +52,7 @@ export default function GamesHub() {
                 <th className="pb-3 text-left text-muted-foreground text-sm font-medium">Platforms</th>
                 <th className="pb-3 text-center text-muted-foreground text-sm font-medium">Grade</th>
                 <th className="pb-3 text-left text-muted-foreground text-sm font-medium">Verdict</th>
+                <th className="pb-3 text-left text-muted-foreground text-sm font-medium">Readiness</th>
               </tr>
             </thead>
             <tbody>
@@ -68,6 +61,8 @@ export default function GamesHub() {
                   A: 'Strong documented protections',
                   B: 'Good documented protections',
                   C: 'Documented gaps to address',
+                  D: 'Documented weaknesses',
+                  F: 'Documented high-risk pattern',
                 };
                 return (
                   <tr key={g.slug} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
@@ -86,6 +81,19 @@ export default function GamesHub() {
                       </span>
                     </td>
                     <td className="py-4 text-muted-foreground">{verdicts[g.grade]}</td>
+                    <td className="py-4">
+                      {(() => {
+                        const readinessId =
+                          g.slug === 'counter-strike-2' ? 'cs2' : g.slug === 'call-of-duty' ? 'warzone' : g.slug;
+                        return getReadinessCard(readinessId) ? (
+                          <a href={`/readiness/${readinessId}`} className="text-tech hover:underline">
+                            {g.name} readiness card
+                          </a>
+                        ) : (
+                          <span className="text-muted-foreground">—</span>
+                        );
+                      })()}
+                    </td>
                   </tr>
                 );
               })}

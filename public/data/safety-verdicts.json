@@ -301,6 +301,204 @@
       ],
       "whatToDoIfCompromised": "Change your password immediately from a clean device, enable Steam Guard, deauthorize all other devices, and revoke your Steam API key if one was set.",
       "lastVerified": "2026-10-20"
+    },
+    {
+      "slug": "roblox-robux-generators",
+      "assetName": "Free Robux / item generators",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Sites and apps promising free Robux or limited items almost always steal accounts or install malware.",
+      "whatItIs": "Fake generators, Discord bots, and downloadable executors that claim to create Robux. They ask for login details or run as malware.",
+      "scamPatterns": [
+        "Free Robux websites",
+        "Executor / injector downloads",
+        "QR or OAuth verify flows that capture the session"
+      ],
+      "protectionsRequired": [
+        "Only buy Robux from Roblox",
+        "Enable 2FA and an account PIN",
+        "Never download executors"
+      ],
+      "whatToDoIfCompromised": "Change the Roblox password from a clean device, enable 2FA, revoke open sessions, and scan the device if an executor was installed.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "epic-games-phishing",
+      "assetName": "Fake Epic Games Store login pages",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Phishing pages that copy the Epic login to steal Fortnite, Rocket League, and Epic account credentials.",
+      "whatItIs": "Lookalike Epic login pages reached via Discord friend gift, free V-Bucks, or fake support messages.",
+      "scamPatterns": [
+        "Gift links that open a login page",
+        "Support accounts asking you to verify on a non-Epic domain"
+      ],
+      "protectionsRequired": [
+        "Only sign in on epicgames.com",
+        "Enable Epic 2FA",
+        "Ignore unsolicited gift links"
+      ],
+      "whatToDoIfCompromised": "Reset the Epic password from a clean device, enable 2FA, review connected accounts, and contact Epic support if purchases were made.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "discord-nitro-phishing",
+      "assetName": "Fake Discord Nitro / QR login scams",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Fake Nitro gifts and QR login prompts that hand attackers your Discord session.",
+      "whatItIs": "Messages promising free Nitro or server rewards that open a Discord-looking page or ask you to scan a QR code with the Discord app.",
+      "scamPatterns": [
+        "Free Nitro DMs from strangers",
+        "QR codes that log the attacker into your account",
+        "Verify to keep chatting bots"
+      ],
+      "protectionsRequired": [
+        "Ignore unsolicited Nitro links",
+        "Never scan login QR codes from chat",
+        "Enable Discord 2FA"
+      ],
+      "whatToDoIfCompromised": "Change password, enable 2FA, deauthorize devices, and rotate tokens for any bots you own.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "playstation-support-impersonation",
+      "assetName": "Fake PlayStation Support messages",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Attackers impersonate PlayStation Support to steal PSN credentials or 2FA codes.",
+      "whatItIs": "Emails, messages, or sites claiming your console is banned or a refund is waiting — then asking you to verify on a fake Sony page.",
+      "scamPatterns": [
+        "Urgent ban / refund emails",
+        "Chat agents asking for your 2FA code",
+        "Lookalike Sony domains"
+      ],
+      "protectionsRequired": [
+        "Only use official PlayStation account pages",
+        "Never share 2FA codes",
+        "Enable 2FA / passkeys on PSN"
+      ],
+      "whatToDoIfCompromised": "Change the PSN password from a clean device, review devices, and contact PlayStation Support through official channels.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "xbox-gift-card-scams",
+      "assetName": "Xbox / Microsoft gift card payment scams",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Anyone demanding Xbox or Microsoft gift cards as payment for support, bans, or recovery is running a scam.",
+      "whatItIs": "Social-engineering schemes where the victim is told to buy gift cards and read the codes to a stranger claiming to be Microsoft or Xbox support.",
+      "scamPatterns": [
+        "Support asking for gift card codes",
+        "Refunds that require prepaid cards",
+        "Romance or marketplace deals paid in Xbox credit"
+      ],
+      "protectionsRequired": [
+        "Microsoft never asks for gift card codes",
+        "Pay only through official Microsoft billing",
+        "Hang up on cold-call support"
+      ],
+      "whatToDoIfCompromised": "Stop sending codes, report to Microsoft / local consumer protection, and secure the Microsoft account with 2FA.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "twitch-affiliate-phishing",
+      "assetName": "Fake Twitch affiliate / panel links",
+      "verdict": "avoid",
+      "riskLevel": 3,
+      "summary": "Phishing links that imitate Twitch login or claim affiliate flows to steal streamer accounts.",
+      "whatItIs": "DMs and emails promising affiliate status, bits, or brand deals that open a Twitch-looking login.",
+      "scamPatterns": [
+        "Unsolicited affiliate invites",
+        "Panel config links off twitch.tv",
+        "Support asking for stream key + password"
+      ],
+      "protectionsRequired": [
+        "Manage affiliate status only inside Twitch dashboard",
+        "Enable Twitch 2FA",
+        "Ignore cold DMs about monetization"
+      ],
+      "whatToDoIfCompromised": "Reset Twitch password, rotate stream key, review authorized apps, and enable 2FA.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "telegram-cheat-channels",
+      "assetName": "Telegram free-cheat channels",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Telegram channels offering free aimbots or unlocks are a primary distribution path for stealers.",
+      "whatItIs": "Invite-only or public Telegram channels that push undetected cheat downloads. Files are frequently trojanized.",
+      "scamPatterns": [
+        "Password-protected archives",
+        "Requests to disable antivirus",
+        "Paid VIP tiers that still deliver malware"
+      ],
+      "protectionsRequired": [
+        "Do not download cheats",
+        "Keep antivirus enabled",
+        "Treat unknown executables from chat as hostile"
+      ],
+      "whatToDoIfCompromised": "Disconnect the PC, scan with reputable malware tools, and rotate passwords for Steam and email from a clean device.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "facebook-marketplace-consoles",
+      "assetName": "Used consoles on social marketplaces",
+      "verdict": "cautious",
+      "riskLevel": 2,
+      "summary": "Buying used consoles is fine if you check for bans and factory-reset, but marketplace listings hide banned hardware and scams.",
+      "whatItIs": "Second-hand Switch, PlayStation, and Xbox devices sold on Facebook Marketplace, Craigslist, and similar. Some are soft/hard banned; some listings are payment scams.",
+      "scamPatterns": [
+        "Seller refuses local meetup / testing",
+        "Console still signed into seller accounts",
+        "Price far below market with shipping-only deals"
+      ],
+      "protectionsRequired": [
+        "Test online features before paying when possible",
+        "Factory reset and remove seller accounts",
+        "Prefer platforms with buyer protection"
+      ],
+      "whatToDoIfCompromised": "If the device is banned, document the listing and pursue the marketplace dispute process; do not buy a second unban service.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "tiktok-free-vbucks",
+      "assetName": "TikTok / short-video free V-Bucks offers",
+      "verdict": "avoid",
+      "riskLevel": 4,
+      "summary": "Viral free V-Bucks videos funnel viewers to phishing sites and malware APKs.",
+      "whatItIs": "Short-form videos that promise free Fortnite currency if you click a bio link or install an app.",
+      "scamPatterns": [
+        "Bio links to login pages",
+        "APK downloads for generators",
+        "Survey funnels that harvest emails and cards"
+      ],
+      "protectionsRequired": [
+        "Buy V-Bucks only in-game or on Epic",
+        "Do not install APKs from video links",
+        "Ignore limited time generator claims"
+      ],
+      "whatToDoIfCompromised": "Reset Epic password, enable 2FA, and scan any device that installed an APK.",
+      "lastVerified": "2026-12-15"
+    },
+    {
+      "slug": "cloud-save-credential-sharing",
+      "assetName": "Sharing cloud-gaming or family account logins",
+      "verdict": "cautious",
+      "riskLevel": 2,
+      "summary": "Sharing full account passwords for Game Pass, PS Plus, or cloud gaming breaks 2FA hygiene and often violates terms.",
+      "whatItIs": "Friends or family setups that share the primary account password instead of official family/sharing features.",
+      "scamPatterns": [
+        "Strangers offering shared Game Pass for a fee",
+        "Asking you to disable 2FA to share"
+      ],
+      "protectionsRequired": [
+        "Use official family sharing / console sharing features",
+        "Never disable 2FA to share",
+        "Prefer separate profiles"
+      ],
+      "whatToDoIfCompromised": "Change the password, re-enable 2FA, review devices, and revoke unknown sessions.",
+      "lastVerified": "2026-12-15"
     }
   ],
   "_note": "Safety verdicts. CC BY 4.0.",

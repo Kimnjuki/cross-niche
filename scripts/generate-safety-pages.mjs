@@ -24,6 +24,23 @@ const PLATFORMS = JSON.parse(
   fs.readFileSync(path.join(projectRoot, 'src', 'data', 'platform-security.json'), 'utf8')
 ).platforms;
 
+function clampDescription(text, max = 155) {
+  const value = String(text || '').replace(/\s+/g, ' ').trim();
+  if (value.length <= max) return value;
+  return value.slice(0, max).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '');
+}
+
+function fitSafetyTitle(assetName, verdict) {
+  const suffix = ` | ${SITE_NAME}`;
+  const full = `Is ${assetName} safe? — ${verdict}${suffix}`;
+  if (full.length <= 60) return full;
+  const short = `${assetName}: ${verdict}${suffix}`;
+  if (short.length <= 60) return short;
+  const room = 60 - suffix.length;
+  const clipped = `${assetName} safety`.slice(0, room).replace(/\s+\S*$/, '').replace(/[\s:;,&-]+$/, '');
+  return `${clipped}${suffix}`;
+}
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -60,8 +77,8 @@ function pageShell(title, description, canonical, body, jsonLd) {
 function generateVerdict(v) {
   const style = VERDICT_STYLE[v.verdict] || VERDICT_STYLE.cautious;
   const url = `${BASE_URL}/safety/${v.slug}`;
-  const title = `Is ${v.assetName} safe? — ${style.label} | ${SITE_NAME}`;
-  const description = `${style.label}: ${v.summary}`;
+  const title = fitSafetyTitle(v.assetName, style.label);
+  const description = clampDescription(`${style.label}: ${v.summary}`);
 
   const patterns = (v.scamPatterns ?? []).map((s) => `<li style="margin-bottom:0.35rem">${esc(s)}</li>`).join('');
   const protections = (v.protectionsRequired ?? []).map((s) => `<li style="margin-bottom:0.35rem">${esc(s)}</li>`).join('');

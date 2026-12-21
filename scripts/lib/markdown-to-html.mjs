@@ -26,14 +26,16 @@ export function markdownToHtml(markdown) {
 
   let html = markdown;
 
-  // Images: ![alt](url) -> <img src="url" alt="alt" />
-  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-lg my-4" />');
-
-  // Escape HTML entities first (except for already-HTML content).
+  // Escape HTML entities first so authored markup in markdown cannot leak,
+  // then convert markdown tokens into real tags. Escaping after the image
+  // pass turned every ![alt](url) into visible &lt;img&gt; text.
   html = html
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+
+  // Images: ![alt](url) -> <img src="url" alt="alt" />
+  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-lg my-4" />');
 
   // Headers: ## Header -> <h2>Header</h2> (longest marker first).
   html = html.replace(/^######\s+(.+)$/gm, '<h6>$1</h6>');

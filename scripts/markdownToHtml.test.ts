@@ -40,6 +40,12 @@ test('still converts genuine markdown', () => {
   assert.ok(markdownToHtml('- a\n- b').includes('<li>a</li>'));
 });
 
+test('renders markdown images as img tags instead of escaped text', () => {
+  const out = markdownToHtml('![Gaming security overview](/images/articles/remote/fa75d6448446.png)');
+  assert.ok(out.includes('<img src="/images/articles/remote/fa75d6448446.png"'), 'image tag preserved');
+  assert.ok(!out.includes('&lt;img'), 'image tag not escaped');
+});
+
 test('leaves prose containing a bare less-than on the markdown path', () => {
   const out = markdownToHtml('Use a value of 5 < 10 for the threshold');
   assert.ok(out.includes('5 &lt; 10'), 'bare < is escaped, not treated as a tag');

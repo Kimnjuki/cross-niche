@@ -116,13 +116,13 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
     h1: 'Breach Simulation Tool',
   },
   '/security-score': {
-    title: 'Security Score – Assess Your Cyber Posture | The Grid Nexus', // 61 — trim
-    description: 'Measure your organisation\'s cybersecurity posture with our free Security Score tool. Get a risk rating and actionable improvement recommendations.',
+    title: 'Free Security Score Checker | The Grid Nexus',
+    description: 'Score your personal or small-business security posture in a few minutes: passwords, two-factor, backups, patching and device hygiene, with fixes ranked.',
     h1: 'Security Score Checker',
   },
   '/live-threat-dashboard': {
-    title: 'Live Cyber Threat Dashboard | The Grid Nexus',         // 49 chars
-    description: 'Real-time cyber threat dashboard: active CVEs, breach alerts, ransomware campaigns, and nation-state activity tracked live by The Grid Nexus.',
+    title: 'Live Threat Dashboard | CVEs & Alerts | The Grid Nexus',
+    description: 'A live cyber threat dashboard: newly exploited CVEs, active campaigns and breach alerts, filtered so you see what is being exploited rather than all noise.',
     h1: 'Live Threat Dashboard',
   },
   '/roadmap': {
@@ -308,7 +308,10 @@ export const PAGE_METADATA: Record<string, PageMeta> = {
 export function getArticleTitle(headline: string): string {
   const clean = (headline || 'Article').trim();
   const full  = `${clean} | ${SITE_NAME}`;
-  return full.length > 60 ? full.substring(0, 57) + '…' : full;
+  if (full.length <= 60) return full;
+  if (clean.length <= 70) return clean;
+  const cut = clean.lastIndexOf(' ', 65);
+  return clean.slice(0, cut > 40 ? cut : 65).replace(/[\s:;,&-]+$/, '');
 }
 
 /** Resolve metadata for a given pathname. */

@@ -18,6 +18,8 @@
 import fs from 'fs';
 import path from 'path';
 import { projectRoot, parseMockArticles } from './mock-content.mjs';
+import { publicArticleSlug } from './article-slug-aliases.mjs';
+import { selfHostedImageUrl, selfHostedImagesInText } from './self-hosted-images.mjs';
 
 export const SNAPSHOT_PATH = path.join(projectRoot, 'src', 'data', 'content-snapshot.json');
 
@@ -34,12 +36,13 @@ function fromConvexDoc(doc, source = 'convex') {
   const description = String(doc.seoDescription ?? doc.summary ?? doc.subtitle ?? '');
   return {
     id: String(doc._id ?? doc.slug ?? ''),
-    slug: String(doc.slug ?? ''),
+    slug: publicArticleSlug(String(doc.slug ?? '')),
+    sourceSlug: String(doc.slug ?? ''),
     title,
     metaTitle: String(doc.metaTitle ?? title),
     description,
     excerpt: String(doc.summary ?? doc.subtitle ?? description),
-    body: String(doc.body ?? ''),
+    body: selfHostedImagesInText(String(doc.body ?? '')),
     summary: String(doc.summary ?? ''),
     contentType: String(doc.contentType ?? 'article'),
     publishedAt: toIsoDate(doc.publishedAt ?? doc._creationTime),
@@ -47,7 +50,7 @@ function fromConvexDoc(doc, source = 'convex') {
     lastModified: toIsoDate(doc.lastModifiedAt ?? doc.publishedAt ?? doc._creationTime),
     authorName: 'Kim Njuki',
     readTime: Number(doc.estimatedReadingTimeMinutes ?? 0) || 5,
-    featuredImageUrl: String(doc.featuredImageUrl ?? ''),
+    featuredImageUrl: selfHostedImageUrl(String(doc.featuredImageUrl ?? '')),
     isFeatured: doc.isFeatured === true,
     isBreaking: doc.isBreaking === true,
     isPremium: doc.isPremium === true,
@@ -202,7 +205,10 @@ export function canonicalUrlFor(item) {
   if (!SAME_SITE_HOSTS.has(url.hostname)) return raw;
 
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
-  if (/^\/article\/[^/]+$/.test(pathname)) return `${SITE_ORIGIN}${pathname}`;
+  if (/^\/article\/[^/]+$/.test(pathname)) {
+    const slug = publicArticleSlug(pathname.slice('/article/'.length));
+    return `${SITE_ORIGIN}/article/${slug}`;
+  }
 
   // Any other on-domain path is a redirecting alias, never the canonical.
   return fallback;

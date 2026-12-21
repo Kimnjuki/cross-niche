@@ -200,8 +200,9 @@ export default function SecurityScore() {
   return (
     <Layout>
       <SEOHead
-        title="Gaming Security Score — Check Your Security Posture | The Grid Nexus"
-        description="Take a free 10-question self-assessment and get a personalised gaming security score with actionable recommendations."
+        title="Free Security Score Checker | The Grid Nexus"
+        description="Score your personal or small-business security posture in a few minutes: passwords, two-factor, backups, patching and device hygiene, with fixes ranked."
+        noindex
         keywords={['gaming security score', 'security assessment', 'gamer security check', 'account security', 'gaming privacy']}
         url={typeof window !== 'undefined' ? window.location.href : ''}
         type="website"
@@ -251,7 +252,7 @@ export default function SecurityScore() {
             <div className="inline-flex p-4 rounded-2xl bg-security/10 mb-6">
               <Shield className="h-12 w-12 text-security" />
             </div>
-            <h1 className="font-display font-bold text-4xl mb-4">Gaming Security Score</h1>
+            <h2 className="font-display font-bold text-4xl mb-4">Gaming Security Score</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
               10 questions. 2 minutes. Get a personalised score and know exactly where your gaming security needs work.
             </p>

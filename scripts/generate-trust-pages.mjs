@@ -30,10 +30,28 @@ function webPage(title, description, url) {
   return { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url };
 }
 
+const READINESS_GAMES = (() => {
+  try {
+    const matrix = JSON.parse(
+      fs.readFileSync(path.join(projectRoot, 'public', 'data', 'anti-cheat-matrix.json'), 'utf8'),
+    );
+    const games = Array.isArray(matrix) ? matrix : matrix.games || [];
+    return games
+      .filter((game) => game?.id && game?.title)
+      .map(
+        (game) =>
+          `<li style="margin-bottom:0.35rem"><a href="/readiness/${esc(game.id)}" style="color:#60a5fa">${esc(game.title)} readiness card</a></li>`,
+      )
+      .join('');
+  } catch {
+    return '';
+  }
+})();
+
 const PAGES = [
   {
     route: '/privacy/tools',
-    title: `Tool Privacy — what our security tools collect | ${SITE_NAME}`,
+    title: `Tool Privacy for Security Tools | ${SITE_NAME}`,
     description:
       'Plain-language disclosure of what the checkup, scam check, and IOC lookup collect, inspect, store, and never collect.',
     body: `
@@ -66,7 +84,7 @@ const PAGES = [
     route: '/editorial-standards',
     title: `Editorial Standards | ${SITE_NAME}`,
     description:
-      'How The Grid Nexus sources, labels, reviews, and corrects security guidance — evidence labels, confidence, official links only, no sentiment-derived grades.',
+      'How The Grid Nexus sources, labels, reviews, and corrects security guidance — evidence labels, confidence, official links only, no sentiment grades.',
     body: `
     <article>
       <h1 style="font-size:2rem;margin:0 0 0.75rem">Editorial standards</h1>
@@ -78,6 +96,9 @@ const PAGES = [
         <li style="margin-bottom:0.5rem"><strong>Unverified is labeled.</strong> Speculation, unverified reports, and watchlist items are labeled as such, never published as confirmed.</li>
         <li style="margin-bottom:0.5rem"><strong>Corrections are public.</strong> Corrections are dated and linked from affected pages.</li>
       </ul>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">How a page is reviewed</h2>
+      <p style="color:#cbd5e1;max-width:65ch">Player-facing security pages are checked against official platform documentation before they are treated as current. If a support URL moves, the page is updated and the old URL is not left in place. Fabricated incidents, invented statistics, and "we tested" claims without a method are not published as confirmed reporting.</p>
+      <p style="color:#cbd5e1;max-width:65ch">Dated corrections live on the <a href="/corrections" style="color:#60a5fa">corrections page</a>. Vulnerability reports for this website go to <a href="/security-disclosure" style="color:#60a5fa">security disclosure</a>.</p>
     </article>`,
   },
   {
@@ -88,6 +109,12 @@ const PAGES = [
     <article>
       <h1 style="font-size:2rem;margin:0 0 0.75rem">Corrections</h1>
       <p style="color:#cbd5e1;max-width:65ch">When we correct or update published guidance, the change is recorded here with its date. No corrections have been recorded yet — this page is updated as corrections are made.</p>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">What counts as a correction</h2>
+      <p style="color:#cbd5e1;max-width:65ch">A correction is a factual fix: a wrong official URL, an outdated 2FA path, a grade that no longer matches the documented controls, or a recovery step that a platform has changed. Style edits and routine date refreshes are not listed unless they change the advice a player would follow.</p>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">How to request a correction</h2>
+      <p style="color:#cbd5e1;max-width:65ch">Use the <a href="/contact" style="color:#60a5fa">contact page</a> and include the URL, the claim you want checked, and a primary source. We do not recover accounts and we never ask for passwords or 2FA codes. After a correction ships, the affected page is updated and the dated note is added here.</p>
+      <p style="color:#cbd5e1;max-width:65ch">See also <a href="/editorial-standards" style="color:#60a5fa">editorial standards</a> and <a href="/methodology" style="color:#60a5fa">methodology</a>.</p>
+      <p style="color:#cbd5e1;max-width:65ch">If a platform has already changed a recovery URL, treat the official help centre as the source of truth and use this page to see when our copy was updated.</p>
     </article>`,
   },
   {
@@ -102,13 +129,17 @@ const PAGES = [
       <p style="color:#cbd5e1;max-width:65ch">Issues affecting the confidentiality, integrity, or availability of the site or its users' data.</p>
       <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">Out of scope</h2>
       <p style="color:#cbd5e1;max-width:65ch">We do not provide anti-cheat bypass, exploit, or cheat-evasion guidance — requests for these are outside this disclosure program.</p>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">How to report</h2>
+      <p style="color:#cbd5e1;max-width:65ch">Email the address on the <a href="/contact" style="color:#60a5fa">contact page</a> with a clear subject line, the affected URL, reproduction steps, and impact. Do not include other people's personal data. We aim to acknowledge good-faith reports and will not ask you to run destructive tests against production.</p>
+      <p style="color:#cbd5e1;max-width:65ch">This page is the security contact for the website itself. It is not a game-publisher vulnerability program and not an account-recovery desk.</p>
+      <p style="color:#cbd5e1;max-width:65ch">If the issue is a stolen game account rather than a flaw in this site, use the <a href="/recover" style="color:#60a5fa">recovery navigator</a> instead of this disclosure form.</p>
     </article>`,
   },
   {
     route: '/anti-cheat',
     title: `Anti-Cheat Transparency | ${SITE_NAME}`,
     description:
-      'What the major anti-cheat systems (Vanguard, EAC, BattlEye, Ricochet) do on your PC, the Windows security features they require, and where to get official help.',
+      'What Vanguard, EAC, BattlEye and Ricochet do on your PC, the Windows security features they require, and where to get official help.',
     body: `
     <article>
       <h1 style="font-size:2rem;margin:0 0 0.75rem">Anti-cheat transparency</h1>
@@ -141,13 +172,16 @@ const PAGES = [
 
       <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">We do not help bypass anti-cheat</h2>
       <p style="color:#cbd5e1;max-width:68ch">The Grid Nexus publishes no bypass, exploit, or cheat-evasion guidance, and we do not recommend disabling core Windows security controls to make a game run.</p>
+      <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">Per-game readiness cards</h2>
+      <p style="color:#cbd5e1;max-width:68ch">Each card lists the documented anti-cheat gates for one title. Start from the <a href="/readiness" style="color:#60a5fa">readiness hub</a>.</p>
+      <ul style="color:#cbd5e1;max-width:68ch;padding-left:1.25rem">${READINESS_GAMES}</ul>
     </article>`,
   },
   {
     route: '/tools/download-check',
-    title: `Download Check — verify a file before you run it | ${SITE_NAME}`,
+    title: `Download Check: Verify a File First | ${SITE_NAME}`,
     description:
-      'How to verify a downloaded file before running it: official distributor, SHA-256 hash, code signature and update channel. Unknown hashes are never called clean.',
+      'Verify a downloaded file before running it: official distributor, SHA-256 hash, code signature and update channel. Unknown hashes are never called clean.',
     body: `
     <article>
       <h1 style="font-size:2rem;margin:0 0 0.75rem">Download check — verify a file before you run it</h1>
@@ -213,13 +247,14 @@ const PAGES = [
 
       <h2 style="font-size:1.2rem;margin:1.5rem 0 0.5rem">Never send</h2>
       <p style="color:#cbd5e1;max-width:68ch">Never send passwords, MFA codes, recovery codes, session cookies, or seed phrases — to us or to anyone.</p>
+      <p style="color:#cbd5e1;max-width:68ch">A useful report names the platform, the lure, and the destination URL. Vague “I got hacked” messages without those details cannot be published as a confirmed threat.</p>
     </article>`,
   },
   {
     route: '/parents',
     title: `Parents' Guide to Gaming Safety | ${SITE_NAME}`,
     description:
-      'Platform-by-platform parental controls for Roblox, Minecraft, Fortnite, PlayStation, Xbox, Nintendo and Discord, plus what to lock down and how to talk to your kids about scams.',
+      'Parental controls for Roblox, Minecraft, Fortnite, PlayStation, Xbox, Nintendo and Discord, plus what to lock down and how to talk about scams.',
     body: `
     <article>
       <h1 style="font-size:2rem;margin:0 0 0.75rem">Parents' guide to gaming safety</h1>

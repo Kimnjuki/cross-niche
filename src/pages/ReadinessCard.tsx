@@ -18,6 +18,7 @@ export default function ReadinessCardPage() {
           description="That security readiness card is not in the launch-scope matrix yet."
           url="https://thegridnexus.com/readiness"
           type="website"
+          noindex
         />
         <div className="container mx-auto px-4 py-16 max-w-2xl text-center">
           <h1 className="text-2xl font-bold mb-3">Card not found</h1>
@@ -32,8 +33,8 @@ export default function ReadinessCardPage() {
     );
   }
 
-  const title = `${card.title} Security Readiness Card | The Grid Nexus`;
-  const description = `${card.title} day-one security readiness: ${card.antiCheat.join(', ')} gates, Secure Boot/TPM, known errors, and official sources. Document-based — not a live scan.`;
+  const title = `${card.title} Readiness Card | The Grid Nexus`;
+  const description = `${card.title} day-one security readiness: ${card.antiCheat.join(', ')} gates, Secure Boot/TPM, known errors, and official sources. Document-based, not a live scan.`;
 
   return (
     <Layout>
@@ -184,6 +185,13 @@ export default function ReadinessCardPage() {
           <Button asChild>
             <Link to={card.matrixHref}>Run personalized readiness scan</Link>
           </Button>
+          {(card.id === 'cs2' || card.id === 'warzone' || card.id === 'valorant' || card.id === 'fortnite' || card.id === 'apex-legends' || card.id === 'league-of-legends' || card.id === 'pubg' || card.id === 'escape-from-tarkov' || card.id === 'destiny-2' || card.id === 'rust' || card.id === 'lost-ark' || card.id === 'overwatch-2' || card.id === 'rocket-league' || card.id === 'helldivers-2' || card.id === 'gta-online' || card.id === 'world-of-warcraft' || card.id === 'diablo-4' || card.id === 'final-fantasy-xiv' || card.id === 'path-of-exile-2' || card.id === 'warframe' || card.id === 'genshin-impact' || card.id === 'roblox' || card.id === 'minecraft') && (
+            <Button asChild variant="outline">
+              <Link to={`/games/${card.id === 'cs2' ? 'counter-strike-2' : card.id === 'warzone' ? 'call-of-duty' : card.id}`}>
+                {card.title} security grade
+              </Link>
+            </Button>
+          )}
           <Button asChild variant="outline">
             <Link to="/guides/enable-tpm-2-0-and-secure-boot-gaming-pc">TPM / Secure Boot guide</Link>
           </Button>

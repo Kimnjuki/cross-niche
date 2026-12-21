@@ -43,6 +43,24 @@ export default function Comparisons() {
           </p>
         </div>
 
+        <section className="mb-16">
+          <h2 className="font-display font-bold text-2xl mb-4">Head-to-head player security</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Link to="/compare/bitdefender-vs-norton" className="p-4 border border-border rounded-lg hover:border-tech/50">
+              <h3 className="font-semibold mb-1">Bitdefender vs Norton</h3>
+              <p className="text-sm text-muted-foreground">Gaming-mode antivirus trade-offs for a player PC.</p>
+            </Link>
+            <Link to="/compare/nordvpn-vs-expressvpn" className="p-4 border border-border rounded-lg hover:border-tech/50">
+              <h3 className="font-semibold mb-1">NordVPN vs ExpressVPN</h3>
+              <p className="text-sm text-muted-foreground">VPN choices for public Wi-Fi and LAN events.</p>
+            </Link>
+            <Link to="/compare/steam-guard-vs-authenticator" className="p-4 border border-border rounded-lg hover:border-tech/50">
+              <h3 className="font-semibold mb-1">Steam Guard vs authenticator</h3>
+              <p className="text-sm text-muted-foreground">Which second factor actually protects a Steam login.</p>
+            </Link>
+          </div>
+        </section>
+
         {/* Antivirus Comparison */}
         <section className="mb-16">
           <div className="flex items-center gap-2 mb-4">

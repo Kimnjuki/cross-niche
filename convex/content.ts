@@ -252,9 +252,18 @@ export const getContentBySlug = query({
     slug: v.string(),
   },
   handler: async (ctx, args) => {
+    const SOURCE_BY_PUBLIC: Record<string, string> = {
+      "akzonobel-data-breach-zero-trust":
+        "akzonobel-data-breach-targets-us-operations-supply-chain-cyberattacks-and-zero-trust-security-in-the",
+      "crimson-collective-red-hat-gitlab":
+        "crimson-collective-steals-570gb-from-red-hat-gitlab-nsa-and-dod-credentials-exposed-in-massive-repos",
+      "icewarp-rce-cve-2025-14500":
+        "icewarp-rce-vulnerability-cve-2025-14500-over-1200-email-servers-exposed-to-unauthenticated-remote-c",
+    };
+    const lookupSlug = SOURCE_BY_PUBLIC[args.slug] ?? args.slug;
     const content = await ctx.db
       .query("content")
-      .withIndex("by_slug", (q) => q.eq("slug", args.slug))
+      .withIndex("by_slug", (q) => q.eq("slug", lookupSlug))
       .first();
     if (!content || content.isDeleted === true) return null;
     if (content.status !== "published" && content.status !== "new" && content.status !== "unlisted") return null;

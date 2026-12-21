@@ -53,7 +53,7 @@ const gradeBar = (c, color) =>
 
 const title = `State of Gaming Security 2026 — Data Report | ${SITE_NAME}`;
 const description =
-  'Original data on gaming account security in 2026: security grades for 14 major games and platforms, and a gamer-impact triage of 1,741 actively-exploited vulnerabilities. Methodology and CSV download included.';
+  'Gaming account security data for 2026: security grades, gamer-impact CVE triage, methodology notes and a CSV download.';
 const canonical = `${BASE_URL}/research/state-of-gaming-security-2026`;
 
 const html = `<!doctype html>

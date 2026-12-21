@@ -2,6 +2,7 @@ import type { ContentItem } from '@/hooks/useContent';
 import type { Article, Niche } from '@/types';
 import { getPlaceholderByNiche } from '@/lib/placeholderImages';
 import { repairMojibake } from '@/lib/articleHtml';
+import { publicArticleSlug } from '@/lib/articleSlugAliases';
 
 /**
  * Reject HTTP URLs (mixed content) and obviously invalid URLs; use placeholder instead.
@@ -91,7 +92,7 @@ export function mapContentToArticle(content: ContentItem | null | undefined): Ar
   return {
     id: docId,
     _id: docId, // Convex schema uses _id; expose for components that want to match Convex
-    slug: content.slug || undefined,
+    slug: content.slug ? publicArticleSlug(content.slug) : undefined,
     // Rows migrated out of Windows-1252 carry mojibake in their text fields
     // ("â€”" instead of an em dash); repair once here so titles, meta
     // descriptions and cards are clean everywhere.

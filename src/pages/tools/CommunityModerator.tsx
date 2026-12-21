@@ -240,7 +240,7 @@ export default function CommunityModerator() {
             "/tools/gaming-copilot",
             "/tools/sentiment-analyzer",
             "/tools/news-personalizer",
-            "/tools/threat-scanner",
+            "/tools/scam-check",
           ]} />
       </Layout>
     </ErrorBoundary>

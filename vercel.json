@@ -98,6 +98,36 @@
       "permanent": true
     },
     {
+      "source": "/article/sim-swapping-gaming-accounts-protection",
+      "destination": "/article/sim-swap-attack-defense-gaming-accounts",
+      "permanent": true
+    },
+    {
+      "source": "/article/twitch-streamer-security-guide-doxxing-swatting",
+      "destination": "/article/doxxing-swatting-protection-streamers",
+      "permanent": true
+    },
+    {
+      "source": "/article/fake-game-cheats-malware-account-stealer",
+      "destination": "/article/fake-game-cheats-infostealer-malware",
+      "permanent": true
+    },
+    {
+      "source": "/article/roblox-parents-guide-account-security-safety",
+      "destination": "/article/roblox-account-security-parental-controls",
+      "permanent": true
+    },
+    {
+      "source": "/article/discord-malware-gamers-how-to-stay-safe",
+      "destination": "/article/discord-token-theft-qr-login-scams",
+      "permanent": true
+    },
+    {
+      "source": "/article/game-account-security-anti-phishing-2026-gaming-platforms",
+      "destination": "/article/ultimate-guide-steam-xbox-playstation-discord-security",
+      "permanent": true
+    },
+    {
       "source": "/cybersecurity",
       "destination": "/security",
       "permanent": true
@@ -145,6 +175,21 @@
     {
       "source": "/article/gaming-pc-security-hardening-guide-2026",
       "destination": "/article/gaming-pc-security-hardening-guide",
+      "permanent": true
+    },
+    {
+      "source": "/article/akzonobel-data-breach-targets-us-operations-supply-chain-cyberattacks-and-zero-trust-security-in-the",
+      "destination": "/article/akzonobel-data-breach-zero-trust",
+      "permanent": true
+    },
+    {
+      "source": "/article/crimson-collective-steals-570gb-from-red-hat-gitlab-nsa-and-dod-credentials-exposed-in-massive-repos",
+      "destination": "/article/crimson-collective-red-hat-gitlab",
+      "permanent": true
+    },
+    {
+      "source": "/article/icewarp-rce-vulnerability-cve-2025-14500-over-1200-email-servers-exposed-to-unauthenticated-remote-c",
+      "destination": "/article/icewarp-rce-cve-2025-14500",
       "permanent": true
     },
     {
@@ -348,6 +393,12 @@
       "source": "/robots.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/data/(.*).csv",
+      "headers": [
+        { "key": "Content-Type", "value": "text/csv; charset=utf-8" }
       ]
     },
     {

@@ -71,9 +71,10 @@ const DEMOTE_SLUGS = new Set([
 
 /** True when an article belongs in the gaming-security sitemap. */
 export function isOnNicheArticle(article) {
-  const slug = article.slug;
+  const slug = article.sourceSlug || article.slug;
+  const publicSlug = article.slug;
   const type = article.contentType ?? article.niche;
-  if (KEEP_SLUGS.has(slug)) return true;
-  if (DEMOTE_SLUGS.has(slug)) return false;
+  if (KEEP_SLUGS.has(slug) || KEEP_SLUGS.has(publicSlug)) return true;
+  if (DEMOTE_SLUGS.has(slug) || DEMOTE_SLUGS.has(publicSlug)) return false;
   return !DEMOTED_CONTENT_TYPES.has(type);
 }

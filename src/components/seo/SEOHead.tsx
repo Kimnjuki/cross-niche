@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { Article } from '@/types';
 import { optimizeTitle, optimizeMetaDescription, generateArticleMetaDescription, generateArticleTitle } from '@/lib/seoUtils';
 import { getPageMetadata } from '@/lib/seo/pageMetadata';
+import { isNoindexPath } from '@/lib/seo/noindexRoutes';
 import { generateAllSchemas, generatePersonSchema } from '@/lib/schemaMarkup';
 
 const SITE_NAME = 'The Grid Nexus';
@@ -135,6 +136,9 @@ export function SEOHead({
   // fit in 60 are unchanged.
   const optimizedTitle       = optimizeTitle(rawTitle, type === 'article' ? 70 : 60);
   const optimizedDescription = optimizeMetaDescription(rawDescription, 160);
+  const pathNoindex =
+    typeof window !== 'undefined' && isNoindexPath(window.location.pathname);
+  const effectiveNoindex = noindex || pathNoindex;
 
   // ── Canonical URL (strip query + fragment + trailing slash, always HTTPS) ──
   function buildCanonical(href: string): string {
@@ -205,8 +209,8 @@ export function SEOHead({
     upsertMeta('name', 'copyright',     SITE_NAME);
 
     // ── Robots ─────────────────────────────────────────────────────────
-    const robotsValue = noindex
-      ? 'noindex, nofollow'
+    const robotsValue = effectiveNoindex
+      ? 'noindex, follow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     upsertMeta('name', 'robots',    robotsValue);
     upsertMeta('name', 'googlebot', robotsValue);
@@ -347,7 +351,7 @@ export function SEOHead({
   }, [
     optimizedTitle, optimizedDescription, keywords, ogImage, canonical,
     type, article, publishedTime, modifiedTime, author, section, tags,
-    noindex, faqs, howTo, person, software, videos, events, itemList, review,
+    effectiveNoindex, faqs, howTo, person, software, videos, events, itemList, review,
   ]);
 
   return null;

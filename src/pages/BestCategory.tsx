@@ -15,9 +15,14 @@ const CATEGORY_DATA: Record<string, {
     bestFor: string;
   }>;
   methodology: string;
+  related?: Array<{ href: string; label: string }>;
 }> = {
   'password-managers': {
     title: 'Best Password Manager for Gamers 2026',
+    related: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/compare/bitdefender-vs-norton', label: 'Bitdefender vs Norton' },
+    ],
     subtitle: 'Secure your gaming accounts with the right password manager',
     description: 'We tested password managers for gaming use cases: autofill on Steam, Epic, and other launchers, 2FA code storage, cross-platform sync, and price. See which password manager wins for PC, console and mobile gamers.',
     items: [
@@ -79,6 +84,11 @@ const CATEGORY_DATA: Record<string, {
       },
     ],
     methodology: 'We tested each VPN with popular online games measuring ping, latency, and FPS impact. DDoS protection was evaluated based on server infrastructure and protection features.',
+    related: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/best/password-managers', label: 'Password managers' },
+      { href: '/compare/nordvpn-vs-expressvpn', label: 'NordVPN vs ExpressVPN' },
+    ],
   },
   'authenticator-apps': {
     title: 'Best Authenticator App for Gaming 2026',
@@ -111,6 +121,11 @@ const CATEGORY_DATA: Record<string, {
       },
     ],
     methodology: 'We tested each authenticator app with Steam Guard, Discord 2FA, Epic Games 2FA, and other gaming platforms. We evaluated backup options, multi-device sync, ease of use, and reliability.',
+    related: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/best/password-managers', label: 'Password managers' },
+      { href: '/compare/steam-guard-vs-authenticator', label: 'Steam Guard vs authenticator' },
+    ],
   },
   'hardware-keys': {
     title: 'Best Hardware Security Key for Gaming 2026',
@@ -143,6 +158,13 @@ const CATEGORY_DATA: Record<string, {
       },
     ],
     methodology: 'We tested each hardware key with Steam, Discord, Epic Games, and other platforms supporting FIDO2/WebAuthn. We evaluated compatibility, ease of setup, durability, and price.',
+    related: [
+      { href: '/comparisons', label: 'All comparisons' },
+      { href: '/best/authenticator-apps', label: 'Authenticator apps' },
+      { href: '/compare/nordvpn-vs-expressvpn', label: 'NordVPN vs ExpressVPN' },
+      { href: '/compare/bitdefender-vs-norton', label: 'Bitdefender vs Norton' },
+      { href: '/compare/steam-guard-vs-authenticator', label: 'Steam Guard vs authenticator' },
+    ],
   },
 };
 
@@ -153,7 +175,7 @@ export default function BestCategory() {
   if (!data) {
     return (
       <Layout>
-        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/best" type="website" />
+        <SEOHead title="Page Not Found | The Grid Nexus" description="The page you are looking for does not exist." url="https://thegridnexus.com/best" type="website" noindex />
         <div className="container mx-auto px-4 py-12 max-w-3xl">
           <h1 className="font-display font-bold text-4xl mb-4">Category not found</h1>
           <p className="text-muted-foreground">The comparison category you requested is not available.</p>
@@ -166,7 +188,7 @@ export default function BestCategory() {
   return (
     <Layout>
       <SEOHead
-        title={data.title}
+        title={`${data.title} | The Grid Nexus`}
         description={data.description}
         url={`https://thegridnexus.com/best/${category}`}
         type="website"
@@ -216,6 +238,19 @@ export default function BestCategory() {
             All ratings are based on hands-on testing. Prices are subject to change. We may earn affiliate commissions from links on this page at no extra cost to you.
           </p>
         </div>
+
+        {data.related && data.related.length > 0 && (
+          <nav aria-label="Related comparisons" className="mt-8">
+            <p className="font-semibold text-lg mb-3">Related comparisons</p>
+            <ul className="flex flex-wrap gap-3">
+              {data.related.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href} className="text-tech hover:underline">{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </Layout>
   );
