@@ -805,6 +805,7 @@ const NOINDEX_TOOLS = new Set([
   '/tools/security-briefing',
   '/tools/ioc-lookup',
   '/tools/threat-scanner',
+  '/tools/gaming-copilot',
 ]);
 
 const TOOL_DESC_PREFIX = (name) => `Free ${name} from The Grid Nexus. `;
@@ -1310,7 +1311,6 @@ export const NON_INDEXABLE_ROUTES = [
   '/videos',
   '/community-threats',
   '/nexus-studio',
-  '/live-threat-dashboard',
   '/security-score',
   '/tools/security-hub',
 ];
