@@ -15,7 +15,7 @@
     "generate:static-shells": "node scripts/generate-static-route-shells.mjs",
     "retire:meta-injector": "node scripts/retire-runtime-meta-injector.mjs",
     "indexnow": "node scripts/indexnow-submit.mjs",
-    "test:seo": "node --test scripts/route-shells.test.mjs scripts/robots.test.mjs scripts/homepage-metadata.test.mjs",
+    "test:seo": "node --test scripts/route-shells.test.mjs scripts/robots.test.mjs scripts/homepage-metadata.test.mjs scripts/noindex-regressions.test.mjs",
     "test:checkup": "tsx --test src/lib/checkup/evaluator.test.ts",
     "test:triage": "tsx --test src/lib/triage/domainTriage.test.ts",
     "test:anti-cheat": "tsx --test src/lib/antiCheat/scoring.test.ts src/lib/antiCheat/profileStorage.test.ts",

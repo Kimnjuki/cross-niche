@@ -256,13 +256,22 @@ test('non-indexable routes never appear in any sitemap', () => {
   }
 });
 
-test('recover scenario guides are excluded from the main sitemap (hubs only)', () => {
+test('only account-stolen recovery scenarios are sitemapped; other scenarios stay excluded', () => {
   if (!sitemapXml) return;
   const scenarios = locs(sitemapXml).filter((loc) => isRecoverScenarioPath(new URL(loc).pathname));
+  const offenders = scenarios.filter((loc) => !new URL(loc).pathname.endsWith('/account-stolen'));
   assert.deepEqual(
-    scenarios,
+    offenders,
     [],
-    `recover scenario URLs must not be in sitemap.xml (crawl-budget trim): ${scenarios.slice(0, 5).join(', ')}`
+    `non-account-stolen recovery scenario URLs must not be in sitemap.xml (crawl-budget trim): ${offenders.slice(0, 5).join(', ')}`
+  );
+  assert.ok(
+    scenarios.some((loc) => new URL(loc).pathname.endsWith('/steam/account-stolen')),
+    'the indexable steam account-stolen page is missing from sitemap.xml'
+  );
+  assert.ok(
+    scenarios.length >= 7,
+    `expected one account-stolen page per platform with a playbook, found ${scenarios.length}`
   );
   const hubs = locs(sitemapXml).filter((loc) => {
     const p = new URL(loc).pathname.replace(/\/+$/, '') || '/';

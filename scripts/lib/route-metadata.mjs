@@ -1396,7 +1396,13 @@ export function isNonIndexable(pathname) {
   const base = String(pathname ?? '').replace(/\/+$/, '') || '/';
   const meta = getRouteMetadata(base);
   if (meta && meta.indexable === false) return true;
-  return NON_INDEXABLE_ROUTES.includes(base) || isRecoverScenarioPath(base);
+  if (NON_INDEXABLE_ROUTES.includes(base)) return true;
+  if (isRecoverScenarioPath(base)) {
+    // Account takeover is the one recovery scenario that stays indexable; every
+    // other near-duplicate scenario remains a crawl-budget noindex page.
+    return base.split('/').pop() !== 'account-stolen';
+  }
+  return false;
 }
 
 export default ROUTE_METADATA;

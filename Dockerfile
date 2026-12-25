@@ -10,7 +10,8 @@ FROM node:22-alpine AS build-stage
 # 2026-12-15: container terminal proved running image lacks build-id.txt and still
 # has Clarity concat, despite Coolify "Building docker image completed". Entrypoint
 # now refuses to start without deploy proof so a stale tree cannot pass healthcheck.
-ARG COOLIFY_BUILD_BUST=2026-12-21-clerk-csp
+# 2026-12-26: noindex restoration + account-stolen sitemap + Convex URL fix.
+ARG COOLIFY_BUILD_BUST=2026-12-26-noindex-restore
 RUN echo "coolify-build-bust=${COOLIFY_BUILD_BUST}"
 # Coolify will SKIP builds if an image tag for this Git SHA already exists.
 # CRITICAL: a same-SHA redeploy with "Build step skipped" has TWICE rolled
@@ -63,13 +64,12 @@ RUN npm config set fetch-retries 5 \
 # Copy the rest of the code and build
 COPY . .
 
-# VITE_CONVEX_URL is pinned to the CURRENT production Convex deployment so the
-# SPA can reach live data (tool actions, bookmarks, news). Coolify auto-injects
-# build-time env vars as Docker ARG, which Docker exposes during RUN commands —
-# so we override it here to prevent a stale deployment URL being baked in (the
-# old blank-to-empty approach disabled all Convex queries and broke the tool
-# actions with "Connection lost while action was in flight"). The deployment URL
-# is public, not a secret. Update this if the prod deployment ever changes.
+# VITE_CONVEX_URL is deliberately NOT baked into the Docker image. The build
+# uses the committed src/data/content-snapshot.json for static HTML/sitemaps;
+# baking a URL (especially the old canny-mule orphan) would serve stale content
+# or re-apply stale noindex flags at runtime. COOLIFY.md requires this variable
+# to be blank for Docker builds. If Convex is required at runtime, configure it
+# through the supported runtime mechanism, never this build ARG.
 #
 # Auth0 env vars are also deliberately omitted — credentials are
 # hardcoded in src/lib/auth0Config.ts as production defaults.
@@ -85,7 +85,6 @@ COPY . .
 # Prefer VITE_CLERK_*; fall back to NEXT_PUBLIC_* alias from Coolify.
 RUN CLERK_PK="${VITE_CLERK_PUBLISHABLE_KEY:-$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}" \
     && VITE_CLERK_PUBLISHABLE_KEY="$CLERK_PK" \
-       VITE_CONVEX_URL=https://canny-mule-83.convex.cloud \
        PRERENDER=0 \
        npm run build:frontend
 RUN node scripts/generate-seo-sitemaps.mjs || true

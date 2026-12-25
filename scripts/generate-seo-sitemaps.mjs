@@ -117,11 +117,10 @@ function getGamePages() {
 }
 
 // ── Recovery navigator pages (from src/data/recovery-playbooks.json) ──────
-// Crawl-budget trim (2026-11-28): submit hubs only (`/recover` +
-// `/recover/{platform}`). Scenario guides (`/recover/{platform}/{scenario}`)
-// remain live with `noindex, follow` and are linked from hubs — listing all
-// 56 near-duplicates in the sitemap produced GSC "Discovered — currently
-// not indexed" at scale on a young domain.
+// Crawl-budget trim (2026-11-28): submit hubs plus the only indexable scenario
+// (`account-stolen`). The remaining near-duplicate scenarios stay noindex and
+// are linked from hubs — listing all 56 in the sitemap produced GSC
+// "Discovered — currently not indexed" at scale on a young domain.
 function getRecoveryPages() {
   const libPath = path.join(projectRoot, 'src', 'data', 'recovery-playbooks.json');
   if (!fs.existsSync(libPath)) return [];
@@ -130,11 +129,20 @@ function getRecoveryPages() {
     const pages = Array.isArray(lib.pages) ? lib.pages : [];
     const out = [{ loc: `${BASE_URL}/recover`, lastmod: '' }];
     const hubSlugs = new Set();
+    const accountStolenPlatforms = new Set();
+    for (const p of pages) {
+      if (p.platform?.slug && p.playbook?.scenario === 'account-stolen') {
+        accountStolenPlatforms.add(p.platform.slug);
+      }
+    }
     for (const p of pages) {
       if (!p.platform?.slug) continue;
       if (hubSlugs.has(p.platform.slug)) continue;
       hubSlugs.add(p.platform.slug);
       out.push({ loc: `${BASE_URL}/recover/${p.platform.slug}`, lastmod: '' });
+      if (accountStolenPlatforms.has(p.platform.slug)) {
+        out.push({ loc: `${BASE_URL}/recover/${p.platform.slug}/account-stolen`, lastmod: '' });
+      }
     }
     return out;
   } catch {

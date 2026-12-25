@@ -13,13 +13,13 @@ import fs from 'node:fs';
  */
 const DEMOTED_CONTENT_TYPES = new Set(['technology', 'news', 'feature']);
 
-const KEEP_SLUGS = new Set(
+export const KEEP_SLUGS = new Set(
   JSON.parse(
     fs.readFileSync(new URL('../../src/data/kept-article-slugs.json', import.meta.url), 'utf8'),
   ),
 );
 
-const DEMOTE_SLUGS = new Set([
+export const DEMOTE_SLUGS = new Set([
   // enterprise / general cybersecurity (security contentType)
   'quantum-computing-cybersecurity-risks-2026',
   'ai-cybersecurity-trends-2026-agentic-ai-threat-detection',
@@ -43,26 +43,26 @@ const DEMOTE_SLUGS = new Set([
   // unverifiable stats ("340% surge"), fake CVEs/incidents (CVE-2026-2904,
   // "Bitwarden April 2026", "Razer Synapse April 2026"), and "we tested"
   // claims that never happened. Demoted for accuracy and trust.
+  // Six guides from this batch (game-key-reseller-scams-g2a-cdkeys,
+  // minecraft-server-security-guide, nintendo-switch-2-security-guide,
+  // steam-controller-security-risks-gamers, twitch-accounts-hacked-breach-guide-2026,
+  // and gaming-headset-malware-privacy-guide) were manually re-reviewed and
+  // contain supportable analysis; they are restored via
+  // kept-article-slugs.json and intentionally absent from this list.
   'gmail-hack-attacks-surge-gamers-2fa-2026',
   'bitwarden-security-incident-gaming-password-manager',
   'steam-account-takeover-protection-guide-2026',
   'discord-malware-gamers-how-to-stay-safe',
-  'nintendo-switch-2-security-guide',
   'fake-game-cheats-malware-account-stealer',
   'sim-swapping-gaming-accounts-protection',
   'xbox-rebrand-security-changes-gamers',
-  'steam-controller-security-risks-gamers',
   'twitch-streamer-security-guide-doxxing-swatting',
   'razer-synapse-security-vulnerability-fix',
-  'game-key-reseller-scams-g2a-cdkeys',
   'roblox-parents-guide-account-security-safety',
-  'minecraft-server-security-guide',
-  'twitch-accounts-hacked-breach-guide-2026',
   'gaming-pc-antivirus-best-2026',
   'fortnite-valorant-updates-2026-security-patches',
   'windows-11-anti-cheat-broken-fix-guide',
   'vpn-gaming-security-latency-test-2026',
-  'gaming-headset-malware-privacy-guide',
   'ai-enhanced-game-security-anti-cheat-machine-learning-2026',
   'game-account-security-anti-phishing-2026-gaming-platforms',
   'game-cheating-exploit-detection-analytics-cheat-intelligence-2026',

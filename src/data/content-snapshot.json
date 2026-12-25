@@ -1032,8 +1032,7 @@
       "estimatedReadingTimeMinutes": 3,
       "wordCount": 586,
       "status": "published",
-      "noindex": true,
-      "noindexReason": "Fabricated/unverifiable claims — demoted for accuracy and trust"
+      "noindex": false
     },
     {
       "_id": "jd75fp4pz8k0e6892tgqx9fsnx8d54w9",
@@ -1127,8 +1126,7 @@
       "estimatedReadingTimeMinutes": 3,
       "wordCount": 569,
       "status": "published",
-      "noindex": true,
-      "noindexReason": "Fabricated/unverifiable claims — demoted for accuracy and trust"
+      "noindex": false
     },
     {
       "_id": "jd747kx31bhnm8qw7vwjma6af58d5tbv",
@@ -1204,8 +1202,7 @@
       "estimatedReadingTimeMinutes": 4,
       "wordCount": 613,
       "status": "published",
-      "noindex": true,
-      "noindexReason": "Fabricated/unverifiable claims — demoted for accuracy and trust"
+      "noindex": false
     },
     {
       "_id": "jd7cpqs60zwfx2jj7qzrsn28ax8d4sz8",
@@ -1242,8 +1239,7 @@
       "estimatedReadingTimeMinutes": 4,
       "wordCount": 610,
       "status": "published",
-      "noindex": true,
-      "noindexReason": "Fabricated/unverifiable claims — demoted for accuracy and trust"
+      "noindex": false
     },
     {
       "_id": "jd74pxg2jwjpat4thwedbrcse18d4msq",
@@ -1261,8 +1257,7 @@
       "estimatedReadingTimeMinutes": 3,
       "wordCount": 543,
       "status": "published",
-      "noindex": true,
-      "noindexReason": "Fabricated/unverifiable claims — demoted for accuracy and trust"
+      "noindex": false
     },
     {
       "_id": "jd74wz5ya5pf0fkxh0vbs9z5858d4em8",
@@ -1280,8 +1275,7 @@
       "estimatedReadingTimeMinutes": 3,
       "wordCount": 589,
       "status": "published",
-      "noindex": true,
-      "noindexReason": "Fabricated/unverifiable claims — demoted for accuracy and trust"
+      "noindex": false
     },
     {
       "_id": "jd73we0z805pgrp06pnren55qd8d5248",
