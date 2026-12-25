@@ -161,6 +161,58 @@ function buildExtract(article) {
   return sentences.slice(0, 2).join(' ').slice(0, 300);
 }
 
+// ── FAQPage schema for static HTML ─────────────────────────────────────────
+// The published bodies carry a "Frequently Asked Questions" section
+// (<h2>Frequently Asked Questions</h2> followed by <h3>question</h3> / <p>answer</p>
+// pairs). The SPA extracts the same pairs for its hydrated schema, but the
+// static HTML must include FAQPage itself so crawlers that do not execute JS
+// still see it. Only emit schema when the matching visible section exists.
+const FAQ_ENTITIES = {
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+  '&apos;': "'",
+  '&nbsp;': ' ',
+  '&rsquo;': '’',
+  '&lsquo;': '‘',
+  '&ldquo;': '“',
+  '&rdquo;': '”',
+  '&mdash;': '—',
+  '&ndash;': '–',
+  '&hellip;': '…',
+};
+
+function faqPlainText(html) {
+  return String(html ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, (entity) => FAQ_ENTITIES[entity.toLowerCase()] ?? ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractFaqsFromHtml(content) {
+  if (!content || typeof content !== 'string') return [];
+
+  const startMatch = /<h2[^>]*>[^<]*frequently asked questions[^<]*<\/h2>/i.exec(content);
+  if (!startMatch) return [];
+
+  const rest = content.slice(startMatch.index + startMatch[0].length);
+  const nextH2 = /<h2[^>]*>/i.exec(rest);
+  const slice = nextH2 ? rest.slice(0, nextH2.index) : rest;
+
+  const faqs = [];
+  const pair = /<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3[^>]*>|$)/gi;
+  for (const match of slice.matchAll(pair)) {
+    const question = faqPlainText(match[1]);
+    const answer = faqPlainText(match[2]);
+    if (question.length < 8 || answer.length < 20) continue;
+    faqs.push({ question, answer });
+  }
+  return faqs;
+}
+
 // ── Generate comprehensive JSON-LD structured data for an article ───────────
 function generateArticleJsonLd(article) {
   const schemaType = article.isBreaking ? 'NewsArticle' : 'Article';
@@ -258,6 +310,18 @@ function generateArticleJsonLd(article) {
     },
     ...buildReviewSchemas(article, authorName, publishedDate),
   ];
+
+  const faqs = extractFaqsFromHtml(article.body).slice(0, 10);
+  if (faqs.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    });
+  }
 
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
 }
@@ -681,6 +745,9 @@ async function main() {
   for (const article of articles) {
     article.body = markdownToHtml(article.body);
   }
+
+  const faqArticles = articles.filter((article) => extractFaqsFromHtml(article.body).length > 0);
+  console.log(`🧩 FAQ sections found in ${faqArticles.length} article(s); FAQPage schema will be emitted for each.`);
 
   const relatedMap = buildRelatedLists(articles);
   let generated = 0;

@@ -14,6 +14,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { staticShell } from './lib/static-chrome.mjs';
+import {
+  GROUPS as RECOVERY_GROUPS,
+  SCENARIO_META as RECOVERY_SCENARIO_META,
+  VERDICT_STYLE,
+  verdictsForPlatform,
+  verdictsForRecovery,
+} from './lib/safety-recovery-links.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '..');
@@ -23,6 +30,11 @@ const SITE_NAME = 'The Grid Nexus';
 const DATA = JSON.parse(
   fs.readFileSync(path.join(projectRoot, 'src', 'data', 'recovery-playbooks.json'), 'utf8')
 );
+
+const SAFETY_DATA = JSON.parse(
+  fs.readFileSync(path.join(projectRoot, 'src', 'data', 'safety-verdicts.json'), 'utf8')
+);
+const SAFETY_VERDICTS = Array.isArray(SAFETY_DATA.verdicts) ? SAFETY_DATA.verdicts : [];
 
 function esc(s) {
   return String(s ?? '')
@@ -35,24 +47,6 @@ function esc(s) {
 function titleCase(s) {
   return String(s).replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
-
-// Scenario grouping (IA-3): symptom-first labels + urgency tiers.
-const SCENARIO_META = {
-  'account-stolen': { label: 'Someone took over my account', group: 'urgent', desc: 'Your account was compromised. Recover it before the attacker locks you out.' },
-  'unauthorized-purchase': { label: 'I see purchases I didn\'t make', group: 'urgent', desc: 'A saved payment method was charged without your consent.' },
-  'suspicious-session': { label: 'Unknown device or login', group: 'urgent', desc: 'You saw a login from a device or location you don\'t recognize.' },
-  'suspected-malware': { label: 'I think I have malware', group: 'urgent', desc: 'A stealer may have taken your session tokens or passwords.' },
-  'email-changed': { label: 'My email was changed', group: 'locked-out', desc: 'The email on your account was swapped without your consent.' },
-  'lost-authenticator': { label: 'I lost my authenticator', group: 'locked-out', desc: 'You can\'t generate 2FA codes — new phone or lost authenticator app.' },
-  'lost-linked-email': { label: 'I can\'t access my linked email', group: 'locked-out', desc: 'The email tied to your account is gone or inaccessible.' },
-  'scam-recovery-contact': { label: 'I was scammed / someone offers to "recover" it', group: 'scam', desc: 'Someone contacted you claiming they can recover your account for a fee.' },
-};
-
-const GROUPS = [
-  { id: 'urgent', label: 'Act now — time-critical', color: '#FF5C7A', desc: 'These need your attention in the next few minutes.' },
-  { id: 'locked-out', label: 'Locked out', color: '#FFC857', desc: 'You can\'t get in. We\'ll route you to the official recovery.' },
-  { id: 'scam', label: 'Scam aftermath', color: '#7C5CFF', desc: 'You were targeted by a scam. Here\'s what to do.' },
-];
 
 // Search synonyms (spec C-SEARCH map): plain words → scenario.
 const SYNONYMS = {
@@ -179,6 +173,14 @@ function generatePage(page) {
     .map((l) => `<a href="${esc(l.url)}" rel="noopener noreferrer" style="display:inline-block;margin:0.25rem 0.5rem 0.25rem 0;color:#4DE3FF;font-size:0.9rem">${esc(l.purpose)} ↗</a>`)
     .join('');
 
+  const relatedSafety = verdictsForRecovery(platform.slug, playbook.scenario, SAFETY_VERDICTS, { limit: 3 });
+  const safetyLinks = relatedSafety
+    .map((verdict) => {
+      const style = VERDICT_STYLE[verdict.verdict] ?? VERDICT_STYLE.cautious;
+      return `<a href="/safety/${esc(verdict.slug)}" style="display:inline-block;margin:0.25rem 0.5rem 0.25rem 0;padding:0.45rem 0.75rem;border:1px solid ${style.color}55;border-radius:999px;color:${style.color};text-decoration:none;font-size:0.9rem">${esc(verdict.assetName)} <span style="opacity:0.8">· ${style.label}</span></a>`;
+    })
+    .join('');
+
   const body = `
     <article>
       <p style="color:#4DE3FF;font-size:0.85rem;margin:0 0 0.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase">Recovery navigator</p>
@@ -190,6 +192,10 @@ function generatePage(page) {
         <strong style="color:#FF5C7A">Never pay a third party to recover your account.</strong>
         <p style="color:#9FB0D0;margin:0.5rem 0 0">Account recovery is always done through ${esc(platform.name)}'s official support, free of charge. Anyone offering to "hack back" or recover your account for a fee is scamming you — and no legitimate process will ever ask for your password, 2FA codes, or recovery codes.</p>
       </div>
+
+      <h2 style="font-size:1.15rem;margin:1.8rem 0 0.5rem">Related safety verdict</h2>
+      ${safetyLinks ? `<div>${safetyLinks}</div><p style="color:#6F82A6;font-size:0.9rem;margin:0.5rem 0 0">These categories map to this recovery path. See the full assessment for scam patterns, protections and what to do.</p>` : '<p class="muted">No specific safety verdict is mapped to this platform/scenario yet. <a href="/safety">Browse all safety verdicts</a>.</p>'}
+
       <div style="margin-top:1.5rem">
         <strong style="color:#EAF1FF">Verified official links</strong>
         <div style="margin-top:0.5rem">${linksHtml}</div>
@@ -239,14 +245,22 @@ function generatePlatformHub(platform, platformPages) {
     .join('');
 
   // Scenarios grouped by urgency.
-  const scenarioDetails = GROUPS.map((g) => {
-    const scenarios = Object.keys(SCENARIO_META).filter((s) => SCENARIO_META[s].group === g.id);
+  const scenarioDetails = RECOVERY_GROUPS.map((g) => {
+    const scenarios = Object.keys(RECOVERY_SCENARIO_META).filter((s) => RECOVERY_SCENARIO_META[s].group === g.id);
     const links = platformPages
       .filter((p) => scenarios.includes(p.playbook.scenario))
-      .map((p) => `<a href="/recover/${esc(platform.slug)}/${esc(p.playbook.scenario)}">${esc(SCENARIO_META[p.playbook.scenario].label)}</a>`)
+      .map((p) => `<a href="/recover/${esc(platform.slug)}/${esc(p.playbook.scenario)}">${esc(RECOVERY_SCENARIO_META[p.playbook.scenario].label)}</a>`)
       .join('');
     return `<h3 style="font-size:1rem;margin:1.2rem 0 0.4rem;color:${g.color}">${esc(g.label)}</h3><div class="rec-links">${links}</div>`;
   }).join('');
+
+  const platformSafety = verdictsForPlatform(platform.slug, SAFETY_VERDICTS, { limit: 6 });
+  const platformSafetyLinks = platformSafety
+    .map((verdict) => {
+      const style = VERDICT_STYLE[verdict.verdict] ?? VERDICT_STYLE.cautious;
+      return `<a href="/safety/${esc(verdict.slug)}" style="color:${style.color};text-decoration:none">${esc(verdict.assetName)} <span style="opacity:0.75;font-size:0.85rem">· ${style.label}</span></a>`;
+    })
+    .join('');
 
   const body = `
     <article>
@@ -268,6 +282,11 @@ function generatePlatformHub(platform, platformPages) {
 
       <h2 style="font-size:1.3rem;margin:2rem 0 0.5rem">What happened?</h2>
       ${scenarioDetails}
+
+      <h2 style="font-size:1.2rem;margin:1.8rem 0 0.5rem">Safety verdicts for ${esc(platform.name)}</h2>
+      ${platformSafetyLinks
+        ? `<div class="rec-links">${platformSafetyLinks}</div><p style="color:#6F82A6;font-size:0.9rem;margin:0.5rem 0 0">Category-level assessments behind these recovery paths. See the verdict page for scam patterns, protections and incident reporting.</p>`
+        : '<p class="muted">No safety verdict is mapped to this platform yet. <a href="/safety">Browse all safety verdicts</a>.</p>'}
 
       <div style="margin-top:1.5rem;padding:1rem;border:1px solid rgba(255,92,122,0.4);border-radius:0.85rem;background:rgba(255,92,122,0.08)">
         <strong style="color:#FF5C7A">Never pay a third party to recover your account.</strong>
@@ -303,10 +322,10 @@ function generateIndex(pages) {
     (byPlatform[pl] ??= []).push(p);
   }
 
-  const scenarioDetails = GROUPS.map((g) => {
-    const scenarios = Object.keys(SCENARIO_META).filter((s) => SCENARIO_META[s].group === g.id);
+  const scenarioDetails = RECOVERY_GROUPS.map((g) => {
+    const scenarios = Object.keys(RECOVERY_SCENARIO_META).filter((s) => RECOVERY_SCENARIO_META[s].group === g.id);
     const items = scenarios.map((s) => {
-      const meta = SCENARIO_META[s];
+      const meta = RECOVERY_SCENARIO_META[s];
       const links = (byScenario[s] ?? []).map((p) =>
         `<a href="/recover/${esc(p.platform.slug)}/${esc(s)}">${esc(p.platform.name)}</a>`
       ).join('') + (s === 'account-stolen' && !(byScenario[s] ?? []).some((p) => p.platform.slug === 'nintendo')
@@ -332,7 +351,7 @@ function generateIndex(pages) {
       ? `<a href="/recover/nintendo/account-stolen">Someone took over my account</a><a href="/recover/nintendo">Nintendo recovery hub</a>`
       : byPlatform[slug].map((p) => {
       const s = p.playbook.scenario;
-      const meta = SCENARIO_META[s];
+      const meta = RECOVERY_SCENARIO_META[s];
       return `<a href="/recover/${esc(slug)}/${esc(s)}">${esc(meta?.label ?? titleCase(s))}</a>`;
     }).join('');
     return `
@@ -354,6 +373,14 @@ function generateIndex(pages) {
       <summary>${esc(q)}<span class="chev">›</span></summary>
       <div class="body"><p style="color:#9FB0D0;font-size:0.9rem;margin:0">${esc(a)}</p></div>
     </details>`).join('');
+
+  const safetyHighlights = SAFETY_VERDICTS.filter((verdict) => verdict.verdict === 'avoid').slice(0, 6);
+  const safetyLinksHtml = safetyHighlights
+    .map((verdict) => {
+      const style = VERDICT_STYLE[verdict.verdict] ?? VERDICT_STYLE.cautious;
+      return `<a href="/safety/${esc(verdict.slug)}" style="display:inline-block;margin:0.25rem 0.5rem 0.25rem 0;padding:0.4rem 0.7rem;border:1px solid ${style.color}55;border-radius:999px;color:${style.color};text-decoration:none;font-size:0.9rem">${esc(verdict.assetName)}</a>`;
+    })
+    .join('');
 
   const body = `
 <style>${CONSOLE_CSS}</style>
@@ -394,6 +421,11 @@ function generateIndex(pages) {
 
   <h2 style="font-size:1.4rem;margin:2rem 0 0.5rem">Browse by platform</h2>
   ${platformCards}
+
+  <h2 style="font-size:1.4rem;margin:2rem 0 0.5rem">Safety verdicts behind these guides</h2>
+  <p style="color:#9FB0D0;max-width:65ch;margin:0 0 0.75rem">These categories have documented scam patterns and required protections. Each verdict page links back to the relevant recovery playbooks.</p>
+  <div>${safetyLinksHtml || '<a href="/safety">Browse all safety verdicts →</a>'}</div>
+  <p style="margin:1rem 0 0"><a href="/safety">Browse all ${SAFETY_VERDICTS.length} safety verdicts →</a></p>
 
   <h2 style="font-size:1.4rem;margin:2rem 0 0.5rem">How we verify guides</h2>
   <p style="color:#9FB0D0;max-width:65ch;margin:0">Every guide links only to official platform domains, carries a last-verified date, and never collects credentials. <a href="/methodology">Read our methodology</a>. Not sure a link or message is real? <a href="/tools/scam-check">Run the Scam Checker</a>.</p>
@@ -457,6 +489,13 @@ function main() {
     const nintendoDir = path.join(outDir, 'nintendo');
     fs.mkdirSync(nintendoDir, { recursive: true });
     const nintendoUrl = `${BASE_URL}/recover/nintendo`;
+    const nintendoSafety = verdictsForPlatform('nintendo', SAFETY_VERDICTS, { limit: 6 });
+    const nintendoSafetyLinks = nintendoSafety
+      .map((verdict) => {
+        const style = VERDICT_STYLE[verdict.verdict] ?? VERDICT_STYLE.cautious;
+        return `<a href="/safety/${esc(verdict.slug)}" style="display:inline-block;margin:0.25rem 0.5rem 0.25rem 0;padding:0.4rem 0.7rem;border:1px solid ${style.color}55;border-radius:999px;color:${style.color};text-decoration:none;font-size:0.9rem">${esc(verdict.assetName)} <span style="opacity:0.75;font-size:0.85rem">· ${style.label}</span></a>`;
+      })
+      .join('');
     const nintendoBody = `
     <article>
       <p style="color:#4DE3FF;font-size:0.85rem;margin:0 0 0.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase">Recovery navigator</p>
@@ -474,6 +513,8 @@ function main() {
       <p><a href="https://www.nintendo.com/us/support/" rel="noopener noreferrer">Nintendo Support</a></p>
       <p style="margin-top:1rem"><a href="/recover/nintendo/account-stolen">Nintendo Account stolen: step-by-step recovery →</a></p>
       <p style="margin-top:1.5rem">Also see the <a href="/games/nintendo-switch-online">Nintendo Switch Online security grade</a> and <a href="/recover">all recovery hubs</a>.</p>
+      <h2 style="font-size:1.2rem;margin:1.8rem 0 0.5rem">Safety verdicts for Nintendo</h2>
+      ${nintendoSafetyLinks ? `<div>${nintendoSafetyLinks}</div><p style="color:#6F82A6;font-size:0.9rem;margin:0.5rem 0 0">Category-level assessments behind these recovery paths. See the verdict page for scam patterns, protections and incident reporting.</p>` : '<p class="muted">No safety verdict is mapped to Nintendo yet. <a href="/safety">Browse all safety verdicts</a>.</p>'}
       <div style="margin-top:1.5rem;padding:1rem;border:1px solid rgba(255,92,122,0.4);border-radius:0.85rem;background:rgba(255,92,122,0.08)">
         <strong style="color:#FF5C7A">Never pay a third party to recover your account.</strong>
         <p style="color:#9FB0D0;margin:0.5rem 0 0">Anyone offering paid recovery, or asking for your password or codes, is a scammer.</p>
@@ -511,6 +552,8 @@ function main() {
         <li>Review eShop purchase history and linked payment methods. Contact Nintendo Support if charges look wrong.</li>
       </ol>
       ${recoveryExtras('Nintendo')}
+      <h2 style="font-size:1.15rem;margin:1.8rem 0 0.5rem">Related safety verdict</h2>
+      ${nintendoSafetyLinks ? `<div>${nintendoSafetyLinks}</div><p style="color:#6F82A6;font-size:0.9rem;margin:0.5rem 0 0">These categories map to this recovery path. See the full assessment for scam patterns, protections and what to do.</p>` : '<p class="muted">No specific safety verdict is mapped to this scenario yet. <a href="/safety">Browse all safety verdicts</a>.</p>'}
       <p style="margin-top:1.5rem"><a href="/recover/nintendo">Back to Nintendo recovery hub</a> · <a href="/games/nintendo-switch-online">Nintendo Switch Online security grade</a></p>
     </article>`;
     fs.writeFileSync(
